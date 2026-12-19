@@ -32,6 +32,7 @@
 | [`docs/api-examples.md`](docs/api-examples.md) | **13 个接口调用示例**（cURL / JavaScript / Python + 错误码 + 端到端链路） |
 | [`docs/api-examples.html`](docs/api-examples.html) | 同上 HTML 版（三语切换、一键复制） |
 | [`docs/prd-publish-to-proof.html`](docs/prd-publish-to-proof.html) | **产品需求文档（PRD）**：状态机、上链流程、审核与合规、离线证书、定价逻辑、数据模型、接口清单、验收标准 |
+| [`docs/prd-pricing.html`](docs/prd-pricing.html) | **收费方案 PRD**：四档套餐（¥0 / ¥9.9 / ¥99 / ¥999）、额度扣减、订单支付状态机、订阅生命周期、合规文案红线、埋点指标与验收标准 |
 | [`docs/demo-publish-to-proof.html`](docs/demo-publish-to-proof.html) | **功能原型（Demo）**：浏览器内真实计算 SHA-256、生成证书卡、下载离线证书（上链为演示） |
 | [`docs/cep-charter-and-standard-v0.1.html`](docs/cep-charter-and-standard-v0.1.html) | **共识存证协议 · 开源章程与标准框架（草案 v0.1）**：数据模型、关键过程、治理与确权语义 |
 | [`docs/manifesto-ipr-revolution.html`](docs/manifesto-ipr-revolution.html) | 背景思想：《知识产权革命 · 完整体系》——为什么要把「权威授予」改成「共识 + 数学信用」 |
