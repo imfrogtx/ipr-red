@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>发布即存证 · 收费方案 PRD v1.0</title>
+<style>
+  :root{
+    --red:#C0392B; --red-deep:#922B21; --red-soft:#FBE9E7; --red-line:#F5C6C0;
+    --ink:#1C1C1C; --ink-2:#4A4A4A; --ink-3:#7B7B7B;
+    --paper:#FBFAF8; --card:#FFFFFF; --line:#E8E4DE; --gold:#B8860B;
+    --blue:#1F5D8C; --blue-soft:#EAF2F8; --blue-line:#B9D4E8;
+    --green:#1E7A5A; --green-soft:#E8F5EF;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --shadow:0 1px 3px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:236px 1fr;gap:56px}
+  nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:48px 0 40px;align-self:start}
+  nav .brand{font-size:13px;letter-spacing:.14em;color:var(--red);font-weight:700;margin-bottom:6px}
+  nav .brandsub{font-size:11px;color:var(--ink-3);margin-bottom:26px;letter-spacing:.05em}
+  nav a{display:block;font-size:13px;color:var(--ink-2);text-decoration:none;padding:6px 0 6px 12px;border-left:2px solid transparent;transition:.18s}
+  nav a:hover{color:var(--red);border-left-color:var(--red-line)}
+  nav a .n{color:var(--ink-3);font-size:11px;margin-right:8px;font-variant-numeric:tabular-nums}
+  nav .divider{height:1px;background:var(--line);margin:16px 0}
+  nav .tagchip{display:inline-block;font-size:10px;letter-spacing:.1em;color:var(--gold);border:1px solid #E8D9A8;border-radius:4px;padding:2px 7px;margin-top:14px}
+  main{padding:56px 0 120px;min-width:0}
+  .cover{padding:36px 0 60px;border-bottom:3px solid var(--red);margin-bottom:20px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--red);border:1px solid var(--red-line);border-radius:20px;padding:5px 14px;margin-bottom:26px}
+  .cover h1{font-size:52px;line-height:1.15;letter-spacing:-.02em;font-weight:800;margin-bottom:8px}
+  .cover h1 em{font-style:normal;color:var(--red)}
+  .cover .en{font-size:15px;letter-spacing:.14em;color:var(--ink-3);margin-bottom:12px}
+  .cover .subt{font-size:14px;color:var(--ink-3);margin-bottom:32px}
+  .thesis{font-size:20px;line-height:1.75;color:var(--ink);border-left:4px solid var(--red);padding:4px 0 4px 22px;max-width:780px}
+  .thesis strong{color:var(--red-deep)}
+  .meta{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px 24px;font-size:13px;color:var(--ink-3)}
+  .meta b{color:var(--ink-2);font-weight:600;display:block;font-size:11px;letter-spacing:.06em;margin-bottom:2px}
+  section{padding:54px 0 8px;scroll-margin-top:20px}
+  .chap{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .chap .idx{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.1em}
+  .chap .dot{width:22px;height:2px;background:var(--red-line)}
+  h2{font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.01em}
+  h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:var(--ink)}
+  h3 .tag{font-size:11px;color:var(--red);font-weight:600;letter-spacing:.08em;display:block;margin-bottom:2px}
+  h4{font-size:16px;margin:20px 0 8px}
+  p{margin:12px 0;color:var(--ink-2)}
+  .lead{font-size:17px;color:var(--ink);line-height:1.8}
+  strong{color:var(--ink);font-weight:700}
+  .red{color:var(--red);font-weight:700} .blue{color:var(--blue);font-weight:700} .green{color:var(--green);font-weight:700}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+  .card .ic{font-size:12px;letter-spacing:.1em;color:var(--red);font-weight:700;margin-bottom:10px}
+  .card h4{font-size:16px;margin-bottom:8px;font-weight:700;margin-top:0}
+  .card p{font-size:14px;line-height:1.7;margin:0}
+  .card.accent{background:var(--red-soft);border-color:var(--red-line)}
+  .card.blue{background:var(--blue-soft);border-color:var(--blue-line)} .card.blue .ic{color:var(--blue)}
+  .card.green{background:var(--green-soft);border-color:#BFE3D4} .card.green .ic{color:var(--green)}
+  blockquote{margin:24px 0;padding:22px 26px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:0 10px 10px 0;font-size:17px;line-height:1.8;color:var(--ink)}
+  blockquote .src{display:block;font-size:12px;color:var(--ink-3);margin-top:10px}
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:14px;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--red-soft);color:var(--red-deep);font-weight:700;font-size:13px;letter-spacing:.03em}
+  tr:last-child td{border-bottom:none}
+  td:first-child{font-weight:600;color:var(--ink)}
+  code{font-family:var(--mono);font-size:.88em;background:var(--red-soft);color:var(--red-deep);padding:1px 6px;border-radius:4px}
+  pre{background:#1E2429;color:#E6E6E6;border-radius:10px;padding:20px 22px;margin:18px 0;font-family:var(--mono);font-size:12.5px;line-height:1.7;overflow-x:auto;box-shadow:var(--shadow);white-space:pre-wrap;word-break:break-word}
+  pre .k{color:#E6A8A0} pre .s{color:#A8D5A2} pre .c{color:#8A97A3} pre .n{color:#E8C88A} pre .v{color:#A9C7E8}
+  .steps{counter-reset:step;margin:24px 0}
+  .step{position:relative;padding:0 0 22px 62px;counter-increment:step}
+  .step::before{content:counter(step);position:absolute;left:0;top:0;width:38px;height:38px;background:var(--red);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .step::after{content:"";position:absolute;left:18.5px;top:42px;bottom:2px;width:1px;background:var(--red-line)}
+  .step:last-child::after{display:none}
+  .step h4{font-size:16px;margin:6px 0 4px;font-weight:700}
+  .step p{font-size:14px;margin:0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+  .panel{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--card)}
+  .panel .dom{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--red);margin-bottom:4px}
+  .panel h4{font-size:15px;color:var(--ink-3);font-weight:500;margin:0 0 16px}
+  .panel ul{list-style:none;font-size:14px}
+  .panel li{padding:7px 0 7px 20px;position:relative;border-top:1px solid var(--line)}
+  .panel li::before{content:"—";position:absolute;left:0;color:var(--red)}
+  .caveat{background:#FFF9E6;border:1px solid #F0E0A8;border-radius:10px;padding:20px 24px;margin:22px 0}
+  .caveat .ch{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.06em;margin-bottom:8px}
+  .caveat p{font-size:14px;margin:6px 0;color:#6B5B1E}
+  .pri{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:4px;margin-right:6px;font-family:var(--mono)}
+  .p0{background:#FDEDEC;color:#922B21} .p1{background:#FEF5E7;color:#9A6B0B} .p2{background:#EAF2F8;color:#1F5D8C}
+  .ac{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:14px 20px;margin:12px 0;font-size:14px}
+  .ac .ach{font-weight:700;color:var(--green);font-size:12px;letter-spacing:.06em;margin-bottom:6px}
+  .ac ul{list-style:none} .ac li{padding:3px 0 3px 18px;position:relative;color:var(--ink-2)}
+  .ac li::before{content:"□";position:absolute;left:0;color:var(--ink-3)}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0;font-size:13px}
+  .flow .node{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-weight:600;box-shadow:var(--shadow)}
+  .flow .node.hi{background:var(--red);color:#fff;border-color:var(--red)}
+  .flow .node.act{background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue)}
+  .flow .arw{color:var(--ink-3);font-weight:700}
+  .manifesto{background:linear-gradient(160deg,#922B21,#C0392B);color:#fff;border-radius:16px;padding:44px 46px;margin:26px 0;box-shadow:var(--shadow)}
+  .manifesto h3{color:#fff;margin:0 0 20px;font-size:24px}
+  .manifesto p{color:rgba(255,255,255,.94);font-size:16px;line-height:2}
+  .manifesto .sig{display:block;margin-top:24px;font-size:13px;letter-spacing:.12em;color:rgba(255,255,255,.75)}
+  .road{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:24px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .phase{padding:24px;background:var(--card);border-right:1px solid var(--line)}
+  .phase:last-child{border-right:none}
+  .phase .ph{font-size:11px;letter-spacing:.12em;color:var(--red);font-weight:700;margin-bottom:8px}
+  .phase h4{font-size:17px;margin:0 0 10px}
+  .phase p{font-size:13.5px;line-height:1.7;margin:0}
+  .dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 26px;margin:20px 0}
+  .dict div{padding:10px 0;border-bottom:1px dashed var(--line)}
+  .dict b{color:var(--red-deep)} .dict span{color:var(--ink-2);font-size:14px}
+  .end{padding:60px 0 0;text-align:center;border-top:3px solid var(--red);margin-top:60px}
+  .end p{font-size:22px;font-weight:700;color:var(--ink);line-height:1.7}
+  .end .sub{font-size:14px;color:var(--ink-3);font-weight:400;margin-top:16px}
+  .foot{text-align:center;font-size:12px;color:var(--ink-3);padding:40px 0 0;line-height:1.9}
+  .api-ch{margin:26px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .m{font-family:var(--mono);font-size:11px;font-weight:800;padding:3px 9px;border-radius:5px;letter-spacing:.04em}
+  .m-get{background:var(--blue-soft);color:var(--blue)} .m-post{background:var(--green-soft);color:var(--green)}
+  .api-path{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ink)}
+  .api-desc{font-size:13.5px;color:var(--ink-2);margin:4px 0 8px}
+  @media(max-width:900px){
+    .wrap{grid-template-columns:1fr;gap:0}
+    nav{position:static;height:auto;padding:24px 0;border-bottom:1px solid var(--line);margin-bottom:10px}
+    nav a{display:inline-block;margin-right:14px;border-left:none;border-bottom:2px solid transparent}
+    .cover h1{font-size:36px}
+    .two,.road{grid-template-columns:1fr}
+    .phase{border-right:none;border-bottom:1px solid var(--line)}
+  }
+  @media print{
+    nav{display:none} .wrap{display:block;max-width:none} body{background:#fff;font-size:12px}
+    section{page-break-inside:avoid;padding:24px 0} .cover h1{font-size:36px}
+    .card,table,pre,blockquote{box-shadow:none}
+  }
+</style>
+<style>
+/* ---- 收费方案 PRD 专用 ---- */
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.tier.hot{border-color:var(--red);box-shadow:0 0 0 2px var(--red-soft),var(--shadow)}
+.tier .tn{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tier .tp{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin-bottom:4px}
+.tier .tp small{font-size:12.5px;font-weight:600;color:var(--ink-3);margin-left:2px}
+.tier .td{font-size:12.5px;color:var(--ink-3);margin-bottom:12px;line-height:1.6}
+.tier ul{list-style:none;font-size:13px;color:var(--ink-2);margin-top:auto}
+.tier li{padding:6px 0 6px 18px;position:relative;border-top:1px solid #F1ECE6;line-height:1.6}
+.tier li::before{content:"\2713";position:absolute;left:0;color:var(--green);font-weight:700;font-size:12px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:24px;font-weight:900;color:var(--red);line-height:1.25;letter-spacing:-.01em}
+.kpi span{font-size:12px;color:var(--ink-3);line-height:1.55;display:block;margin-top:4px}
+.state{display:inline-block;font-family:var(--mono);font-size:11.5px;padding:2px 8px;border-radius:5px;font-weight:700;white-space:nowrap}
+.st-created{background:#F1EEE9;color:#5B524A}.st-pending{background:#FEF5E7;color:#9A6B0B}.st-paid{background:#E8F5EF;color:#1E7A5A}.st-closed{background:#EEEEEE;color:#666}.st-failed{background:#FDEDEC;color:#922B21}.st-refunded{background:#EAF2F8;color:#1F5D8C}
+@media(max-width:900px){.tiers{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.tiers{grid-template-columns:1fr}}
+@media print{.tiers{grid-template-columns:repeat(4,1fr)}.tier{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="brand">发布即存证 · 收费方案</div>
+  <div class="brandsub">Pricing &amp; Monetization PRD · v1.0</div>
+  <a href="#s0"><span class="n">00</span>文档信息 · 速览</a>
+  <a href="#s1"><span class="n">01</span>目标与收费原则</a>
+  <a href="#s2"><span class="n">02</span>套餐与权益矩阵</a>
+  <a href="#s3"><span class="n">03</span>额度与扣减规则</a>
+  <div class="divider"></div>
+  <a href="#s4"><span class="n">04</span>定价逻辑与成本</a>
+  <a href="#s5"><span class="n">05</span>订单与支付流程</a>
+  <a href="#s6"><span class="n">06</span>订阅生命周期</a>
+  <a href="#s7"><span class="n">07</span>数据模型与接口</a>
+  <div class="divider"></div>
+  <a href="#s8"><span class="n">08</span>合规与文案红线</a>
+  <a href="#s9"><span class="n">09</span>埋点与指标</a>
+  <a href="#s10"><span class="n">10</span>上线分期与验收</a>
+  <a href="#s11"><span class="n">11</span>风险与应对</a>
+  <a href="#s12"><span class="n">附</span>术语与关联文档</a>
+  <span class="tagchip">READY FOR DEV</span>
+</nav>
+
+<main>
+  <div class="cover" id="s0">
+    <span class="kicker">ipr.red · 商业化 · 定价</span>
+    <h1>收费方案<br><em>产品需求文档</em></h1>
+    <div class="en">PRICING &amp; MONETIZATION — PRODUCT REQUIREMENTS DOCUMENT (PRD)</div>
+    <div class="subt">发布即存证 · 套餐 / 订单 / 支付 / 订阅 / 额度 / 合规 · v1.0 · 可交付开发</div>
+    <p class="thesis">一句话原则：<strong>先让所有人免费试一次，再让常用的人为「长期、安心、体面」付费。</strong>收费买到的是<strong>技术服务与展示权益</strong>——指纹计算、比特币锚定、页面、证书、接口额度——不是版权、不是法律意见、不是任何争议结果。</p>
+    <div class="meta">
+      <div><b>文档版本</b>v1.0（2026-12-19）</div>
+      <div><b>文档状态</b>READY FOR DEV</div>
+      <div><b>适用范围</b>Web · API · 支付回调</div>
+      <div><b>上游 PRD</b>发布即存证 PRD 第 09 章</div>
+      <div><b>接口契约</b>openapi.yaml · POST /orders</div>
+      <div><b>关联页面</b>/publish · /disclaimer</div>
+    </div>
+  </div>
+
+  <div class="caveat">
+    <div class="ch">先读这一段（合规前置）</div>
+    <p>① 正式收费前，运营主体须具备合法经营资质并开通微信支付 / 支付宝商户号；未就绪前线上只展示价格、不拉起真实支付。</p>
+    <p>② 价格页、下单页、支付页、证书与公开页必须显著标注 <b>「存证服务 · 非法律意见 · 不替代版权登记」</b>，并链接到 <code>/disclaimer</code>；支付前须用户主动勾选同意。</p>
+    <p>③ 本 PRD 里的金额一律以<strong>分</strong>为单位的整数传输（¥9.9 → 990；¥99 → 9900；¥999 → 99900），由服务端按 plan 校验，拒绝客户端自改金额。</p>
+  </div>
+
+  <!-- 01 -->
+  <section id="s1">
+    <div class="chap"><span class="idx">01</span><span class="dot"></span><span class="idx">目标</span></div>
+    <h2>目标与收费原则</h2>
+    <p class="lead">这一版只解决三件事：<strong>验证有人愿意付钱、把单次付费闭环跑通、为订阅制经常性收入打底。</strong></p>
+
+    <h3>成功指标（P0 验收口径）</h3>
+    <div class="kpi">
+      <div><b>≥ 5%</b><span>付费转化率：cert_download → pay_success</span></div>
+      <div><b>≥ 98%</b><span>支付成功率（含回调到达）</span></div>
+      <div><b>≤ 3%</b><span>退款率（按订单数）</span></div>
+      <div><b>≥ 8%</b><span>免费体验首件 → 第二件付费转化</span></div>
+      <div><b>≥ 40%</b><span>创作者年费续费率（P1 口径）</span></div>
+      <div><b>0 起</b><span>价格 / 非法律意见相关合规事故</span></div>
+    </div>
+
+    <h3>五条收费原则</h3>
+    <div class="cards">
+      <div class="card"><div class="ic">原则 1</div><h4>先免费跑通一次</h4><p>每个实名账号终身 1 件免费，完整走完「提交 → 审核 → 上链 → 证书 → 下载」闭环，让他亲眼看见证书和链上记录。</p></div>
+      <div class="card"><div class="ic">原则 2</div><h4>按件 / 按时长收费</h4><p>只对技术服务与展示权益定价：件数、时长、域名、批量、接口、团队。绝不按「权利」收费，也绝不宣称「花钱买版权」。</p></div>
+      <div class="card"><div class="ic">原则 3</div><h4>价格锚点清晰</h4><p>¥0 → ¥9.9 → ¥99/年 → ¥999/年起，四档对应四种人：体验者、偶发创作者、高频创作者、机构。</p></div>
+      <div class="card"><div class="ic">原则 4</div><h4>先审核后扣费，失败返还</h4><p>审核拒绝不扣额度；上链失败自动返还额度并重新排队，不让用户为系统失败买单。</p></div>
+      <div class="card"><div class="ic">原则 5</div><h4>透明、可退、可预期</h4><p>价格、权益、退款规则在支付前一眼可见；调价提前 30 天公告，已购权益不受影响。</p></div>
+    </div>
+
+    <h3>明确不做（非目标）</h3>
+    <table>
+      <tr><th>不做</th><th>原因</th></tr>
+      <tr><td>法律咨询、律师函、代理维权等收费服务</td><td>无相应资质，且与「非法律意见」定位冲突</td></tr>
+      <tr><td>版权登记 / 商标注册 / 专利申请代办收费</td><td>属主管机关与代理机构业务，本平台不替代、不代办</td></tr>
+      <tr><td>「付费确权」「付费加急采信」「必胜包」</td><td>误导性承诺，法律与合规风险极高</td></tr>
+      <tr><td>付费删稿 / 付费撤销链上记录</td><td>链上指纹不可删除，且违背存证中立性；违规内容一律下架且不退费</td></tr>
+      <tr><td>默认自动续费</td><td>P0 一律手动续费；未来若开自动续费须单独合规评审（显著提示、扣费前提醒、随时取消）</td></tr>
+    </table>
+  </section>
+
+  <!-- 02 -->
+  <section id="s2">
+    <div class="chap"><span class="idx">02</span><span class="dot"></span><span class="idx">套餐</span></div>
+    <h2>套餐与权益矩阵</h2>
+    <p class="lead">四档：<strong>首次体验 ¥0</strong>（终身 1 件）· <strong>单次 ¥9.9/件</strong> · <strong>创作者 ¥99/年</strong> · <strong>机构 ¥999/年起</strong>。内测定价，可按需调整。</p>
+
+    <div class="tiers">
+      <div class="tier">
+        <div class="tn">首次体验 · FREE</div>
+        <div class="tp">¥0</div>
+        <div class="td">先试一次，看看证据长什么样</div>
+        <ul>
+          <li>1 件作品存证（终身）</li>
+          <li>完整存证 + 上链锚定</li>
+          <li>存证证书下载</li>
+          <li>专属页面保留 30 天</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tn">单次存证 · SINGLE</div>
+        <div class="tp">¥9.9<small>/ 件</small></div>
+        <div class="td">随手存，长期挂着</div>
+        <ul>
+          <li>1 件作品永久存证</li>
+          <li>专属页面永久公开</li>
+          <li>正式版证书 + 离线证书</li>
+          <li>随时重新下载</li>
+        </ul>
+      </div>
+      <div class="tier hot">
+        <div class="tn">创作者 · CREATOR <span class="pri p0">主推</span></div>
+        <div class="tp">¥99<small>/ 年</small></div>
+        <div class="td">写完就存，存完就发</div>
+        <ul>
+          <li>无限件（公平使用 ≤1000 件/月）</li>
+          <li>独立二级域名 名字.ipr.red</li>
+          <li>作品集页</li>
+          <li>自定义 slug 1 次</li>
+          <li>证书批量打包下载</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="tn">机构 · ORG</div>
+        <div class="tp">¥999<small>/ 年起</small></div>
+        <div class="td">工作室、公司、律所</div>
+        <ul>
+          <li>团队子账号 + 批量存证</li>
+          <li>5000 件 / 年</li>
+          <li>品牌存证页与目录</li>
+          <li>API 接入 + Webhook</li>
+          <li>对公转账与发票 · 专属客服</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>权益对照表</h3>
+    <table>
+      <tr><th>权益</th><th>首次体验 ¥0</th><th>单次 ¥9.9/件</th><th>创作者 ¥99/年</th><th>机构 ¥999/年起</th></tr>
+      <tr><td>存证件数</td><td>1 件（终身）</td><td>按件购买</td><td>无限（≤1000 件/月）</td><td>5000 件/年（团队）</td></tr>
+      <tr><td>指纹计算 + 批量 Merkle 上链</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>存证证书（回执版 / 正式版）</td><td>正式版</td><td>正式版</td><td>正式版</td><td>正式版</td></tr>
+      <tr><td>离线自包含 HTML 证书</td><td>✓</td><td>✓</td><td>✓ + 批量打包</td><td>✓ + 批量打包</td></tr>
+      <tr><td>存证页面保留</td><td>30 天</td><td>永久</td><td>永久</td><td>永久</td></tr>
+      <tr><td>独立二级域名 名字.ipr.red</td><td>—</td><td>—</td><td>✓</td><td>✓（批量）</td></tr>
+      <tr><td>作品集页</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
+      <tr><td>自定义 slug</td><td>—</td><td>—</td><td>1 次</td><td>支持批量创建</td></tr>
+      <tr><td>团队子账号</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+      <tr><td>API / Webhook</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+      <tr><td>对公转账 · 发票</td><td>—</td><td>电子普票</td><td>电子普票</td><td>✓ 普票 / 专票</td></tr>
+      <tr><td>专属客服</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+    </table>
+
+    <div class="caveat">
+      <div class="ch">边界说明</div>
+      <p>① 「终身 1 件」按实名账号计，不随注销重开重复发放；同一自然人重复注册不重复赠送。</p>
+      <p>② 免费档除首件外<strong>不能新增存证</strong>；运营活动赠送的额度单独记账，并受风控限流（免费用户 ≤20 件/日）。</p>
+      <p>③ 所有档位均不包含法律意见、版权登记、商标注册、专利申请、公证或鉴定服务；页面上须始终带非法律意见提示（见第 08 章）。</p>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section id="s3">
+    <div class="chap"><span class="idx">03</span><span class="dot"></span><span class="idx">额度</span></div>
+    <h2>额度与扣减规则</h2>
+    <p class="lead">额度分三类账本：<strong>套餐周期额度</strong>（创作者 / 机构）、<strong>单次次数</strong>（single_credits）、<strong>赠送额度</strong>（活动 / 补偿）。扣减顺序与回退规则必须确定、可审计。</p>
+    <table>
+      <tr><th>规则项</th><th>定义</th><th>优先级</th></tr>
+      <tr><td>扣减时机</td><td>作品提交 → 机审 + 人工审核通过后、进入上链队列前，冻结并扣减 1 件额度；审核拒绝 / 用户撤回不扣</td><td><span class="pri p0">P0</span></td></tr>
+      <tr><td>扣减顺序</td><td>① 套餐周期额度（creator / org）→ ② 单次次数（single_credits）→ ③ 赠送额度；都无则返回 <code>402 QUOTA_EXCEEDED</code> 并拉起价格页</td><td><span class="pri p0">P0</span></td></tr>
+      <tr><td>上链失败返还</td><td>批次广播失败 / 确认失败且重试超限 → 自动返还 1 件额度或恢复单次次数，并在作品上标注「重试中 / 已返还」，不重复扣费</td><td><span class="pri p0">P0</span></td></tr>
+      <tr><td>幂等去重</td><td>同一用户 24 小时内提交相同 SHA-256 的作品：直接返回已有作品与状态，不重复扣额度</td><td><span class="pri p0">P0</span></td></tr>
+      <tr><td>审核拒绝</td><td>不扣额度、不入链、不留存正文；页面给出拒绝原因与可修改重提入口</td><td><span class="pri p0">P0</span></td></tr>
+      <tr><td>创作者公平使用</td><td>单月 ≤ 1000 件；达到上限后当月暂停新增并提示升级机构档或次月自动恢复（不额外扣费）</td><td><span class="pri p0">P0</span></td></tr>
+      <tr><td>机构额度</td><td>5000 件/年，团队共享；子账号消耗记入团队总账；超额提示购买加量包（价格另定）</td><td><span class="pri p1">P1</span></td></tr>
+      <tr><td>周期重置</td><td>创作者额度按月重置（自然月 1 日 00:00 北京时间）；机构按年（订阅周年日）重置；single_credits 永不过期</td><td><span class="pri p0">P0</span></td></tr>
+      <tr><td>退款对额度的影响</td><td>退款成功后，尚未使用的对应额度 / single_credits 立即作废；已消耗额度不退</td><td><span class="pri p0">P0</span></td></tr>
+      <tr><td>并发与限流</td><td>单账号并发提交 ≤ 3；未付费账号 20 件/日；异常频率触发 <code>429 RATE_LIMITED</code></td><td><span class="pri p0">P0</span></td></tr>
+    </table>
+    <div class="ac">
+      <div class="ach">验收口径（额度）</div>
+      <ul>
+        <li>给定新用户首次提交，当审核通过并进入上链队列时，免费首件被标记为已用，二次提交返回 402 并展示套餐页</li>
+        <li>给定审核拒绝，当作品状态变为 rejected 时，额度不变，quota_used 不增加</li>
+        <li>给定批次上链失败且重试超限，当任务转入失败态时，额度自动返还 1 件并写审计日志</li>
+        <li>给定创作者当月已用 1000 件，当再次提交时，返回额度上限提示而非扣费失败</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section id="s4">
+    <div class="chap"><span class="idx">04</span><span class="dot"></span><span class="idx">定价</span></div>
+    <h2>定价逻辑与成本结构</h2>
+    <p class="lead">每个价格对应一个心理账户：<strong>¥0 换体验，¥9.9 换冲动决策，¥99 换身份与门面，¥999 换 B 端省心。</strong></p>
+
+    <h3>四个价格锚点</h3>
+    <div class="cards">
+      <div class="card"><div class="ic">锚点 1 · ¥0</div><h4>先让他用一次</h4><p>革命先得让人试得起。第一次免费，换的是「他亲眼看见证书和链上记录」的体验，以及一次下载证书带来的信任感。</p></div>
+      <div class="card"><div class="ic">锚点 2 · ¥9.9</div><h4>一杯奶茶的钱</h4><p>单次决策成本极低，对应「存完就发」的冲动场景；同时把「随便传垃圾」的动机降下去。</p></div>
+      <div class="card"><div class="ic">锚点 3 · ¥99/年</div><h4>给经常写的人</h4><p>创作者一年存几十件就回本，还多一个独立域名当作品门面——这是订阅的主引擎与经常性收入来源。</p></div>
+      <div class="card"><div class="ic">锚点 4 · ¥999/年</div><h4>B 端预算</h4><p>机构要的是 API、批量、发票和对接责任，价格锚在「一次法务咨询的费用」量级。</p></div>
+    </div>
+
+    <h3>成本结构与毛利</h3>
+    <table>
+      <tr><th>成本项</th><th>量级 / 计费方式</th><th>对定价的含义</th></tr>
+      <tr><td>比特币上链</td><td>批量打包，一个批次一笔交易；单件摊薄后接近 0（批次越大越接近 0）</td><td>边际成本极低，可支撑 ¥0 首件与无限件订阅</td></tr>
+      <tr><td>存储与带宽</td><td>公开页静态化 + CDN；正文按公开 / 私密两档处理，私密正文不落库只留 hash</td><td>成本以静态资源为主，订阅制毛利主要来自预收款覆盖长期存储</td></tr>
+      <tr><td>内容审核</td><td>机审为主、人工为辅；高风险才转人工</td><td>控住免费档滥用即可，审核成本随规模摊薄</td></tr>
+      <tr><td>支付通道</td><td>微信支付 / 支付宝按交易收费（以签约费率为准，约 0.6% 量级）</td><td>¥9.9 单次通道费约 ¥0.06，不影响单次模型</td></tr>
+      <tr><td>客服与售后</td><td>仅机构档承诺专属客服与对接</td><td>¥999 档需覆盖人工服务成本</td></tr>
+    </table>
+
+    <h3>定价调整规则</h3>
+    <table>
+      <tr><th>场景</th><th>规则</th></tr>
+      <tr><td>调价</td><td>提前 30 天在站点公告；已购权益与已生效订阅期内价格不受影响；续费按新价</td></tr>
+      <tr><td>促销 / 优惠码</td><td>订单须留存原价与实付金额；不得虚构原价或先涨后降；优惠码须有有效期与使用上限</td></tr>
+      <tr><td>活动赠送</td><td>只发「存证次数」或「体验时长」，不得赠送「确权」「证书效力」类承诺</td></tr>
+      <tr><td>加量包（P2）</td><td>机构超额后可购加量包；价格单独定义，计入订单体系</td></tr>
+    </table>
+  </section>
+
+  <!-- 05 -->
+  <section id="s5">
+    <div class="chap"><span class="idx">05</span><span class="dot"></span><span class="idx">支付</span></div>
+    <h2>订单与支付流程</h2>
+    <p class="lead">一条主链路：<strong>选套餐 → 创建订单 → 拉起支付 → 异步回调验签 → 发放权益 / 额度 → 进入上链队列</strong>。</p>
+
+    <div class="flow">
+      <span class="node">选择套餐</span><span class="arw">→</span>
+      <span class="node hi">POST /v1/orders</span><span class="arw">→</span>
+      <span class="node">返回 pay_params</span><span class="arw">→</span>
+      <span class="node act">拉起微信 / 支付宝</span><span class="arw">→</span>
+      <span class="node">支付成功回调</span><span class="arw">→</span>
+      <span class="node">验签 + 幂等</span><span class="arw">→</span>
+      <span class="node">订单 paid</span><span class="arw">→</span>
+      <span class="node hi">发放额度 / 权益</span>
+    </div>
+
+    <h3>订单状态机</h3>
+    <table>
+      <tr><th>状态</th><th>含义</th><th>进入条件</th><th>允许的下一状态</th></tr>
+      <tr><td><span class="state st-created">created</span></td><td>订单已创建，尚未拉起收银台</td><td>POST /orders 成功</td><td>pending / closed</td></tr>
+      <tr><td><span class="state st-pending">pending</span></td><td>待支付（已返回支付参数）</td><td>已向渠道下单 / 已拉起收银台</td><td>paid / closed / failed</td></tr>
+      <tr><td><span class="state st-paid">paid</span></td><td>已支付并到账</td><td>回调验签成功、金额核对一致、幂等通过</td><td>refunded</td></tr>
+      <tr><td><span class="state st-closed">closed</span></td><td>已关闭</td><td>15 分钟未支付自动关闭，或用户取消</td><td>—（重购需新建订单）</td></tr>
+      <tr><td><span class="state st-failed">failed</span></td><td>支付失败</td><td>渠道返回失败 / 用户取消支付</td><td>pending（重新拉起）或 closed</td></tr>
+      <tr><td><span class="state st-refunded">refunded</span></td><td>已退款</td><td>7 天内未使用且未上链，全额原路退回</td><td>—</td></tr>
+    </table>
+
+    <h3>下单接口（沿用 openapi.yaml · POST /orders）</h3>
+    <pre><span class="c">// 请求：金额以「分」为单位，由服务端按 plan 校验；示例为创作者年费</span>
+POST https://api.ipr.red/v1/orders
+Authorization: Bearer &lt;token&gt;
+Content-Type: application/json
+
+{ <span class="k">"plan"</span>: <span class="s">"creator"</span>, <span class="k">"amount"</span>: <span class="n">9900</span> }
+
+<span class="c">// 201 响应（与 fixtures/order-created.json 一致）</span>
+{
+  <span class="k">"order_id"</span>: <span class="s">"o_1a2b3c4d"</span>,
+  <span class="k">"status"</span>: <span class="s">"pending"</span>,
+  <span class="k">"amount"</span>: <span class="n">9900</span>,
+  <span class="k">"pay_params"</span>: {
+    <span class="k">"channel"</span>: <span class="s">"wechat"</span>,
+    <span class="k">"prepay_id"</span>: <span class="s">"wx_demo_20261219"</span>,
+    <span class="k">"qr_code"</span>: <span class="s">"https://pay.ipr.red/qr/o_1a2b3c4d"</span>
+  }
+}</pre>
+
+    <table>
+      <tr><th>plan 枚举</th><th>价格（分）</th><th>权益发放</th><th>有效期</th></tr>
+      <tr><td><code>single</code></td><td>990（¥9.9）</td><td>single_credits += 1</td><td>永久有效</td></tr>
+      <tr><td><code>creator</code></td><td>9900（¥99）</td><td>套餐升为 creator，周期额度生效</td><td>365 天，从支付成功起算 / 续费顺延</td></tr>
+      <tr><td><code>org</code></td><td>99900（¥999）</td><td>团队开通 + 5000 件/年 + API/Webhook</td><td>365 天，从支付成功起算 / 续费顺延</td></tr>
+    </table>
+
+    <h3>支付回调与关键规则</h3>
+    <table>
+      <tr><th>规则</th><th>要求</th></tr>
+      <tr><td>验签</td><td>微信支付 v3 使用平台证书验签；支付宝使用 RSA2 验签；校验商户号 / appid / out_trade_no / 金额 / 交易状态；任何一项不符拒绝入账并告警</td></tr>
+      <tr><td>幂等</td><td>回调以渠道 transaction_id 幂等：同一订单重复回调直接返回成功，不重复发放权益；同一用户同套餐 1 分钟内重复下单返回已有 pending 订单</td></tr>
+      <tr><td>金额校验</td><td>服务端以 plan 对应价格表为准，<code>amount</code> 不一致直接 400 拒单；不得信任前端传入金额</td></tr>
+      <tr><td>回调响应</td><td>5 秒内返回渠道要求的成功报文；处理失败按渠道策略重试，超过重试次数转主动查单补偿（T+0 每 5 分钟查询一次，持续 30 分钟）</td></tr>
+      <tr><td>到账时延</td><td>支付成功 → 权益到账 ≤ 2 秒；若回调延迟，用户点「我已完成支付」触发主动查单</td></tr>
+      <tr><td>对账</td><td>每日 T+1 拉取渠道账单与 orders 对账：长款 / 短款 / 单边账生成差异工单，人工核销并写审计日志</td></tr>
+      <tr><td>订单关闭</td><td>pending 超过 15 分钟未支付自动关闭并通知渠道关单；关闭后用户重新下单生成新订单</td></tr>
+    </table>
+    <pre><span class="c">// 支付回调内部处理（伪代码）</span>
+onPayCallback(channel, rawBody, headers):
+  verifySignature(channel, rawBody, headers)          <span class="c">// 验签失败 → 403 + 告警</span>
+  evt = parse(rawBody)                                 <span class="c">// out_trade_no, transaction_id, amount, trade_state</span>
+  order = db.orders.findByOutTradeNo(evt.out_trade_no) <span class="c">// 不存在 → 记录异常单</span>
+  <span class="k">if</span> order.status == 'paid': <span class="k">return</span> ack()            <span class="c">// 幂等：重复回调直接成功</span>
+  <span class="k">if</span> evt.amount != order.amount: <span class="k">return</span> reject(&quot;AMOUNT_MISMATCH&quot;)
+  <span class="k">if</span> evt.trade_state != 'SUCCESS': order.markFailed(); <span class="k">return</span> ack()
+  tx: order.markPaid(evt.transaction_id, evt.paid_at)
+      grantEntitlement(order.user_id, order.plan)      <span class="c">// 发额度 / 升套餐 / 顺延到期日</span>
+      audit.log(&quot;pay_success&quot;, order.id)
+  <span class="k">return</span> ack()</pre>
+    <div class="caveat">
+      <div class="ch">当前线上状态（务必对齐）</div>
+      <p><code>/publish</code> 页目前只是前端功能原型：点「发布」不产生真实订单、不拉起真实支付，价格区展示的是内测定价。真实收款需等经营主体 + 支付商户号 + 后端订单 / 回调服务就绪后，再按本 PRD 接入。</p>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section id="s6">
+    <div class="chap"><span class="idx">06</span><span class="dot"></span><span class="idx">订阅</span></div>
+    <h2>订阅生命周期</h2>
+    <p class="lead">核心承诺：<strong>到期只停「新增」和「订阅专属能力」，已经存下来的页面、证书与链上指纹永远保留、永远可下载。</strong></p>
+    <table>
+      <tr><th>阶段</th><th>规则</th></tr>
+      <tr><td>生效</td><td>支付成功即时生效；套餐周期自支付成功时刻起算 365 天；续费在原到期日基础上顺延 365 天</td></tr>
+      <tr><td>到期提醒</td><td>到期前 7 天、到期前 1 天站内信 + 短信提醒；到期当天提示降档结果</td></tr>
+      <tr><td>到期降档</td><td>创作者 → 免费档；机构 → 免费档（到期前可主动选择降为创作者档）。<b>已存证页面、已生成的存证证书与链上指纹永久保留且可下载</b>；已创建的二级域名页 / 作品集页保留只读展示，新增存证、自定义 slug、批量打包、API/Webhook 停用</td></tr>
+      <tr><td>续费</td><td>到期前后均可手动续费（不做默认自动续费）；续费成功即恢复全部权益；到期后 30 天内续费视为连续续费，原只读页面恢复可编辑</td></tr>
+      <tr><td>升级</td><td>单次 → 创作者：按新购创作者档处理，未使用的 single_credits 保留；创作者 → 机构：新购机构档，原到期日不叠加（或按运营策略折算，须在支付前明示）</td></tr>
+      <tr><td>退款</td><td>7 天内且未使用（未产生已上链的存证）可全额原路退回；已上链不退（上链成本与流程已发生）；订阅已使用超过 7 天不退，剩余周期可按未使用月份折算为 single_credits 或按运营规则处理</td></tr>
+      <tr><td>发票与红冲</td><td>支付成功后可申请电子普票；机构档可开专票（对公转账 P1）；退款成功后对应发票同步红冲，已开票需用户配合退回或作废</td></tr>
+      <tr><td>违规处理</td><td>因内容违法违规被下架且已上链的，已发生费用不退；未上链按退款规则处理</td></tr>
+    </table>
+    <div class="caveat">
+      <div class="ch">到期后的数据边界</div>
+      <p>降档只影响「能否继续新增和是否享有订阅专属能力」，<b>不删除任何已存在的存证内容、证书、页面与链上记录</b>；如用户主动申请删除，按存证协议：删除正文与展示页，hash 元数据与链上记录保留。</p>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section id="s7">
+    <div class="chap"><span class="idx">07</span><span class="dot"></span><span class="idx">数据 · 接口</span></div>
+    <h2>数据模型与接口</h2>
+    <p class="lead">在发布即存证 PRD 第 11 章的基础上扩展订单与额度字段，不改动 works / anchor_* / certificates 结构。</p>
+    <h3>orders（扩展字段）</h3>
+    <table>
+      <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+      <tr><td><code>id</code></td><td>string</td><td>订单 ID，<code>o_</code> 前缀</td></tr>
+      <tr><td><code>user_id</code></td><td>string</td><td>下单用户</td></tr>
+      <tr><td><code>plan</code></td><td>enum</td><td><code>single</code> / <code>creator</code> / <code>org</code></td></tr>
+      <tr><td><code>amount</code></td><td>int（分）</td><td>实付金额：990 / 9900 / 99900</td></tr>
+      <tr><td><code>status</code></td><td>enum</td><td>created / pending / paid / closed / failed / refunded</td></tr>
+      <tr><td><code>channel</code></td><td>enum</td><td>wechat / alipay / offline（对公转账，P1）</td></tr>
+      <tr><td><code>out_trade_no</code></td><td>string</td><td>平台订单号（传给渠道，唯一）</td></tr>
+      <tr><td><code>transaction_id</code></td><td>string</td><td>渠道交易号（回调写入，幂等键）</td></tr>
+      <tr><td><code>paid_at</code> / <code>closed_at</code> / <code>refunded_at</code></td><td>datetime</td><td>关键时间点</td></tr>
+      <tr><td><code>created_at</code></td><td>datetime</td><td>创建时间；<code>expires_at</code> = created_at + 15 分钟</td></tr>
+    </table>
+    <h3>users / 额度扩展</h3>
+    <table>
+      <tr><th>字段</th><th>说明</th></tr>
+      <tr><td><code>plan</code></td><td>free / creator / org；single 不改变账号档位，仅发放 single_credits</td></tr>
+      <tr><td><code>plan_expire_at</code></td><td>订阅档到期时间；free 为 null</td></tr>
+      <tr><td><code>quota_used</code></td><td>当前周期已用额度；创作者按月、机构按年重置</td></tr>
+      <tr><td><code>quota_period_start</code></td><td>当前周期起始日，用于重置判断</td></tr>
+      <tr><td><code>single_credits</code></td><td>单次存证剩余次数，永久有效</td></tr>
+      <tr><td><code>free_used</code></td><td>是否已使用终身免费首件（0 / 1）</td></tr>
+    </table>
+    <h3>接口清单（支付相关）</h3>
+    <table>
+      <tr><th>接口</th><th>方法</th><th>说明</th><th>优先级</th></tr>
+      <tr><td><code>/v1/orders</code></td><td>POST</td><td>创建订单，返回 order_id / status / amount / pay_params（已有契约）</td><td><span class="pri p0">P0</span></td></tr>
+      <tr><td><code>/v1/orders/{id}</code></td><td>GET</td><td>查询订单状态（前端轮询 / 「我已完成支付」主动查单），仅本人可见</td><td><span class="pri p1">P1</span></td></tr>
+      <tr><td><code>/v1/payments/callback/{channel}</code></td><td>POST</td><td>渠道支付结果回调（内部接口，不对外公开，只接受渠道签名报文）</td><td><span class="pri p0">P0</span></td></tr>
+      <tr><td><code>/v1/me/entitlements</code></td><td>GET</td><td>返回当前套餐、到期日、周期额度、single_credits、免费首件是否已用，供价格页与发布页展示</td><td><span class="pri p1">P1</span></td></tr>
+    </table>
+    <div class="caveat">
+      <div class="ch">错误码（沿用现有契约）</div>
+      <p><code>QUOTA_EXCEEDED 402</code> 额度用尽 → 引导付费；<code>PAYMENT_REQUIRED 402</code> 未支付 → 拉起支付；<code>RATE_LIMITED 429</code> 操作过频 → 倒计时；<code>UNAUTHENTICATED 401</code> / <code>FORBIDDEN 403</code> / <code>NOT_FOUND 404</code> 按现有规范处理。支付回调金额不符记内部告警，不向用户暴露细节。</p>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section id="s8">
+    <div class="chap"><span class="idx">08</span><span class="dot"></span><span class="idx">合规</span></div>
+    <h2>合规与文案红线</h2>
+    <p class="lead">这一章是「不踩坑清单」，产品、开发、运营、客服都要对齐。</p>
+    <table>
+      <tr><th>主题</th><th>硬性要求</th></tr>
+      <tr><td>经营与支付资质</td><td>收费前须有合法经营主体与支付通道资质（微信支付 / 支付宝商户号）；未就绪前不得拉起真实支付，只可展示内测定价</td></tr>
+      <tr><td>非法律意见标识</td><td>价格页、下单页、支付页、存证证书（页面版 / 离线版）、公开页页脚<b>必须显著展示</b>「存证服务 · 非法律意见 · 不替代版权登记」并链接 <code>/disclaimer</code>；下单前须用户主动勾选确认</td></tr>
+      <tr><td>禁用词</td><td>不得使用「确权」「版权证书」「受法律保护」「维权必胜」「官方认证」「包采信」等表述；统一用「存在性证明」「存证证书（非权属证书）」「区块链存证」</td></tr>
+      <tr><td>不得制造效力误解</td><td>不得暗示付费后可获得权利归属认定、行政登记效力或必然胜诉；不得把价格档位命名为「确权版 / 维权版」</td></tr>
+      <tr><td>未成年人</td><td>未成年人付费须经监护人同意，并遵守平台对未成年人充值的限额与退款规则</td></tr>
+      <tr><td>价格公示</td><td>价格、权益、退款规则在支付前清晰展示；调价提前 30 天公告，不虚构原价，不搞先涨后降</td></tr>
+      <tr><td>自动续费</td><td>P0 不做默认自动续费；如未来开启，须在扣费前 5 日显著提醒，提供随时取消入口，遵守《网络交易监督管理办法》相关规定</td></tr>
+      <tr><td>发票</td><td>支付成功后可申请发票；退款同时红冲；机构档按对公流程开具</td></tr>
+      <tr><td>内容责任</td><td>存证不豁免内容违法 / 侵权责任；违规内容下架展示、链上指纹保留；已上链的违规内容不退费，须在服务协议写明</td></tr>
+      <tr><td>隐私与数据</td><td>链上只存指纹，不存原文与个人信息；私密存证正文不落库；交易与支付日志按法规留存</td></tr>
+    </table>
+    <h3>可直接使用的页面文案（配合 /disclaimer）</h3>
+    <div class="two">
+      <div class="panel">
+        <div class="dom">价格页</div>
+        <h4>PRICING COPY</h4>
+        <ul>
+          <li>标题：<b>存证怎么收费</b></li>
+          <li>副标题：内测定价，可按需调整。基础存证永远有一档免费——革命，得让人先试得起。</li>
+          <li>价格脚注：以上均为技术服务费：提供指纹计算、比特币锚定、页面展示与证书下载，<b>非法律意见，不替代版权登记</b>。查看《免责声明与合规边界》→</li>
+          <li>按钮：免费试一次 / 存一件 / 开始创作 / 联系开通</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="dom">下单 / 支付页</div>
+        <h4>CHECKOUT COPY</h4>
+        <ul>
+          <li>勾选文案：我已阅读并同意《服务协议》与《免责声明》，知悉本服务为存证技术服务，<b>不构成法律意见，不替代版权登记</b>。</li>
+          <li>支付按钮：确认支付 ¥9.9 / ¥99 / ¥999</li>
+          <li>退款提示：7 天内且未上链可全额退款；已上链订单不支持退款。</li>
+          <li>发票提示：支付成功后可在订单页申请电子发票。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section id="s9">
+    <div class="chap"><span class="idx">09</span><span class="dot"></span><span class="idx">指标</span></div>
+    <h2>埋点与指标</h2>
+    <p class="lead">在发布即存证 PRD 第 13 章的埋点基础上，补齐支付与订阅事件，看三段漏斗。</p>
+    <table>
+      <tr><th>事件</th><th>触发时机</th><th>关键字段</th></tr>
+      <tr><td><code>pricing_view</code></td><td>价格区曝光</td><td>source, plan_focus</td></tr>
+      <tr><td><code>plan_select</code></td><td>点击某档位按钮</td><td>plan</td></tr>
+      <tr><td><code>checkout_start</code></td><td>创建订单成功 / 拉起支付</td><td>order_id, plan, amount, channel</td></tr>
+      <tr><td><code>pay_success</code></td><td>支付回调成功并到账</td><td>order_id, plan, amount, channel</td></tr>
+      <tr><td><code>pay_failed</code></td><td>支付失败 / 取消</td><td>order_id, plan, reason</td></tr>
+      <tr><td><code>order_closed</code></td><td>订单超时关闭</td><td>order_id, plan</td></tr>
+      <tr><td><code>refund_request</code> / <code>refund_done</code></td><td>申请 / 完成退款</td><td>order_id, amount, reason</td></tr>
+      <tr><td><code>subscription_renew</code></td><td>订阅续费成功</td><td>plan, period</td></tr>
+      <tr><td><code>subscription_expire</code></td><td>订阅到期降档</td><td>plan, works_total</td></tr>
+      <tr><td><code>upgrade_click</code></td><td>额度用尽 / 到期提醒里点击升级</td><td>from_plan, to_plan</td></tr>
+    </table>
+    <p><strong>三段漏斗：</strong>访问 → <code>pricing_view</code> → <code>checkout_start</code> → <code>pay_success</code>；<code>cert_download</code> → <code>pay_success</code>（付费转化）；<code>pay_success</code> → <code>subscription_renew</code>（订阅续费）。</p>
+    <table>
+      <tr><th>指标</th><th>定义</th><th>目标（上线 90 天）</th></tr>
+      <tr><td>付费转化率</td><td>cert_download 用户中 7 日内 pay_success 的比例</td><td>≥ 5%</td></tr>
+      <tr><td>单次→订阅升级率</td><td>购买过单次的用户 12 个月内购买创作者 / 机构档的比例</td><td>≥ 15%</td></tr>
+      <tr><td>创作者年续费率</td><td>到期后 30 日内续费 / 到期订阅数</td><td>≥ 40%</td></tr>
+      <tr><td>支付成功率</td><td>pay_success / checkout_start</td><td>≥ 98%</td></tr>
+      <tr><td>退款率</td><td>refunded 订单 / paid 订单</td><td>≤ 3%</td></tr>
+    </table>
+  </section>
+
+  <!-- 10 -->
+  <section id="s10">
+    <div class="chap"><span class="idx">10</span><span class="dot"></span><span class="idx">分期</span></div>
+    <h2>上线分期与验收</h2>
+    <div class="road">
+      <div class="phase">
+        <div class="ph">P0 · MVP（发布即存证 MVP 基础上 +1 周）</div>
+        <h4>跑通能收钱的单次闭环</h4>
+        <p>免费首件（终身 1 件）+ 单次 ¥9.9 微信支付；订单创建 / 回调 / 幂等 / 主动查单；额度扣减与失败返还；价格页与下单页合规标识 + <code>/disclaimer</code>；订单对账脚本。</p>
+      </div>
+      <div class="phase">
+        <div class="ph">P1 · 订阅与机构</div>
+        <h4>把经常性收入做起来</h4>
+        <p>创作者 ¥99/年（微信 + 支付宝）；机构 ¥999/年起（对公转账 + 专票）；订单查询与权益接口；到期提醒与降档；Webhook；优惠码；对账平台化。</p>
+      </div>
+      <div class="phase">
+        <div class="ph">P2 · 规模化</div>
+        <h4>扩展与精细化运营</h4>
+        <p>机构加量包、团队权限细化、API 用量计费、年度账单、自动续费（须单独合规评审）、渠道与代理合作。</p>
+      </div>
+    </div>
+
+    <h3>P0 验收标准（Given / When / Then）</h3>
+    <div class="ac">
+      <div class="ach">ACCEPTANCE CRITERIA</div>
+      <ul>
+        <li>给定新用户，当首次提交并通过审核时，可免费完成 1 件存证并下载证书；第二次提交时返回 402 并展示价格页</li>
+        <li>给定用户选择单次存证，当调用 POST /orders 时，返回 pending 订单与支付参数；金额为 990 分</li>
+        <li>给定支付成功回调且验签通过，当处理完成时，订单变为 paid，用户 single_credits +1，重复回调不重复发放</li>
+        <li>给定支付回调金额与订单不一致，当校验时，拒绝入账、订单不变更、记录告警</li>
+        <li>给定 pending 订单 15 分钟未支付，当定时任务扫描时，订单自动关闭并通知渠道关单</li>
+        <li>给定审核拒绝，当作品被拒时，不扣额度，页面展示拒绝原因与重提入口</li>
+        <li>给定批次上链失败且重试超限，当任务失败时，自动返还 1 件额度并写审计日志</li>
+        <li>给定价格页、下单页与离线证书，当检查时，均可见「存证服务 · 非法律意见 · 不替代版权登记」且链接到 /disclaimer</li>
+        <li>给定 7 天内未使用的 paid 订单，当申请退款并通过时，原路全额退回，订单变为 refunded，未用额度作废</li>
+        <li>给定每日 T+1，当对账任务运行时，输出渠道账单与平台订单的差异清单</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section id="s11">
+    <div class="chap"><span class="idx">11</span><span class="dot"></span><span class="idx">风险</span></div>
+    <h2>风险与应对</h2>
+    <table>
+      <tr><th>风险</th><th>触发</th><th>应对</th></tr>
+      <tr><td>支付资质未就绪</td><td>经营主体 / 商户号审批中</td><td>先免费内测，不拉起真实收款；价格页标注「内测定价」；资质齐备后灰度开放</td></tr>
+      <tr><td>回调丢失 / 延迟</td><td>渠道通知失败</td><td>主动查单补偿（5 分钟 × 30 分钟）+ T+1 对账 + 差异工单</td></tr>
+      <tr><td>用户误解「花钱买版权」</td><td>对存证与确权概念混淆</td><td>全链路非法律意见标识、下单强制勾选、客服话术统一、/disclaimer 专页说明</td></tr>
+      <tr><td>退款纠纷</td><td>用户对「已上链不退」有异议</td><td>支付前明示退款规则并留痕；未使用全额退；争议走工单并保留审计记录</td></tr>
+      <tr><td>免费额度滥用</td><td>批量注册薅首件</td><td>手机号 + 实名 + 同人限 1 次 + 设备 / IP 风控 + 20 件/日 限流</td></tr>
+      <tr><td>价格被吐槽 / 不买单</td><td>转化率低于预期</td><td>先调权益组合而非直接降价；用首年优惠（留痕原价）做 A/B 测试；保住 ¥0 体验入口</td></tr>
+      <tr><td>上链成本波动</td><td>比特币费率飙升</td><td>批量打包 + 延长批次窗口；不阻塞发布，先发回执版证书；必要时转 OTS 聚合</td></tr>
+      <tr><td>渠道费率或规则调整</td><td>支付政策变化</td><td>重新核算成本；对机构大额引入对公转账降低通道费</td></tr>
+      <tr><td>自动续费投诉</td><td>未来误开自动续费</td><td>P0 不做自动续费；若做须显著告知 + 扣费前 5 日提醒 + 一键取消，并经合规评审</td></tr>
+    </table>
+  </section>
+
+  <!-- 12 -->
+  <section id="s12">
+    <div class="chap"><span class="idx">附</span><span class="dot"></span><span class="idx">附录</span></div>
+    <h2>术语与关联文档</h2>
+    <div class="dict">
+      <div><b>single_credits</b> <span>单次存证剩余次数，永久有效，退款时未用部分作废</span></div>
+      <div><b>quota_used</b> <span>当前订阅周期已用额度（创作者按月、机构按年）</span></div>
+      <div><b>公平使用</b> <span>创作者无限件的合理上限：单月 ≤ 1000 件</span></div>
+      <div><b>out_trade_no</b> <span>平台生成的订单号，传给支付渠道的唯一单号</span></div>
+      <div><b>PAYMENT_REQUIRED</b> <span>402 错误码：未支付，前端应拉起支付</span></div>
+      <div><b>QUOTA_EXCEEDED</b> <span>402 错误码：额度用尽，前端应引导购买套餐</span></div>
+      <div><b>存在性证明</b> <span>证明内容在某时刻已存在且未被改动；不等于确权</span></div>
+      <div><b>非法律意见</b> <span>平台不提供法律意见、不替代版权登记 / 公证 / 鉴定</span></div>
+    </div>
+    <table>
+      <tr><th>关联文档 / 页面</th><th>位置</th><th>关系</th></tr>
+      <tr><td>发布即存证 PRD</td><td>docs/prd-publish-to-prove.html（ipr-red 仓库）</td><td>本 PRD 细化其第 09 章「定价与商业逻辑」及其接口 / 数据模型</td></tr>
+      <tr><td>接口契约</td><td>openapi.yaml（POST /v1/orders）</td><td>订单创建接口与字段以契约与 fixtures 为准</td></tr>
+      <tr><td>免责声明页</td><td>https://ipr.red/disclaimer</td><td>非法律意见标识的落地页面，所有价格 / 下单 / 证书入口均须链接</td></tr>
+      <tr><td>价格页（原型）</td><td>https://ipr.red/publish#pricing</td><td>展示内测定价；当前为前端原型，未接真实收款</td></tr>
+      <tr><td>共识存证协议 CEP</td><td>docs/cep-charter-and-standard-v0.1.html</td><td>存证语义与治理边界（存证 ≠ 确权）</td></tr>
+    </table>
+  </section>
+
+  <div class="end">
+    <p>先免费试一次，<br>再让值得的人付费。</p>
+    <div class="sub">IPR.RED · 发布即存证 · 收费方案 PRD v1.0 · 2026-12-19</div>
+  </div>
+  <div class="foot">ipr.red · 存证服务 · 非法律意见 · 不替代版权登记 · 本 PRD 为内部开发文档，接入真实支付前完成主体与商户资质核验</div>
+</main>
+</div>
+</body>
+</html>
