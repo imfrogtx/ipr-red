@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识产权革命 · 完整体系</title>
+<style>
+  :root{
+    --red:#C0392B; --red-deep:#922B21; --red-soft:#FBE9E7; --red-line:#F5C6C0;
+    --ink:#1C1C1C; --ink-2:#4A4A4A; --ink-3:#7B7B7B;
+    --paper:#FBFAF8; --card:#FFFFFF; --line:#E8E4DE; --gold:#B8860B;
+    --shadow:0 1px 3px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.85;font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:230px 1fr;gap:56px}
+  /* ---------- 侧栏 ---------- */
+  nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:48px 0 40px;align-self:start}
+  nav .brand{font-size:13px;letter-spacing:.14em;color:var(--red);font-weight:700;margin-bottom:6px}
+  nav .brandsub{font-size:11px;color:var(--ink-3);margin-bottom:26px;letter-spacing:.05em}
+  nav a{display:block;font-size:13px;color:var(--ink-2);text-decoration:none;padding:6px 0 6px 12px;border-left:2px solid transparent;transition:.18s}
+  nav a:hover{color:var(--red);border-left-color:var(--red-line)}
+  nav a .n{color:var(--ink-3);font-size:11px;margin-right:8px;font-variant-numeric:tabular-nums}
+  nav .divider{height:1px;background:var(--line);margin:16px 0}
+  /* ---------- 主体 ---------- */
+  main{padding:56px 0 120px;min-width:0}
+  /* 封面 */
+  .cover{padding:36px 0 60px;border-bottom:3px solid var(--red);margin-bottom:20px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--red);border:1px solid var(--red-line);border-radius:20px;padding:5px 14px;margin-bottom:26px}
+  .cover h1{font-size:56px;line-height:1.15;letter-spacing:-.02em;font-weight:800;margin-bottom:8px}
+  .cover h1 em{font-style:normal;color:var(--red)}
+  .cover .en{font-size:15px;letter-spacing:.18em;color:var(--ink-3);margin-bottom:32px}
+  .thesis{font-size:20px;line-height:1.75;color:var(--ink);border-left:4px solid var(--red);padding:4px 0 4px 22px;max-width:760px}
+  .thesis strong{color:var(--red-deep)}
+  .meta{margin-top:34px;display:flex;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+  .meta b{color:var(--ink-2);font-weight:600}
+  /* 章节 */
+  section{padding:54px 0 8px;scroll-margin-top:20px}
+  .chap{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .chap .idx{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.1em}
+  .chap .dot{width:22px;height:2px;background:var(--red-line)}
+  h2{font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.01em}
+  h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:var(--ink)}
+  h3 .tag{font-size:11px;color:var(--red);font-weight:600;letter-spacing:.08em;display:block;margin-bottom:2px}
+  p{margin:12px 0;color:var(--ink-2)}
+  .lead{font-size:17px;color:var(--ink);line-height:1.8}
+  strong{color:var(--ink);font-weight:700}
+  .red{color:var(--red);font-weight:700}
+  /* 卡片 */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+  .card .ic{font-size:12px;letter-spacing:.1em;color:var(--red);font-weight:700;margin-bottom:10px}
+  .card h4{font-size:16px;margin-bottom:8px;font-weight:700}
+  .card p{font-size:14px;line-height:1.7;margin:0}
+  .card.accent{background:var(--red-soft);border-color:var(--red-line)}
+  /* 引用 */
+  blockquote{margin:24px 0;padding:22px 26px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:0 10px 10px 0;font-size:17px;line-height:1.8;color:var(--ink)}
+  blockquote .src{display:block;font-size:12px;color:var(--ink-3);margin-top:10px}
+  /* 数据表 */
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+  th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--red-soft);color:var(--red-deep);font-weight:700;font-size:13px;letter-spacing:.03em}
+  tr:last-child td{border-bottom:none}
+  td:first-child{font-weight:600;color:var(--ink)}
+  /* 阶梯 */
+  .steps{counter-reset:step;margin:24px 0}
+  .step{position:relative;padding:0 0 22px 62px;counter-increment:step}
+  .step::before{content:counter(step);position:absolute;left:0;top:0;width:38px;height:38px;background:var(--red);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .step::after{content:"";position:absolute;left:18.5px;top:42px;bottom:2px;width:1px;background:var(--red-line)}
+  .step:last-child::after{display:none}
+  .step h4{font-size:16px;margin:6px 0 4px;font-weight:700}
+  .step p{font-size:14px;margin:0}
+  /* 双栏对比 */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+  .panel{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--card)}
+  .panel .dom{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:20px;font-weight:700;color:var(--red);margin-bottom:4px}
+  .panel h4{font-size:15px;color:var(--ink-3);font-weight:500;margin-bottom:16px}
+  .panel ul{list-style:none;font-size:14px}
+  .panel li{padding:7px 0 7px 20px;position:relative;border-top:1px solid var(--line)}
+  .panel li::before{content:"—";position:absolute;left:0;color:var(--red)}
+  /* 金句 */
+  .slogans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:22px 0}
+  .slogan{padding:20px 22px;background:var(--ink);color:#fff;border-radius:10px;font-size:17px;font-weight:600;line-height:1.5}
+  .slogan span{color:#F1948A}
+  /* 宣言 */
+  .manifesto{background:linear-gradient(160deg,#922B21,#C0392B);color:#fff;border-radius:16px;padding:44px 46px;margin:26px 0;box-shadow:var(--shadow)}
+  .manifesto h3{color:#fff;margin:0 0 20px;font-size:24px}
+  .manifesto p{color:rgba(255,255,255,.94);font-size:16px;line-height:2}
+  .manifesto .sig{display:block;margin-top:24px;font-size:13px;letter-spacing:.12em;color:rgba(255,255,255,.75)}
+  /* 路线图 */
+  .road{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:24px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .phase{padding:24px;background:var(--card);border-right:1px solid var(--line)}
+  .phase:last-child{border-right:none}
+  .phase .ph{font-size:11px;letter-spacing:.12em;color:var(--red);font-weight:700;margin-bottom:8px}
+  .phase h4{font-size:17px;margin-bottom:10px}
+  .phase p{font-size:13.5px;line-height:1.7;margin:0}
+  /* 边界提示 */
+  .caveat{background:#FFF9E6;border:1px solid #F0E0A8;border-radius:10px;padding:20px 24px;margin:22px 0}
+  .caveat .ch{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.06em;margin-bottom:8px}
+  .caveat p{font-size:14px;margin:6px 0;color:#6B5B1E}
+  /* 词典 */
+  .dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 26px;margin:20px 0}
+  .dict div{padding:10px 0;border-bottom:1px dashed var(--line)}
+  .dict b{color:var(--red-deep)}
+  .dict span{color:var(--ink-2);font-size:14px}
+  /* 尾声 */
+  .end{padding:60px 0 0;text-align:center;border-top:3px solid var(--red);margin-top:60px}
+  .end p{font-size:22px;font-weight:700;color:var(--ink);line-height:1.7}
+  .end .sub{font-size:14px;color:var(--ink-3);font-weight:400;margin-top:16px}
+  .foot{text-align:center;font-size:12px;color:var(--ink-3);padding:40px 0 0;line-height:1.9}
+
+  @media(max-width:900px){
+    .wrap{grid-template-columns:1fr;gap:0}
+    nav{position:static;height:auto;padding:24px 0;border-bottom:1px solid var(--line);margin-bottom:10px}
+    nav a{display:inline-block;margin-right:14px;border-left:none;border-bottom:2px solid transparent}
+    .cover h1{font-size:40px}
+    .two,.road{grid-template-columns:1fr}
+    .phase{border-right:none;border-bottom:1px solid var(--line)}
+  }
+  @media print{
+    nav{display:none}.wrap{display:block;max-width:100%}main{padding:0}
+    body{background:#fff}.card,.panel,table,.manifesto{box-shadow:none}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <div class="brand">知识产权革命</div>
+  <div class="brandsub">IPR · RED — 完整体系</div>
+  <a href="#cover"><span class="n">00</span>卷首 · 时代判断</a>
+  <div class="divider"></div>
+  <a href="#c1"><span class="n">01</span>为什么必须革命</a>
+  <a href="#c2"><span class="n">02</span>什么是知识产权革命</a>
+  <a href="#c3"><span class="n">03</span>思想根基</a>
+  <a href="#c4"><span class="n">04</span>技术机制</a>
+  <a href="#c5"><span class="n">05</span>确权路径</a>
+  <a href="#c6"><span class="n">06</span>双革命协同</a>
+  <a href="#c7"><span class="n">07</span>生态定位</a>
+  <a href="#c8"><span class="n">08</span>话语体系</a>
+  <a href="#c9"><span class="n">09</span>路线图</a>
+  <a href="#c10"><span class="n">10</span>风险与边界</a>
+  <div class="divider"></div>
+  <a href="#end"><span class="n">终</span>尾声</a>
+</nav>
+
+<main>
+
+<div class="cover" id="cover">
+  <span class="kicker">生态战略 · 第二级火箭</span>
+  <h1>知识产权<em>革命</em></h1>
+  <div class="en">THE INTELLECTUAL PROPERTY REVOLUTION &nbsp;·&nbsp; IPR.RED</div>
+  <p class="thesis">
+    这不是一场颠覆政权的革命，而是一场<strong>颠覆"垄断确权权"的革命</strong>。<br>
+    它要做的只有一件事：把确权的权力，从自上而下的机构，交还给自下而上的创造者共同体——
+    用<strong>数学信用</strong>替代国家信用作为信任基础，用<strong>社会共识</strong>替代行政授权作为效力来源。
+  </p>
+  <div class="meta">
+    <span><b>域名</b> &nbsp;ipr.red</span>
+    <span><b>性质</b> &nbsp;颠覆性革命 · 确权重构</span>
+    <span><b>路径</b> &nbsp;共识先行 · 国家追认</span>
+    <span><b>定位</b> &nbsp;生态系统确权基础设施</span>
+  </div>
+</div>
+
+<!-- 01 -->
+<section id="c1">
+  <div class="chap"><span class="idx">CHAPTER 01</span><span class="dot"></span></div>
+  <h2>为什么必须革命：一个时代错配</h2>
+  <p class="lead">革命不是选择，是被逼出来的。当创造的速度与确权的速度不再处于同一个世界，制度就从保护变成了桎梏。</p>
+
+  <h3><span class="tag">1.1 · 速度的错配</span>两个世界，两套时间</h3>
+  <p>今天的创造者，尤其是<strong>超级个体</strong>——一个人就是一家公司，一个人就是一个品牌——其迭代速度是以<strong>天</strong>甚至<strong>小时</strong>计算的。品牌点幂（PINPAI.ME）让一个品牌从个体的点状萌发，变成指数级的裂变传播。而确权体系的时间刻度，是以<strong>年</strong>计算的。</p>
+
+  <div class="cards">
+    <div class="card accent">
+      <div class="ic">数字世界</div>
+      <h4>以秒计</h4>
+      <p>一个想法上午发布，下午传遍全网；一个品牌一天裂变出无数衍生表达。创造即传播，传播即价值。</p>
+    </div>
+    <div class="card">
+      <div class="ic">制度世界 · 官方数据</div>
+      <h4>以年计</h4>
+      <p>据国家知识产权局 2025 年报：发明专利平均审查周期 <strong>15 个月</strong>，商标注册平均审查周期 <strong>4 个月</strong>——这已是官方所称"相同审查制度下国际最快水平"。</p>
+    </div>
+  </div>
+
+  <blockquote>
+    已是"国际最快"，却仍与超级个体的迭代速度差着两个数量级。问题不在于谁不够努力，而在于两套系统<strong>根本不在同一个世界里</strong>。
+  </blockquote>
+
+  <h3><span class="tag">1.2 · 四重失灵</span>现行制度的结构性缺陷</h3>
+  <table>
+    <tr><th>失灵</th><th>表现</th><th>对创造者的伤害</th></tr>
+    <tr><td>慢</td><td>专利 15 个月、商标 4 个月，版权登记亦需时日</td><td>创造的热度过去，证书才到；窗口期早已错失</td></tr>
+    <tr><td>漏</td><td>恶意抢注、囤积、"心机商标"治理难题（CNIPA 年报亦点名）</td><td>真正的创作者反而被抢先者卡住喉咙</td></tr>
+    <tr><td>贵</td><td>维权路径长、诉讼成本高、举证困难</td><td>个体创作者维权不经济，只能忍气吞声</td></tr>
+    <tr><td>悖论</td><td>想确权就得先公开，一公开就暴露在抄袭之下</td><td>公开即风险，不公开即无法确权——进退两难</td></tr>
+  </table>
+
+  <h3><span class="tag">1.3 · 刻舟求剑</span>制度的方向，走反了</h3>
+  <p>知识产权制度最初是<strong>自下而上</strong>生长的：它源于创作者本身，是保护所有者的自然权利（见第三章）。但发展到今天，它变成了一套<strong>自上而下</strong>的授权体系——没有机构的盖章，你的创造就不被承认。</p>
+  <p>时代变了，创造的方式变了，创造者群体变了。此时仍坚持从上往下，就是<strong>刻舟求剑</strong>：船已经驶远，却还在船舷上刻着旧记号去寻找落水的剑。制度必须<strong>重新从下而上</strong>生长一次——这一次，长在数学与共识之上。</p>
+</section>
+
+<!-- 02 -->
+<section id="c2">
+  <div class="chap"><span class="idx">CHAPTER 02</span><span class="dot"></span></div>
+  <h2>什么是知识产权革命</h2>
+  <p class="lead">给它一个精确的定义，然后划定它的边界——它是什么，它不是什么。</p>
+
+  <blockquote>
+    <strong>知识产权革命</strong>：以数学信用替代国家信用作为确权的信任基础，以社会共识替代行政授权作为确权的效力来源，以"先公开存证、后国家追认"替代"先申请授权、后公开使用"的一整套全新确权范式。
+    <span class="src">— 体系核心定义</span>
+  </blockquote>
+
+  <h3><span class="tag">2.1 · 三大转向</span>革命的三个轴心</h3>
+  <table>
+    <tr><th>维度</th><th>旧范式</th><th>新范式（革命）</th></tr>
+    <tr><td>信任基础</td><td>国家信用 · 机构背书</td><td><span class="red">数学信用 · 可验证即信任</span></td></tr>
+    <tr><td>权力方向</td><td>自上而下 · 授权才有效</td><td><span class="red">自下而上 · 创造即确权</span></td></tr>
+    <tr><td>程序顺序</td><td>先授权 → 后公开</td><td><span class="red">先公开存证 → 后国家追认</span></td></tr>
+  </table>
+
+  <h3><span class="tag">2.2 · 它不是什么</span>划清边界，才不会被误读</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="ic">不是 · 无政府</div>
+      <h4>不是否定秩序</h4>
+      <p>它不是无政府主义，不是拒绝国家。恰恰相反——它要的是"共识先行，国家追认"，最终让国家认证去追认已经形成的共识。</p>
+    </div>
+    <div class="card">
+      <div class="ic">不是 · 否定国家</div>
+      <h4>只差一道认证</h4>
+      <p>共识确权之后，唯一缺的只是国家知识产权局的一纸证书。而这道证书，在共识面前只是迟早的手续——它必须追认既成的事实。</p>
+    </div>
+    <div class="card accent">
+      <div class="ic">是 · 归还权力</div>
+      <h4>把确权权还给创造者</h4>
+      <p>革命的对象从来不是社会秩序，而是"谁有权定义归属"这件事的垄断。把答案从机构手里，交还给创造者共同体。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="c3">
+  <div class="chap"><span class="idx">CHAPTER 03</span><span class="dot"></span></div>
+  <h2>思想根基：回到洛克，超越洛克</h2>
+  <p class="lead">这场革命不是凭空的反叛，它有一个清晰的学术谱系——它要做的，是让制度回到它最初的哲学起点，再用技术把它推进到下一个阶段。</p>
+
+  <h3><span class="tag">3.1 · 洛克</span>劳动即所有：知识产权的原点</h3>
+  <p>洛克的<strong>劳动财产权理论</strong>是知识产权制度最重要的哲学源头。他的逻辑简洁而有力：人对自身享有所有权，因而对自己的劳动享有所有权，进而对劳动成果享有财产权。知识产品是脑力劳动的成果，所以创造者理应享有权利。这一理论直接催生了世界上最早的著作权法——《安娜女王法》。</p>
+  <blockquote>
+    "我的劳动使它们脱离原来所处的共同状态，确定了我对于它们的财产权。"
+    <span class="src">— 洛克 · 劳动财产权理论</span>
+  </blockquote>
+  <p><strong>革命的第一层含义，就是回到洛克：</strong>确权的正当性来自创造本身，而非机构的授予。制度偏离了这个原点太久，革命是回归。</p>
+
+  <h3><span class="tag">3.2 · 黑格尔</span>创造物是人格的扩张</h3>
+  <p>黑格尔的<strong>人格论</strong>提供了第二条支柱：人有权把意志体现在物中，使物成为"我的"。创造物是创造者人格的外化与扩张。这意味着知识产权不只是财产权，更是人格权——谁的意志，谁的印记，谁的主张。</p>
+
+  <h3><span class="tag">3.3 · 数学信用</span>为什么它比国家信用更高</h3>
+  <p>国家信用依赖的是"机构不会说谎"这一假设——它可能被质疑、被操纵、被时间侵蚀。而数学信用依赖的是<strong>可验证性</strong>：任何人都可以用同一套算法得出同一结论，不需要信任任何人的诚实。</p>
+  <div class="cards">
+    <div class="card"><div class="ic">HASH</div><h4>哈希指纹</h4><p>任何内容都被压缩成唯一指纹，改动一个字节，指纹全变。内容的身份，不再靠声明，而靠计算。</p></div>
+    <div class="card"><div class="ic">TIMESTAMP</div><h4>可信时间戳</h4><p>谁先谁后，铁证如山。"我第一次出现"这件事，第一次可以被精确、公开、不可抵赖地证明。</p></div>
+    <div class="card"><div class="ic">CONSENSUS</div><h4>分布式共识</h4><p>多人共同见证、审计、记账，无人能单独篡改。信用不系于一个点，而分布于整个网络。</p></div>
+  </div>
+  <p>这就是"数学信用高于国家信用"的真正含义：<strong>它不是说数学比国家更权威，而是说数学的可验证性，比任何机构的自我声明都更可靠。</strong></p>
+
+  <h3><span class="tag">3.4 · 认识论</span>从下而上，螺旋上升</h3>
+  <p>制度的演化不是直线，而是螺旋：从下而上（劳动即所有）→ 自上而下（国家授权）→ 再回到从下而上（共识 + 数学信用）。这不是简单的重复，而是在更高技术基础上的复归——马克思主义所谓"否定之否定"，在确权领域的一次具体展开。</p>
+</section>
+
+<!-- 04 -->
+<section id="c4">
+  <div class="chap"><span class="idx">CHAPTER 04</span><span class="dot"></span></div>
+  <h2>技术机制：数学信用如何工作</h2>
+  <p class="lead">理念要落地，靠的是一套已经成熟、且已被司法体系接纳的技术。数学信用不是隐喻，是可以运行的基础设施。</p>
+
+  <h3><span class="tag">4.1 · 四块基石</span>技术组件与它们解决的信任问题</h3>
+  <table>
+    <tr><th>技术组件</th><th>解决什么</th><th>对应革命诉求</th></tr>
+    <tr><td>哈希算法</td><td>为内容生成唯一、不可伪造的数字指纹</td><td>"这就是我的作品"，可证</td></tr>
+    <tr><td>可信时间戳</td><td>锁定内容存在的精确时点</td><td>"我比他先"，可证</td></tr>
+    <tr><td>分布式账本</td><td>多方共同记账，单独一方无法篡改</td><td>信用不系于单一机构</td></tr>
+    <tr><td>共识见证 / 审计</td><td>更多人见证、审查、认可</td><td>社会共识决定归属</td></tr>
+    <tr><td>智能合约</td><td>条件满足即自动执行</td><td>减少人为干预与执行成本</td></tr>
+  </table>
+
+  <h3><span class="tag">4.2 · 司法现实</span>这不是空想：已被法律体系接纳</h3>
+  <p>最关键的一点：数学信用早已不是理论设想，它已经进入司法体系，被当作<strong>证据层</strong>接纳。</p>
+  <div class="cards">
+    <div class="card accent"><div class="ic">2018.06.28</div><h4>全国首例</h4><p>杭州互联网法院"华泰诉道同案"，全国首次确认区块链存证的法律效力——哈希值上链形成的证据链被法院采信。</p></div>
+    <div class="card"><div class="ic">2018.09</div><h4>司法解释确认</h4><p>最高人民法院《关于互联网法院审理案件若干问题的规定》第 11 条，首次以司法解释形式确认区块链等技术手段固定的电子数据效力。</p></div>
+    <div class="card"><div class="ic">2019</div><h4>规模化运行</h4><p>杭州互联网法院司法区块链上线；至 2019 年 8 月上链数据超 12.2 亿条，相关案件调撤率达 98% 以上。</p></div>
+  </div>
+  <p>这些事实说明：革命的<strong>技术地基已经打好</strong>。缺的不是技术，而是把技术从"证据工具"提升为"确权范式"的制度想象与集体实践。</p>
+
+  <h3><span class="tag">4.3 · 双向不可抵赖</span>革命最硬的那一点</h3>
+  <blockquote>
+    我第一次出现，就在公共的、有公信力的链上登记存证。<br>
+    如果我抄袭了别人，别人的时间戳在前，我抵赖不了；<br>
+    如果别人抄袭了我，我的时间戳在前，他也抵赖不了。
+  </blockquote>
+  <p>这种<strong>双向不可抵赖</strong>，是旧制度给不了的。旧体系里，举证是弱者的负担；在数学信用里，时间顺序本身就是证据。这正是"人类数学信用"相对于"国家信用"的降维优势。</p>
+</section>
+
+<!-- 05 -->
+<section id="c5">
+  <div class="chap"><span class="idx">CHAPTER 05</span><span class="dot"></span></div>
+  <h2>确权路径：从创作到归属的四层阶梯</h2>
+  <p class="lead">理念如何变成行动？一条清晰的路径：创作即存证，存证即公示，公示即共识，共识即确权。</p>
+
+  <div class="steps">
+    <div class="step"><h4>创作即存证</h4><p>作品诞生的瞬间，生成哈希指纹并写入时间戳，上链固定。确权不再等到"申请之后"，而与创造同步发生。</p></div>
+    <div class="step"><h4>存证即公示</h4><p>存证记录公开可查，形成不可争辩的"在先事实"。公开不再意味着暴露于风险，而意味着确权的第一步已经完成。</p></div>
+    <div class="step"><h4>公示即共识</h4><p>更多人见证、审计、审查、认可。共识在积累中自然形成——它的公信力来自参与者的广度，而非某个机构的权威。</p></div>
+    <div class="step"><h4>共识即确权</h4><p>共识形成的归属，效力超过单一机构背书。此时国家知识产权局的一纸认证，只是对既成共识的追认——把社会共识，翻译成国家语言。</p></div>
+  </div>
+
+  <div class="caveat">
+    <div class="ch">◆ 必须诚实面对的边界</div>
+    <p><strong>存证 ≠ 确权。</strong>链上存证解决的是"谁先在、谁创作"的<strong>证据问题</strong>，但不自动解决"是否应授予独占权"的<strong>授权问题</strong>——后者还涉及在先权利冲突、新颖性/显著性审查、公共利益平衡等，这些目前仍是官方确权的核心职能。</p>
+    <p>因此体系对外传播时，最稳妥的定位是：<strong>共识存证 = 官方确权的前置证据层</strong>。它让确权更快、更公平、更难抵赖，但不是要立刻取代国家授权。话术上保留"数学信用"的锋芒，机制上讲清"证据层 → 授权层"的衔接，才能既鼓舞人心，又经得起专业追问。</p>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="c6">
+  <div class="chap"><span class="idx">CHAPTER 06</span><span class="dot"></span></div>
+  <h2>双革命协同：两级火箭</h2>
+  <p class="lead">域名革命与知识产权革命，不是两件孤立的事，而是同一场解放的两级——先解放表达的工具，再解放权利的归属。</p>
+
+  <div class="two">
+    <div class="panel">
+      <div class="dom">dnr.pub</div>
+      <h4>域名革命 · 平权革命</h4>
+      <ul>
+        <li>破：只有 .com 才正规的头脑成见</li>
+        <li>立：多元后缀都是待释放的金库</li>
+        <li>性质：心智解放，温和平权</li>
+        <li>层级：第一级火箭 · 解放表达工具</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="dom">ipr.red</div>
+      <h4>知识产权革命 · 颠覆革命</h4>
+      <ul>
+        <li>破：国家垄断确权、蜗牛式速度</li>
+        <li>立：共识确权、数学信用</li>
+        <li>性质：制度重构，颠覆式</li>
+        <li>层级：第二级火箭 · 解放权利归属</li>
+      </ul>
+    </div>
+  </div>
+
+  <blockquote>
+    两场革命的共同内核：<strong>把被少数人垄断的稀缺资源，还给所有人。</strong><br>
+    域名革命让表达平权，知识产权革命让确权平权。前者改变人们"用什么表达"，后者改变人们"凭什么拥有"。
+  </blockquote>
+  <p>后缀选择的差异，正是两场革命烈度差异的精确映射：<code>.pub</code> 取 public 的公共、平权之意，温和地邀请；<code>.red</code> 取红色革命的颠覆、重构之意，鲜明地宣战。两个域名各归其位，互相成就。</p>
+</section>
+
+<!-- 07 -->
+<section id="c7">
+  <div class="chap"><span class="idx">CHAPTER 07</span><span class="dot"></span></div>
+  <h2>生态定位：知识产权革命在系统中的位置</h2>
+  <p class="lead">这两场革命不是独立项目，而是整个生态系统的战略基础设施。理解它的位置，才知道它为何必须存在。</p>
+
+  <h3><span class="tag">7.1 · 生态版图</span>它服务于谁</h3>
+  <p>生态系统的构成是：<strong>超级个体 → 品牌点幂（PINPAI.ME）→ 品牌 → OPC → 人民 → 共同体</strong>。知识产权革命在这个链条中扮演的角色，是<strong>确权基础设施</strong>——让链条上每一层的创造，都能被即时承认、被保护、被流转。</p>
+
+  <h3><span class="tag">7.2 · 三级点幂</span>从个体到权利的指数化</h3>
+  <div class="cards">
+    <div class="card"><div class="ic">LEVEL 1</div><h4>个体点幂</h4><p>一个超级个体，通过互联网放大为一家公司。这一步已经发生。</p></div>
+    <div class="card"><div class="ic">LEVEL 2</div><h4>品牌点幂</h4><p>品牌从个体的点状萌发，指数级裂变传播（PINPAI.ME 的核心）。这一步正在发生。</p></div>
+    <div class="card accent"><div class="ic">LEVEL 3</div><h4>权利点幂</h4><p>当每一次裂变都能即时确权，权利本身也指数化增长——这是知识产权革命要 unlock 的下一级。</p></div>
+  </div>
+
+  <h3><span class="tag">7.3 · 生态健康</span>为什么它不可替代</h3>
+  <p>没有即时确权，品牌点幂的每一次裂变都暴露在被抢注、被抄袭的风险中，生态无法健康、快速地生长。知识产权革命通过<strong>共识的力量</strong>，让创造者不必再向旧制度低头等待，从而使整个生态能够轻装、高速地演进。它是生态系统的<strong>免疫系统</strong>——保护创造，就是保护生态本身。</p>
+</section>
+
+<!-- 08 -->
+<section id="c8">
+  <div class="chap"><span class="idx">CHAPTER 08</span><span class="dot"></span></div>
+  <h2>话语体系：口号、宣言与概念</h2>
+  <p class="lead">革命需要自己的语言。以下是可直接用于传播的核心话语。</p>
+
+  <h3><span class="tag">8.1 · 核心口号</span>可传播的锤子</h3>
+  <div class="slogans">
+    <div class="slogan">发布即确权，<span>共识即信用</span></div>
+    <div class="slogan"><span>数学信用</span>，高于国家信用</div>
+    <div class="slogan">我存在，<span>故我确权</span></div>
+    <div class="slogan">从下而上，<span>重新生长</span></div>
+    <div class="slogan"><span>刻舟求剑者</span>，不配定义未来</div>
+    <div class="slogan">确权的权力，<span>还给创造者</span></div>
+  </div>
+
+  <h3><span class="tag">8.2 · 革命宣言</span>完整文本</h3>
+  <div class="manifesto">
+    <h3>知识产权革命宣言</h3>
+    <p>我们相信，创造的价值，不该由盖章的速度决定。</p>
+    <p>我们相信，一个超级个体的灵光，配得上一场与跨国公司同等的保护。</p>
+    <p>我们相信，确权的正当性来自劳动与人格，来自创造本身的那一刻——而不是来自数月之后的窗口与批文。</p>
+    <p>我们相信，信用可以有更高的形态：不是机构的承诺，而是数学的必然；不是权威的宣告，而是众人的共识。</p>
+    <p>当制度以蜗牛的速度追赶以光速创造的时代的脚步，我们选择不再等待。我们先发布，让更多人见证、审计、认可；我们用共识决定归属，用数学锁定先后。国家那一纸证书，终将追认我们已经共同确认的事实。</p>
+    <p>这不是无政府，这是把被垄断的确权权，还给每一个创造者。<br>这不是破坏，这是让制度回到它应有的起点，然后重新生长。</p>
+    <p>知识产权革命——从下而上，共识确权，数学为证。</p>
+    <span class="sig">IPR.RED · 知识产权革命</span>
+  </div>
+
+  <h3><span class="tag">8.3 · 概念词典</span>统一术语</h3>
+  <div class="dict">
+    <div><b>数学信用</b> — <span>以可验证的算法取代机构背书作为信任基础</span></div>
+    <div><b>共识确权</b> — <span>由共同体的见证与认可决定权利归属</span></div>
+    <div><b>存证先行</b> — <span>创作瞬间即上链固定，确权与创造同步</span></div>
+    <div><b>国家追认</b> — <span>官方认证对既成共识的确认与翻译</span></div>
+    <div><b>双向不可抵赖</b> — <span>时间戳让抄袭者与被抄袭者都无法否认</span></div>
+    <div><b>刻舟求剑</b> — <span>以旧制度应对新时代的错配隐喻</span></div>
+    <div><b>权利点幂</b> — <span>确权即时化后权利本身的指数级增长</span></div>
+    <div><b>双革命</b> — <span>域名革命（平权）+ 知识产权革命（颠覆）</span></div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section id="c9">
+  <div class="chap"><span class="idx">CHAPTER 09</span><span class="dot"></span></div>
+  <h2>路线图：从立论到追认</h2>
+  <p class="lead">革命分三步走：先把话说清楚，再把人聚起来，最后让制度来追认。</p>
+  <div class="road">
+    <div class="phase">
+      <div class="ph">PHASE 01</div>
+      <h4>立论</h4>
+      <p>发布体系文本与宣言，建立话语框架。让"知识产权革命"从一个主张，变成一套可被引用、可被引申的完整叙事。</p>
+    </div>
+    <div class="phase">
+      <div class="ph">PHASE 02</div>
+      <h4>见证</h4>
+      <p>凝聚首批实践者，形成共识社区与见证网络。用真实的存证实践积累案例，让共识从理念变成可观测的事实。</p>
+    </div>
+    <div class="phase">
+      <div class="ph">PHASE 03</div>
+      <h4>追认</h4>
+      <p>对接司法区块链与存证平台，推动共识证据与官方确权程序的衔接。让国家认证成为共识的追认者，而非门槛。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="c10">
+  <div class="chap"><span class="idx">CHAPTER 10</span><span class="dot"></span></div>
+  <h2>风险与边界：诚实地看</h2>
+  <p class="lead">一套能经得起追问的体系，必须自己先把最难的问题说透。</p>
+  <div class="caveat">
+    <div class="ch">◆ 边界一 · 存证不等于确权</div>
+    <p>链上证据解决"谁先在"，不解决"是否独占"。在先权利冲突、新颖性/显著性、公共利益平衡，目前仍需官方判断。体系的正确表述是"前置证据层"，而非"取代授权"。</p>
+  </div>
+  <div class="caveat">
+    <div class="ch">◆ 边界二 · 数学信用的技术前提</div>
+    <p>哈希与时间戳的价值，建立在"上链内容真实"之上——链保证的是"上链之后不可改"，不保证"上链之前不造假"（garbage in, garbage out）。此外还有私钥丢失、量子计算威胁等长期风险。数学信用是更强的信用，但不是绝对的信用。</p>
+  </div>
+  <div class="caveat">
+    <div class="ch">◆ 边界三 · 与现行制度的关系</div>
+    <p>走"共识 → 证据 → 追认"路线，不与现行法律正面冲突。体系定位是对现行制度的<strong>补充与加速</strong>，而非颠覆替代。对外表达保留革命话语的锋芒，对内机制讲清衔接与合规，二者并行不悖。</p>
+  </div>
+  <p style="margin-top:20px">承认这三条边界，不会削弱革命，反而让它更难被击倒——因为它经得起最懂行的人的追问。</p>
+</section>
+
+<div class="end" id="end">
+  <p>先发布，让世界见证。<br>共识决定归属，数学锁定先后。</p>
+  <div class="sub">知识产权革命 · IPR.RED · 从下而上，重新生长</div>
+</div>
+
+<div class="foot">
+  知识产权革命完整体系 · 生态战略文档<br>
+  事实锚点：杭州互联网法院(2018)、最高人民法院司法解释(2018)、国家知识产权局2025年报、洛克劳动财产权理论、黑格尔人格论
+</div>
+
+</main>
+</div>
+</body>
+</html>

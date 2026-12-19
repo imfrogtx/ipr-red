@@ -1,0 +1,11 @@
+{
+  "id": "b_20261219_1",
+  "merkle_root": "4f9c2a1b3d5e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f709",
+  "txid": "b0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123",
+  "block_height": 871533,
+  "status": "confirmed",
+  "item_count": 100,
+  "broadcast_at": "2026-12-19T18:25:00+08:00",
+  "confirmed_at": "2026-12-19T18:31:02+08:00",
+  "explorer_url": "https://mempool.space/tx/b0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123"
+}

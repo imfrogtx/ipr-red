@@ -1,0 +1,128 @@
+{
+  "basePath": "/v1",
+  "note": "mock server 路由清单。scenario 可用 ?scenario=xxx 或请求头 X-Mock-Scenario: xxx 指定；不指定时使用 default。",
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/uploads",
+      "summary": "申请文件直传凭证",
+      "default": { "status": 201, "fixture": "upload-ticket.json" },
+      "scenarios": {}
+    },
+    {
+      "method": "POST",
+      "path": "/works",
+      "summary": "提交作品并进入审核",
+      "default": { "status": 201, "fixture": "work-created.json" },
+      "scenarios": {
+        "invalid": { "status": 400, "fixture": "errors/invalid-input.json" },
+        "slug-taken": { "status": 409, "fixture": "errors/slug-taken.json" },
+        "quota-exceeded": { "status": 402, "fixture": "errors/quota-exceeded.json" },
+        "hash-mismatch": { "status": 422, "fixture": "errors/hash-mismatch.json" },
+        "rate-limited": { "status": 429, "fixture": "errors/rate-limited.json", "headers": { "Retry-After": "30" } },
+        "chain-unavailable": { "status": 503, "fixture": "errors/chain-unavailable.json" }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/works",
+      "summary": "我的作品列表",
+      "default": { "status": 200, "fixture": "work-list.json" },
+      "scenarios": {}
+    },
+    {
+      "method": "GET",
+      "path": "/works/:id",
+      "summary": "作品详情",
+      "default": { "status": 200, "fixture": "work-detail.json" },
+      "scenarios": {
+        "not-found": { "status": 404, "fixture": "errors/not-found.json" }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/works/:id/status",
+      "summary": "轮询用轻量状态",
+      "default": { "status": 200, "fixture": "work-status-anchored.json" },
+      "scenarios": {
+        "reviewing": { "status": 200, "fixture": "work-status-reviewing.json" },
+        "anchored": { "status": 200, "fixture": "work-status-anchored.json" },
+        "rejected": { "status": 200, "fixture": "work-status-rejected.json" },
+        "failed": { "status": 200, "fixture": "work-status-failed.json" }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/works/:id/certificate",
+      "summary": "证书 JSON",
+      "default": { "status": 200, "fixture": "certificate.json" },
+      "scenarios": {
+        "receipt": { "status": 200, "fixture": "certificate-receipt.json" }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/works/:id/certificate.html",
+      "summary": "下载离线证书 HTML",
+      "default": {
+        "status": 200,
+        "fixture": "certificate.html",
+        "contentType": "text/html; charset=utf-8",
+        "headers": {
+          "Content-Disposition": "attachment; filename=\"IPR.RED-cert-work-8f3a91.html\"; filename*=UTF-8''IPR.RED-%E5%AD%98%E8%AF%81%E8%AF%81%E4%B9%A6-work-8f3a91.html"
+        }
+      },
+      "scenarios": {}
+    },
+    {
+      "method": "POST",
+      "path": "/works/:id/takedown",
+      "summary": "作者申请下架",
+      "default": { "status": 200, "fixture": "takedown-response.json" },
+      "scenarios": {
+        "forbidden": { "status": 403, "fixture": "errors/forbidden.json" }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/public/works/:slug",
+      "summary": "公开页数据（免登录）",
+      "default": { "status": 200, "fixture": "public-work.json" },
+      "scenarios": {
+        "takedown": { "status": 410, "fixture": "errors/gone.json" }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/verify",
+      "summary": "独立验证",
+      "default": { "status": 200, "fixture": "verify-match.json" },
+      "scenarios": {
+        "match": { "status": 200, "fixture": "verify-match.json" },
+        "mismatch": { "status": 200, "fixture": "verify-mismatch.json" },
+        "not-found": { "status": 200, "fixture": "verify-not-found.json" }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/reports",
+      "summary": "举报内容",
+      "default": { "status": 201, "fixture": "report-created.json" },
+      "scenarios": {}
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "summary": "创建订单",
+      "default": { "status": 201, "fixture": "order-created.json" },
+      "scenarios": {}
+    },
+    {
+      "method": "GET",
+      "path": "/anchor/batches/:id",
+      "summary": "批次详情（公开可查）",
+      "default": { "status": 200, "fixture": "anchor-batch.json" },
+      "scenarios": {}
+    }
+  ]
+}

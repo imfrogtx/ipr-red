@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>共识存证协议 · 开源章程与标准框架（草案）</title>
+<style>
+  :root{
+    --red:#C0392B; --red-deep:#922B21; --red-soft:#FBE9E7; --red-line:#F5C6C0;
+    --ink:#1C1C1C; --ink-2:#4A4A4A; --ink-3:#7B7B7B;
+    --paper:#FBFAF8; --card:#FFFFFF; --line:#E8E4DE; --gold:#B8860B;
+    --blue:#1F5D8C; --blue-soft:#EAF2F8; --blue-line:#B9D4E8;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --shadow:0 1px 3px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.85;font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:236px 1fr;gap:56px}
+  nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:48px 0 40px;align-self:start}
+  nav .brand{font-size:13px;letter-spacing:.14em;color:var(--red);font-weight:700;margin-bottom:6px}
+  nav .brandsub{font-size:11px;color:var(--ink-3);margin-bottom:26px;letter-spacing:.05em}
+  nav a{display:block;font-size:13px;color:var(--ink-2);text-decoration:none;padding:6px 0 6px 12px;border-left:2px solid transparent;transition:.18s}
+  nav a:hover{color:var(--red);border-left-color:var(--red-line)}
+  nav a .n{color:var(--ink-3);font-size:11px;margin-right:8px;font-variant-numeric:tabular-nums}
+  nav .divider{height:1px;background:var(--line);margin:16px 0}
+  nav .tagchip{display:inline-block;font-size:10px;letter-spacing:.1em;color:var(--gold);border:1px solid #E8D9A8;border-radius:4px;padding:2px 7px;margin-top:14px}
+  main{padding:56px 0 120px;min-width:0}
+  .cover{padding:36px 0 60px;border-bottom:3px solid var(--red);margin-bottom:20px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--red);border:1px solid var(--red-line);border-radius:20px;padding:5px 14px;margin-bottom:26px}
+  .cover h1{font-size:50px;line-height:1.15;letter-spacing:-.02em;font-weight:800;margin-bottom:8px}
+  .cover h1 em{font-style:normal;color:var(--red)}
+  .cover .en{font-size:15px;letter-spacing:.14em;color:var(--ink-3);margin-bottom:12px}
+  .cover .subt{font-size:14px;color:var(--ink-3);margin-bottom:32px}
+  .thesis{font-size:20px;line-height:1.75;color:var(--ink);border-left:4px solid var(--red);padding:4px 0 4px 22px;max-width:780px}
+  .thesis strong{color:var(--red-deep)}
+  .meta{margin-top:34px;display:flex;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+  .meta b{color:var(--ink-2);font-weight:600}
+  section{padding:54px 0 8px;scroll-margin-top:20px}
+  .chap{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .chap .idx{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.1em}
+  .chap .dot{width:22px;height:2px;background:var(--red-line)}
+  h2{font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.01em}
+  h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:var(--ink)}
+  h3 .tag{font-size:11px;color:var(--red);font-weight:600;letter-spacing:.08em;display:block;margin-bottom:2px}
+  p{margin:12px 0;color:var(--ink-2)}
+  .lead{font-size:17px;color:var(--ink);line-height:1.8}
+  strong{color:var(--ink);font-weight:700}
+  .red{color:var(--red);font-weight:700}
+  .blue{color:var(--blue);font-weight:700}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+  .card .ic{font-size:12px;letter-spacing:.1em;color:var(--red);font-weight:700;margin-bottom:10px}
+  .card h4{font-size:16px;margin-bottom:8px;font-weight:700}
+  .card p{font-size:14px;line-height:1.7;margin:0}
+  .card.accent{background:var(--red-soft);border-color:var(--red-line)}
+  .card.blue{background:var(--blue-soft);border-color:var(--blue-line)}
+  .card.blue .ic{color:var(--blue)}
+  blockquote{margin:24px 0;padding:22px 26px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:0 10px 10px 0;font-size:17px;line-height:1.8;color:var(--ink)}
+  blockquote .src{display:block;font-size:12px;color:var(--ink-3);margin-top:10px}
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+  th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--red-soft);color:var(--red-deep);font-weight:700;font-size:13px;letter-spacing:.03em}
+  tr:last-child td{border-bottom:none}
+  td:first-child{font-weight:600;color:var(--ink)}
+  code{font-family:var(--mono);font-size:.9em;background:var(--red-soft);color:var(--red-deep);padding:1px 6px;border-radius:4px}
+  pre{background:#1E2429;color:#E6E6E6;border-radius:10px;padding:20px 22px;margin:18px 0;font-family:var(--mono);font-size:13px;line-height:1.7;overflow-x:auto;box-shadow:var(--shadow)}
+  pre .k{color:#E6A8A0} pre .s{color:#A8D5A2} pre .c{color:#8A97A3} pre .n{color:#E8C88A}
+  .steps{counter-reset:step;margin:24px 0}
+  .step{position:relative;padding:0 0 22px 62px;counter-increment:step}
+  .step::before{content:counter(step);position:absolute;left:0;top:0;width:38px;height:38px;background:var(--red);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .step::after{content:"";position:absolute;left:18.5px;top:42px;bottom:2px;width:1px;background:var(--red-line)}
+  .step:last-child::after{display:none}
+  .step h4{font-size:16px;margin:6px 0 4px;font-weight:700}
+  .step p{font-size:14px;margin:0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+  .panel{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--card)}
+  .panel .dom{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--red);margin-bottom:4px}
+  .panel h4{font-size:15px;color:var(--ink-3);font-weight:500;margin-bottom:16px}
+  .panel ul{list-style:none;font-size:14px}
+  .panel li{padding:7px 0 7px 20px;position:relative;border-top:1px solid var(--line)}
+  .panel li::before{content:"—";position:absolute;left:0;color:var(--red)}
+  .layer{margin:22px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .layer .row{display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid var(--line)}
+  .layer .row:last-child{border-bottom:none}
+  .layer .lbl{padding:18px 20px;font-weight:700;font-size:14px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+  .layer .lbl small{font-weight:400;opacity:.85;font-size:11px;margin-top:3px}
+  .layer .body{padding:16px 20px;background:var(--card);font-size:14px;color:var(--ink-2)}
+  .layer .body b{color:var(--ink)}
+  .l1{background:var(--red)} .l2{background:var(--gold)} .l3{background:var(--blue)}
+  .slogans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:22px 0}
+  .slogan{padding:20px 22px;background:var(--ink);color:#fff;border-radius:10px;font-size:17px;font-weight:600;line-height:1.5}
+  .slogan span{color:#F1948A}
+  .manifesto{background:linear-gradient(160deg,#922B21,#C0392B);color:#fff;border-radius:16px;padding:44px 46px;margin:26px 0;box-shadow:var(--shadow)}
+  .manifesto h3{color:#fff;margin:0 0 20px;font-size:24px}
+  .manifesto p{color:rgba(255,255,255,.94);font-size:16px;line-height:2}
+  .manifesto .sig{display:block;margin-top:24px;font-size:13px;letter-spacing:.12em;color:rgba(255,255,255,.75)}
+  .road{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:24px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .phase{padding:24px;background:var(--card);border-right:1px solid var(--line)}
+  .phase:last-child{border-right:none}
+  .phase .ph{font-size:11px;letter-spacing:.12em;color:var(--red);font-weight:700;margin-bottom:8px}
+  .phase h4{font-size:17px;margin-bottom:10px}
+  .phase p{font-size:13.5px;line-height:1.7;margin:0}
+  .caveat{background:#FFF9E6;border:1px solid #F0E0A8;border-radius:10px;padding:20px 24px;margin:22px 0}
+  .caveat .ch{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.06em;margin-bottom:8px}
+  .caveat p{font-size:14px;margin:6px 0;color:#6B5B1E}
+  .dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 26px;margin:20px 0}
+  .dict div{padding:10px 0;border-bottom:1px dashed var(--line)}
+  .dict b{color:var(--red-deep)}
+  .dict span{color:var(--ink-2);font-size:14px}
+  .end{padding:60px 0 0;text-align:center;border-top:3px solid var(--red);margin-top:60px}
+  .end p{font-size:22px;font-weight:700;color:var(--ink);line-height:1.7}
+  .end .sub{font-size:14px;color:var(--ink-3);font-weight:400;margin-top:16px}
+  .foot{text-align:center;font-size:12px;color:var(--ink-3);padding:40px 0 0;line-height:1.9}
+  @media(max-width:900px){
+    .wrap{grid-template-columns:1fr;gap:0}
+    nav{position:static;height:auto;padding:24px 0;border-bottom:1px solid var(--line);margin-bottom:10px}
+    nav a{display:inline-block;margin-right:14px;border-left:none;border-bottom:2px solid transparent}
+    .cover h1{font-size:36px}
+    .two,.road{grid-template-columns:1fr}
+    .phase{border-right:none;border-bottom:1px solid var(--line)}
+    .layer .row{grid-template-columns:1fr}
+  }
+  @media print{
+    nav{display:none}
+    .wrap{display:block;max-width:none}
+    body{background:#fff;font-size:12px}
+    section{page-break-inside:avoid;padding:24px 0}
+    .cover h1{font-size:36px}
+    .card,table,pre,blockquote,.layer{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="brand">共识存证协议 · CEP</div>
+  <div class="brandsub">开源章程 + 标准框架（草案 v0.1）</div>
+  <a href="#s0"><span class="n">00</span>卷首 · 这份文档是什么</a>
+  <a href="#s1"><span class="n">01</span>定位与三层架构</a>
+  <a href="#s2"><span class="n">02</span>项目命名与原则</a>
+  <a href="#s3"><span class="n">03</span>开源许可证与知识产权</a>
+  <a href="#s4"><span class="n">04</span>治理章程</a>
+  <a href="#s5"><span class="n">05</span>标准框架 · 数据模型</a>
+  <a href="#s6"><span class="n">06</span>标准框架 · 关键过程</a>
+  <a href="#s7"><span class="n">07</span>接口与 SDK 规范</a>
+  <a href="#s8"><span class="n">08</span>共识与确权语义</a>
+  <a href="#s9"><span class="n">09</span>AI 双引擎 · 审查与创新</a>
+  <a href="#s10"><span class="n">10</span>发起路线图</a>
+  <a href="#s11"><span class="n">11</span>边界与风险</a>
+  <div class="divider"></div>
+  <a href="#s12"><span class="n">附</span>术语词典</a>
+  <span class="tagchip">DRAFT · 征求意见</span>
+</nav>
+
+<main>
+  <div class="cover" id="s0">
+    <span class="kicker">知识产权革命 · 公共技术底座</span>
+    <h1>共识存证协议<br><em>开源章程与标准框架</em></h1>
+    <div class="en">Consensus Evidence Protocol (CEP) — Charter &amp; Standard Framework</div>
+    <div class="subt">草案 v0.1 · 面向社区征求意见 · 知识产权革命运动的"器"层</div>
+    <p class="thesis">这不是一家公司的产品说明书，而是一份<strong>公共技术契约</strong>——它把"我存在故我确权"从一句口号，变成任何人都能实现、都能验证、都能审查的一套开放规范。谁都可以用它，谁都可以完善它，它不属于任何一个人。</p>
+    <div class="meta">
+      <span><b>定位</b> &nbsp;三层架构之中层 · 公共开源层</span>
+      <span><b>上游</b> &nbsp;ipr.red 运动层</span>
+      <span><b>下游</b> &nbsp;天下必治 tianxia.biz 商业引擎层</span>
+      <span><b>状态</b> &nbsp;草案 · 待社区共识</span>
+    </div>
+  </div>
+
+  <!-- 01 -->
+  <section id="s1">
+    <div class="chap"><span class="idx">01</span><span class="dot"></span><span class="idx">定位</span></div>
+    <h2>它处在哪一层：道、器、术</h2>
+    <p class="lead">这份协议是上一份《组织与分工规划》里"三层架构"的<strong>中间层落地</strong>。上层 ipr.red 负责"道"（理念、运动、标准倡议），下层天下必治（tianxia.biz）负责"术"（存证、验证、智能合约、天下链的商业实现）。而 CEP 是夹在中间的"器"——一套中立、开放、人人可用的技术契约。</p>
+
+    <div class="layer">
+      <div class="row"><div class="lbl l1">运动层<small>道 · 旗帜</small></div><div class="body"><b>ipr.red</b> — 宣言、活动、传播、标准倡议、开源发起。公众唯一直接感知的层面。它提出"我们要什么样的确权"，但不自己写全部代码。</div></div>
+      <div class="row"><div class="lbl l2">开源层<small>器 · 契约</small></div><div class="body"><b>共识存证协议 CEP</b>（本文档）— 存证数据模型、关键过程、接口规范、共识语义。公共技术资产，社区共有，任何人可实现、可验证、可审计。<span class="red">它是运动"不只喊"的技术证据。</span></div></div>
+      <div class="row"><div class="lbl l3">商业层<small>术 · 引擎</small></div><div class="body"><b>天下必治 tianxia.biz / 天下链</b> — 已就绪的存证验证 API、智能合约、第三代"以人为本"区块链。作为协议的<strong>参考实现</strong>与商业服务，隐形承载、白标支撑，用户无感。</div></div>
+    </div>
+
+    <h3><span class="tag">为什么要单独做这一层</span>三个不可省略的理由</h3>
+    <div class="cards">
+      <div class="card accent"><div class="ic">公信力</div><h4>让运动"拿得出东西"</h4><p>只喊口号会被当成空谈。有一份开放规范、一份可运行的参考实现，运动才配谈"数学信用"四个字。</p></div>
+      <div class="card"><div class="ic">中立性</div><h4>脱离"某公司"标签</h4><p>协议不属于天下必治，社区共有。这样才不会被质疑"革命只是某公司的营销"，公信力才立得住。</p></div>
+      <div class="card blue"><div class="ic">话语权</div><h4>抢占标准定义权</h4><p>谁定义数据格式和接口，谁就定义行业标准。开放规范 + 天下必治的参考实现 = 技术话语权。</p></div>
+    </div>
+
+    <blockquote>"先有公共协议，后有商业实现。"——协议是宪法，天下必治是依宪运行的第一台机器；机器可以有无数台，宪法只有一部。
+      <span class="src">本体系的核心治理原则</span>
+    </blockquote>
+  </section>
+
+  <!-- 02 -->
+  <section id="s2">
+    <div class="chap"><span class="idx">02</span><span class="dot"></span><span class="idx">命名</span></div>
+    <h2>项目命名与基本原则</h2>
+    <p>一份开源项目要活下来，名字要中性、要可被社区接受、要能被国际技术圈念出来。基于此，建议如下命名。</p>
+    <div class="two">
+      <div class="panel"><div class="dom">共识存证协议</div><h4>中文名 · 对外传播用</h4>
+        <ul>
+          <li>"共识"呼应运动核心——不是权威盖章，是众人见证</li>
+          <li>"存证"是准确的法律技术术语，不越界承诺"确权"</li>
+          <li>"协议"表明它是一套规范，不是一个产品</li>
+        </ul>
+      </div>
+      <div class="panel"><div class="dom">CEP / Consensus Evidence Protocol</div><h4>英文名 · 技术社区用</h4>
+        <ul>
+          <li>Evidence（证据）比 right（权利）更严谨，避开"存证≠确权"的陷阱</li>
+          <li>缩写 CEP 短、无歧义、易做 logo 与包名</li>
+          <li>符合国际开源项目"英文主导"的协作习惯</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3><span class="tag">五条基本原则</span>写进章程首页，不可随意修改</h3>
+    <div class="steps">
+      <div class="step"><h4>开放（Open）</h4><p>规范免费、公开、任何人可阅读、可实现、可商用，不设歧视性门槛。</p></div>
+      <div class="step"><h4>中立（Neutral）</h4><p>协议不属于任何单一公司；天下必治只是"首要贡献者"，不享有否决权或特权接口。</p></div>
+      <div class="step"><h4>可验证（Verifiable）</h4><p>任何一条存证，第三方都能独立验证其存在性、时间戳与完整性，无需信任平台方。</p></div>
+      <div class="step"><h4>不越界（Bounded）</h4><p>协议只解决"谁先在、内容未被篡改"，明确不承诺"权属判定"，把确权交还制度与共识。</p></div>
+      <div class="step"><h4>可演进（Evolving）</h4><p>版本化、可升级、向后兼容；社区共识驱动演进，而非某个人或公司单方面决定。</p></div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section id="s3">
+    <div class="chap"><span class="idx">03</span><span class="dot"></span><span class="idx">知识产权</span></div>
+    <h2>开源许可证与知识产权策略</h2>
+    <p class="lead">这是最容易被忽略、却决定项目生死的一章。选错许可证，要么没人敢用，要么天下必治的核心资产被"白嫖"。下表给出建议配置——它对齐了 CNCF / Apache 基金会的成熟做法。</p>
+    <table>
+      <tr><th>资产类型</th><th>建议许可证</th><th>理由</th></tr>
+      <tr><td>协议规范 / 标准文档</td><td><code>CC BY-SA 4.0</code></td><td>署名 + 相同方式共享：允许传播与衍生，但衍生规范须同样开放，防止被私有化 fork。CNCF 文档即采用 CC BY 4.0 系列。</td></tr>
+      <tr><td>参考实现代码 / SDK</td><td><code>Apache License 2.0</code></td><td>宽松、可商用、含明确的专利授权条款——企业采用顾虑最低，CNCF 出站代码的默认选择。</td></tr>
+      <tr><td>贡献来源认证</td><td><code>DCO</code>（开发者原产地证书）</td><td>每个提交附 <code>Signed-off-by</code>，证明贡献者有权贡献，轻量、git 原生支持，OpenSSF 白银徽章要求。</td></tr>
+      <tr><td>商标 / 项目标识</td><td><b>保留</b>，另立商标政策</td><td>代码开源 ≠ 商标开源。CEP 名称与 logo 由治理委员会持有，防止他人用同名项目混淆生态。</td></tr>
+      <tr><td>天下链核心 / 商业服务</td><td><b>不开源</b></td><td>留在商业层。参考实现开源是为了立标准，不是把护城河送出去——"开源规范、闭源增强"是成熟打法。</td></tr>
+    </table>
+
+    <div class="caveat">
+      <div class="ch">⚠ 关键决策：要不要 CLA</div>
+      <p>CLA（贡献者许可协议）让贡献者把权利授权给项目方，能统一版权、便于商业化和维权，但<b>会显著劝退个人贡献者</b>——尤其当接收方是一家营利公司时（OpenSSF 明确提示此风险）。</p>
+      <p><b>建议</b>：早期只用 <code>DCO</code>，不设 CLA，降低贡献门槛、快速聚人气；待项目壮大、确有维权/商业化需要时，再经社区共识引入 CLA。切忌一上来就 CLA，把"开源共建"变成"给天下必治打工"。</p>
+    </div>
+
+    <h3><span class="tag">专利策略</span>给"数学信用"加一道非攻击承诺</h3>
+    <p>为打消贡献者与企业顾虑，建议在章程中加入 <strong>专利非主张（Patent Non-Assertion）条款</strong>：天下必治作为首要贡献者承诺，不因他人实施本协议标准而主张专利侵权；只有当对方先对本项目发起专利诉讼时，该承诺对其失效（防御性中止）。这与 Apache 2.0 的专利授权条款叠加，能极大提升企业采用意愿。</p>
+  </section>
+
+  <!-- 04 -->
+  <section id="s4">
+    <div class="chap"><span class="idx">04</span><span class="dot"></span><span class="idx">治理</span></div>
+    <h2>开源项目治理章程</h2>
+    <p class="lead">章程回答一个问题：<strong>项目由谁决策、怎么决策、有分歧怎么办。</strong>没有这一章，项目要么死于无人拍板，要么死于一人独断。建议采用"技术委员会 + 精英贡献者"的成熟模型（CNCF 的 TOC 模式）。</p>
+
+    <h3><span class="tag">角色设置</span>五级贡献者阶梯</h3>
+    <table>
+      <tr><th>角色</th><th>如何成为</th><th>权利</th></tr>
+      <tr><td>用户 User</td><td>使用协议与实现</td><td>提 issue、参与讨论</td></tr>
+      <tr><td>贡献者 Contributor</td><td>提交 1 次被合入的 PR（带 DCO）</td><td>提交代码/文档</td></tr>
+      <tr><td>提交者 Committer</td><td>持续贡献，经 TOC 提名通过</td><td>审阅并合入 PR</td></tr>
+      <tr><td>维护者 Maintainer</td><td>提交者中选出，负责子模块</td><td>模块决策、版本发布</td></tr>
+      <tr><td>技术委员会 TOC</td><td>维护者选举产生，5–7 人</td><td>标准演进、版本路线、争议裁决</td></tr>
+    </table>
+
+    <h3><span class="tag">决策机制</span> lazy consensus（惰性共识）</h3>
+    <p>默认方案是"沉默即同意"：提案在社区公示 <strong>7 天</strong>，无实质性反对即通过；有反对则 TOC 投票，简单多数决。重大事项（如修改数据模型、变更许可证）需 <strong>2/3 多数</strong>。这套机制既高效又不失民主，是 Apache/CNCF 项目的通行做法。</p>
+
+    <div class="cards">
+      <div class="card"><div class="ic">席位分配</div><h4>防止一方独大</h4><p>TOC 席位中，天下必治提名不超过 1/3；其余由社区贡献者选举产生。从制度上保证"中立"不是一句口号。</p></div>
+      <div class="card accent"><div class="ic">利益冲突</div><h4>回避原则</h4><p>涉及与某商业实现相关的争议，该实现所属方委员须回避 Voting，确保标准不被商业利益绑架。</p></div>
+      <div class="card blue"><div class="ic">行为准则</div><h4>Code of Conduct</h4><p>采用 Contributor Covenant，发布在项目标准位置。OpenSSF 白银徽章的硬性要求，也是社区健康的底线。</p></div>
+      <div class="card"><div class="ic">连续性</div><h4>巴士因子 &gt; 1</h4><p>关键岗位不得由单人把持；任一维护者失能，项目仍能运转。这既是 OpenSSF 要求，也是公共资产的基本责任。</p></div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section id="s5">
+    <div class="chap"><span class="idx">05</span><span class="dot"></span><span class="idx">数据模型</span></div>
+    <h2>标准框架（一）：存证数据模型</h2>
+    <p class="lead">这一章是全篇技术含量最高、也最需要"踩在国标上"的部分。我们不另起炉灶，而是以现行国家标准 <strong>GB/T 43580-2023《区块链和分布式记账技术 存证通用服务指南》</strong> 为骨架，吸收广州互联网法院 T/GZDAF 006-2025、证券业 T/SAC 004-2024 的成熟要素，再注入"共识确权"的运动特色。</p>
+
+    <blockquote>GB/T 43580-2023 明确了存证唯一标识码、二次存证、多签、存证服务提供者/使用者等关键术语，并规定四大有效性原则与七大关键过程——这份协议与之对齐，确保未来的存证结果能被司法采信。
+      <span class="src">国家标准全文公开系统 openstd.samr.gov.cn · 市场监管总局标准解读材料</span>
+    </blockquote>
+
+    <h3><span class="tag">核心数据结构</span>一条存证记录的最小字段集</h3>
+    <p>一份合格的存证，必须能独立支撑"存在性 + 时间 + 完整性 + 主体"四项证明。建议最小字段集如下（字段名为建议值，待社区敲定）：</p>
+    <table>
+      <tr><th>字段</th><th>含义</th><th>作用</th></tr>
+      <tr><td><code>evidence_id</code></td><td>存证唯一标识码</td><td>对齐国标 3.10，全局唯一，是二次存证与引用的锚点</td></tr>
+      <tr><td><code>content_hash</code></td><td>内容哈希值</td><td>原文不上链，只上哈希——既证明完整性又保护隐私</td></tr>
+      <tr><td><code>hash_algo</code></td><td>哈希算法标识</td><td>如 SHA-256，算法可演进，避免算法淘汰导致存证失效</td></tr>
+      <tr><td><code>timestamp</code></td><td>可信时间戳</td><td>对齐国标"存证时间有效性"，建议接入授时中心可信时间源</td></tr>
+      <tr><td><code>creator_sig</code></td><td>创作者数字签名</td><td>对齐国标"多签"要素，证明主张人身份</td></tr>
+      <tr><td><code>witness_set</code></td><td>见证节点列表</td><td>运动特色：记录谁见证了这次发布，是"共识"的原始数据</td></tr>
+      <tr><td><code>prev_id</code></td><td>前序存证标识</td><td>对齐国标"二次存证"3.12，形成链式证据，证明演进关系</td></tr>
+      <tr><td><code>meta</code></td><td>可扩展元数据</td><td>作品类型、创作说明等，结构化且去标识化（对齐 T/SAC 004-2024）</td></tr>
+    </table>
+
+    <div class="caveat">
+      <div class="ch">⚠ 设计取舍：原文到底上不上链</div>
+      <p>建议<b>默认只上哈希、不上原文</b>。理由：① 隐私——原文可能含敏感信息；② 合规——满足个人信息保护与数据最小化要求；③ 成本——链上存储昂贵。原文可由用户自存（本地/分布式存储），验证时提供原文由协议重新计算哈希比对。这与主流司法存证实践一致。</p>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section id="s6">
+    <div class="chap"><span class="idx">06</span><span class="dot"></span><span class="idx">关键过程</span></div>
+    <h2>标准框架（二）：存证关键过程</h2>
+    <p class="lead">GB/T 43580-2023 规定了七大关键过程。CEP 完全沿用，并在"公示"与"验证"两环注入共识机制——这是我们把"公众见证"写进技术流程的地方。</p>
+    <div class="steps">
+      <div class="step"><h4>存证应用开发</h4><p>按场景定义存证模板与字段（对齐国标第 7.1 步），模板需版本管理、具备普适性与扩展性。</p></div>
+      <div class="step"><h4>电子数据预处理</h4><p>结构化、去标识化、分片；隐私数据匿名化——对齐 T/SAC 004-2024 的"去标识化"要求。</p></div>
+      <div class="step"><h4>电子数据签名</h4><p>用合法授权的身份数字证书签名，私钥本地保存，公钥公开；支持多签（对齐国标 5.11）。</p></div>
+      <div class="step"><h4>电子数据上链</h4><p>支持实时/异步/定时批量上链；避免数据单边问题（对齐 T/SAC 004-2024 的分布式事务建议）。</p></div>
+      <div class="step"><h4 class="red">链上数据公示（共识注入点）</h4><p><b>这是 CEP 相对传统存证的关键增强</b>：上链即进入公示期，见证节点与公众可查阅、可提出异议；"更多人见证"被系统性地记录为共识强度。</p></div>
+      <div class="step"><h4>链上数据提取</h4><p>按 evidence_id 提取完整证据包，供出证、验证、司法提交使用。</p></div>
+      <div class="step"><h4 class="red">链上数据验证（共识注入点）</h4><p>任何第三方可独立验证哈希、时间、签名、见证集，无需信任平台——"数学信用"在此落地为可复现的技术动作。</p></div>
+    </div>
+
+    <h3><span class="tag">四大有效性原则</span>来自国标，必须满足</h3>
+    <div class="cards">
+      <div class="card"><div class="ic">原则一</div><h4>相关方有效性</h4><p>存证服务提供者/使用者身份真实、适格。</p></div>
+      <div class="card"><div class="ic">原则二</div><h4>存取有效性</h4><p>数据从获取到存储全程完整、防篡改。</p></div>
+      <div class="card"><div class="ic">原则三</div><h4>时间有效性</h4><p>时间戳可信、可追溯，接入可信授时。</p></div>
+      <div class="card"><div class="ic">原则四</div><h4>核验有效性</h4><p>验证过程可复现、结果可独立确认。</p></div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section id="s7">
+    <div class="chap"><span class="idx">07</span><span class="dot"></span><span class="idx">接口</span></div>
+    <h2>接口与 SDK 规范</h2>
+    <p class="lead">协议要被人用起来，必须有干净的 API。以下为建议的最小接口集（REST 风格示意），供社区讨论——它刻意保持简单，让任何网站都能在几行代码内接入存证与验证能力，这也呼应了"任何网站都能接入"的开源层设计目标。</p>
+    <pre><span class="c">// 提交存证</span>
+<span class="k">POST</span> /v1/evidence
+{
+  <span class="s">"content_hash"</span>: <span class="s">"&lt;sha256-hex&gt;"</span>,
+  <span class="s">"hash_algo"</span>:   <span class="s">"SHA-256"</span>,
+  <span class="s">"creator_sig"</span>: <span class="s">"&lt;signature&gt;"</span>,
+  <span class="s">"prev_id"</span>:     <span class="s">"&lt;optional&gt;"</span>,
+  <span class="s">"witness_set"</span>: [<span class="s">"&lt;node-id&gt;"</span>]
+}
+<span class="c">// → 200 { "evidence_id": "...", "timestamp": "...", "status": "anchored" }</span>
+
+<span class="c">// 验证存证（任何人可调用，无需鉴权）</span>
+<span class="k">GET</span> /v1/evidence/{id}/verify?content_hash=&lt;hash&gt;
+<span class="c">// → 200 { "exists": true, "hash_match": true, "timestamp_valid": true,
+//          "signatures_valid": true, "witness_count": 42 }</span>
+
+<span class="c">// 查询共识强度</span>
+<span class="k">GET</span> /v1/evidence/{id}/consensus
+<span class="c">// → 200 { "witness_count": 42, "objections": 0, "age_days": 365 }</span></pre>
+
+    <div class="cards">
+      <div class="card"><div class="ic">多语言 SDK</div><h4>降低接入门槛</h4><p>参考实现提供 JS / Python / Go 三套 SDK，开源、无锁 vendor。让"存证"像调用一个函数一样简单。</p></div>
+      <div class="card blue"><div class="ic">白标兼容</div><h4>前端无感</h4><p>接口设计支持白标：ipr.red 调用时返回其品牌回执，用户看不到底层实现方——对齐三层架构的"用户无感"原则。</p></div>
+      <div class="card"><div class="ic">实现无关</div><h4>任何人可实现</h4><p>规范只定义行为与数据格式，不绑定任何具体区块链。天下链是参考实现之一，不是唯一实现。</p></div>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section id="s8">
+    <div class="chap"><span class="idx">08</span><span class="dot"></span><span class="idx">确权语义</span></div>
+    <h2>共识与确权语义：把边界写死在协议里</h2>
+    <p class="lead">这一章是整套协议的"灵魂"，也是它区别于普通存证平台的地方。它诚实地划清一条线：<strong>协议能证明"谁先在、未篡改"，但不能替代"权属判定"</strong>。把这个边界写进协议，恰恰让运动在专业质疑面前站得住。</p>
+
+    <div class="two">
+      <div class="panel"><div class="dom">协议能证明的</div><h4>数学信用覆盖范围内</h4>
+        <ul>
+          <li>存在性：这条内容在某个时间点确实存在</li>
+          <li>时间性：首次发布的时刻可验证、不可回改</li>
+          <li>完整性：内容自存证后未被篡改</li>
+          <li>共识度：多少见证节点/公众见证并认可</li>
+          <li>不可抵赖：创作者签名使"是我做的"无法否认</li>
+        </ul>
+      </div>
+      <div class="panel"><div class="dom">协议不证明的</div><h4>必须交给制度与共识</h4>
+        <ul>
+          <li>权属判定：这是不是你的（在先权利冲突）</li>
+          <li> novelty：是否具备新颖性/显著性</li>
+          <li>独占授权：能否排除他人使用</li>
+          <li>法律效力等级：司法采信的最终裁量</li>
+          <li>这些是官方确权的核心职能，协议不越俎代庖</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3><span class="tag">共识确权</span>一个可演进的四级模型</h3>
+    <p>协议把"共识"从抽象概念，变成可量化、可累积的技术状态。这四级不是法律确权，而是<strong>社会共识的强度标尺</strong>——它把"更多人见证、更长时间无异议"变成可见的证据，为未来的制度追认铺路。</p>
+    <div class="layer">
+      <div class="row"><div class="lbl l3">L1 存证<small>存在</small></div><div class="body">哈希上链，生成 evidence_id。<b>"我存在"</b>——不可篡改的时间戳锚点。</div></div>
+      <div class="row"><div class="lbl l3">L2 公示<small>见证</small></div><div class="body">进入公共可见状态，见证节点与公众查阅；记录 witness_set。<b>"众人看见"</b>。</div></div>
+      <div class="row"><div class="lbl l2">L3 共识<small>认可</small></div><div class="body">异议期无实质争议，见证量/时长达到阈值，形成共识记录。<b>"众人认可"</b>——这是运动意义上"确权"的核心。</div></div>
+      <div class="row"><div class="lbl l1">L4 追认<small>制度</small></div><div class="body">共识记录作为前置证据，提交官方程序获得正式权利证书。<b>"制度追认共识"</b>——协议在此与现行制度衔接，而非对抗。</div></div>
+    </div>
+
+    <blockquote>数学信用不是要推翻国家信用，而是成为国家信用之前那层更底层、更快速、更不可篡改的事实基础。先有共识，后有追认。
+      <span class="src">对外传播的严谨表述 · 兼顾锋芒与站得住</span>
+    </blockquote>
+
+    <h3><span class="tag">实例演示</span>同一个作品，如何走完四级</h3>
+    <p>下面用四个不同领域的真实例子，看一件作品怎样从"我存在"一步步走到"制度追认"。每一级都是独立可用的——<strong>停在 L1 也有价值</strong>（至少证明了时间和存在），不必强求走到 L4。</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="ic">L1 · 存在</div>
+        <h4>摄影师 · 一张照片</h4>
+        <p>摄影师拍下一张原创照片，上传即生成哈希与时间戳，得到 <code>evidence_id</code>。半年后有人盗图商用，他调出存证记录——哈希一比对，证明"这张图在那天就已存在、且是我先存的"。</p>
+      </div>
+      <div class="card">
+        <div class="ic">L2 · 见证</div>
+        <h4>独立音乐人 · 一首 demo</h4>
+        <p>音乐人把未发行的样曲做存证，并公示给社区，300 位同好与 12 个见证节点"看见"了它。这些见证被记入 <code>witness_set</code>——发布行为不再是一个人的孤证，而是一群人的共同记忆。</p>
+      </div>
+      <div class="card accent">
+        <div class="ic">L3 · 认可</div>
+        <h4>设计师 · 一个品牌标识</h4>
+        <p>设计师的 LOGO 公示 90 天，无人提出在先权利异议，见证量突破阈值，系统生成"共识记录"。后来发生抢注争议，这条共识记录成为"业内公认这是我原创"的有力社会证据。</p>
+      </div>
+      <div class="card blue">
+        <div class="ic">L4 · 追认</div>
+        <h4>创作者 · 一次侵权诉讼</h4>
+        <p>发生侵权纠纷，创作者把 L3 的共识记录（存证+公示+无异议证明）作为<strong>前置证据</strong>提交法院或登记机构。杭州互联网法院等已采信区块链存证——共识记录让"制度追认"这一步更快、更省力。</p>
+      </div>
+    </div>
+
+    <div class="caveat">
+      <div class="ch">⚠ 一个容易被问到的问题</div>
+      <p><b>"停在 L1 就等于确权了吗？"</b> 不等于。L1 只证明"存在与时间"，L2/L3 累积的是"社会共识强度"，L4 才是制度确权。四级是<b>证据力的递增</b>，不是四级各自的"确权证书"。对外说明时务必讲清这层，避免"上链=拥有权利"的误解。</p>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section id="s9">
+    <div class="chap"><span class="idx">09</span><span class="dot"></span><span class="idx">AI 双引擎</span></div>
+    <h2>AI 双引擎：帮人审查，也帮人创新</h2>
+    <p class="lead">前面八章讲的是"怎么确权"，这一章回答一个更现实的问题——<strong>凭什么让人来用</strong>。答案是给每个创作者两件立刻有用的工具：<span class="red">一把尺子</span>（帮他把作品看清楚）和<span class="blue">一支笔</span>（帮他把点子变得更完整）。这两件工具免费、即时、基于我们自己的知识库——它们既是给用户的价值，也是运动最好的引流入口。</p>
+
+    <h3><span class="tag">引擎一 · 审查</span>AI 创作体检（把"审查"说成"体检"）</h3>
+    <p>用户上传一段作品、一个名字、一个设计草稿，AI 基于体系知识库与公开法规/案例，给出一份<strong>初步自查报告</strong>。注意——它是"体检"不是"审查"：定位是<strong>启发式自查与风险提示</strong>，绝不输出"可注册/不可注册"的结论。</p>
+    <div class="cards">
+      <div class="card"><div class="ic">能给出</div><h4>红旗清单</h4><p>显著性偏弱、可能撞在先权利、描述过于宽泛等风险点逐一标出，告诉用户"这里要小心"。</p></div>
+      <div class="card"><div class="ic">能给出</div><h4>改进方向</h4><p>怎么把模糊的点子说具体、怎么避开通用词、怎么界定保护范围——给方向，不给代笔。</p></div>
+      <div class="card"><div class="ic">能给出</div><h4>分类建议</h4><p>建议考虑哪些类别/领域去保护、可参考哪些同类案例，帮用户建立整体认知。</p></div>
+    </div>
+
+    <h3><span class="tag">引擎二 · 创新</span>AI 点子陪练（把一个想法变完整）</h3>
+    <p>用户只给一句模糊的想法（"我想做一个帮助红客协作的工具"），AI 基于体系知识库里的<strong>创新机制与方向库</strong>，通过追问和启发，帮他把点子打磨成更完整的方案：补上他没想到的应用场景、组合已知方法、指出空白方向、生成可验证的假设。定位是<strong>灵感陪练</strong>，不是替他想、更不是代写。</p>
+    <div class="steps">
+      <div class="step"><h4>追问补全</h4><p>针对想法的模糊处反问（给谁用？解决什么痛点？和现有方案差异在哪？），把一句话扩展成结构化的点子卡。</p></div>
+      <div class="step"><h4>方向启发</h4><p>基于知识库中的创新机制，给出几条用户可能没想过的演进方向——交叉、迁移、反向、拆分组合。</p></div>
+      <div class="step"><h4>空白定位</h4><p>对照现有方案指出"哪里还没人做"，帮用户找到差异化落脚点，而不是重复已有成果。</p></div>
+      <div class="step"><h4>一键存证收口</h4><p>点子成型后，引导"为这个想法盖个时间戳"——顺理成章地把用户导入 L1 存证，进入共识链。</p></div>
+    </div>
+
+    <h3><span class="tag">架构</span>免费大模型怎么用才对</h3>
+    <p>用户提出"调用免费大模型 + 体系知识库"。这个方向可行，但要用对架构，否则要么答得不准，要么泄密。推荐 <strong>RAG（检索增强生成）+ 分级模型</strong> 的组合：</p>
+    <div class="layer">
+      <div class="row"><div class="lbl l3">知识层<small>体系知识库</small></div><div class="body">把体系内的理念文档、标准规范、案例、创新机制整理成向量库。<b>答案依据我们自己的知识，不是大模型凭空编。</b></div></div>
+      <div class="row"><div class="lbl l3">检索层<small>RAG</small></div><div class="body">用户提问先检索知识库相关片段，再把"问题+检索到的依据"一起交给大模型，让它基于事实作答，大幅降低幻觉。</div></div>
+      <div class="row"><div class="lbl l2">推理层<small>大模型</small></div><div class="body">免费/低价大模型做推理与表达。<b>敏感内容脱敏后调用</b>，只传必要文本，不传核心机密（见下方护栏）。</div></div>
+      <div class="row"><div class="lbl l1">出口层<small>合规包装</small></div><div class="body">统一加免责声明、引用来源、置信度提示；关键结论引导人工复核或专家通道。</div></div>
+    </div>
+
+    <h3><span class="tag">增长飞轮</span>工具 how 变成运动入口</h3>
+    <p>这两个工具不是慈善，是整套体系的<strong>获客漏斗</strong>，每一环都为下一环蓄力：</p>
+    <div class="slogans">
+      <div class="slogan"><span>①</span> 免费体检/陪练 → 用户带着真实需求来</div>
+      <div class="slogan"><span>②</span> 生成报告/点子卡 → 感受到实打实的价值</div>
+      <div class="slogan"><span>③</span> 引导一键存证 → 自然进入 L1</div>
+      <div class="slogan"><span>④</span> 公示累积共识 → 用户成为运动参与者</div>
+      <div class="slogan"><span>⑤</span> 数据反哺知识库 → 工具越用越聪明</div>
+    </div>
+
+    <h3><span class="tag">护栏</span>三条不能破的线</h3>
+    <div class="caveat">
+      <div class="ch">🔴 护栏一：措辞必须是"体检/自查/陪练"，不能是"审查/确权"</div>
+      <p>一旦对外宣称 AI 能"审查"或"确权"，就与第二章"存证≠确权"的边界自相矛盾，还会让用户误把初步建议当成法律结论。所有界面、报告、文案统一用<b>启发式自查、风险提示、灵感参考</b>的措辞，并显著标注"仅供参考，不构成法律意见，不替代官方审查"。</p>
+    </div>
+    <div class="caveat">
+      <div class="ch">🔴 护栏二：没公开的点子，绝不能原样喂给公共大模型</div>
+      <p>这是最容易被忽略、后果最严重的一条。用户还没保护的核心创意，直接发去第三方大模型，可能<b>泄露、被留存用于训练、或被服务商接触</b>。对策：① 界面显著提示"请勿输入尚未公开的核心机密"；② 敏感字段本地脱敏后再调用；③ 条件允许时用私有化部署/企业版 API（数据不用于训练）。<b>宁可功能弱一点，也不能让用户为此吃大亏。</b></p>
+    </div>
+    <div class="caveat">
+      <div class="ch">🟠 护栏三：免费大模型的结论要"打折看"，保留人工升级通道</div>
+      <p>免费模型有知识截止、会幻觉、对最新法规不敏感。所以：报告要标<b>置信度</b>、要<b>附引用来源</b>、关键判断留给专家复核；同时把"需要更可靠的正式意见"导向人工/合作机构——这既是责任边界，也正好接上天下必治的商业服务，形成"免费引流、深度转化"的闭环。</p>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section id="s10">
+    <div class="chap"><span class="idx">10</span><span class="dot"></span><span class="idx">路线图</span></div>
+    <h2>发起路线图：从草案到活的项目</h2>
+    <p class="lead">协议的价值不在文档写得多漂亮，而在有没有人真的用。路线图刻意"先规范、后代码、再社区"，避免一上来就陷入实现细节。</p>
+    <div class="road">
+      <div class="phase"><div class="ph">阶段一 · 立约</div><h4>定名与共识</h4><p>发布本草案 → ipr.red 社区征求意见 → TOC 临时委员会成立 → 确定 v0.1 规范与许可证。目标：让"共识存证协议"这个名字被技术圈认识。</p></div>
+      <div class="phase"><div class="ph">阶段二 · 立标</div><h4>规范先行</h4><p>冻结数据模型与接口规范 v1.0 → 发布 CC BY-SA 规范文本 → 天下必治贡献 Apache 2.0 参考实现与三语 SDK → 上线 AI 体检/陪练双引擎引流 → 跑通"从存证到验证"全链路。</p></div>
+      <div class="phase"><div class="ph">阶段三 · 立社区</div><h4>共建与采纳</h4><p>迁至中立的开源托管平台 → 招募 committer → 争取第一个外部实现接入 → 对标 OpenSSF 最佳实践徽章 → 推动标准被行业/司法引用。</p></div>
+    </div>
+
+    <h3><span class="tag">首发动作清单</span>立刻可做的五件事</h3>
+    <div class="steps">
+      <div class="step"><h4>建仓库</h4><p>在 GitHub/Gitee 建立 <code>consensus-evidence-protocol</code> 组织，放规范草稿、行为准则、贡献指南。</p></div>
+      <div class="step"><h4>发 RFC #1</h4><p>以 "CEP-001: 数据模型与存证记录最小字段集" 为第一篇 RFC，公开征集意见——RFC 机制是开源标准的起点。</p></div>
+      <div class="step"><h4>挂靠运动</h4><p>在 ipr.red 设"技术/开源"入口，把协议作为运动的公共技术成果发布，而非天下必治的产品。</p></div>
+      <div class="step"><h4>天下必治开源参考实现</h4><p>选择已成熟、无核心护城河的部分开源（存证/验证 SDK），天下链核心继续闭源。</p></div>
+      <div class="step"><h4>上线 AI 双引擎</h4><p>先上"创作体检"（风险自查）与"点子陪练"（创新引导），接入体系知识库 + RAG，统一免责措辞与数据脱敏——用真实价值把流量导进存证入口。</p></div>
+      <div class="step"><h4>找第一个盟友</h4><p>邀请一家认可理念的开发者团队或机构提交第二个实现，证明"实现无关、非一家独占"。</p></div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section id="s11">
+    <div class="chap"><span class="idx">11</span><span class="dot"></span><span class="idx">边界</span></div>
+    <h2>边界、风险与诚实提示</h2>
+    <p class="lead">一份能长久的协议，必须写下自己的边界。以下几条不是泼冷水，而是让它在专业世界里站得住。</p>
+    <div class="caveat">
+      <div class="ch">🔴 边界一：存证 ≠ 确权</div>
+      <p>协议全程只做"前置证据层"。任何对外材料不得宣称"上链即拥有权利"——这既是法律事实，也保护运动不被"授予非法确权"的指控击中。口号可以锋利（"我存在故我确权"），协议文本必须严谨。</p>
+    </div>
+    <div class="caveat">
+      <div class="ch">🔴 边界二：对标国标，不宣称替代国标</div>
+      <p>CEP 对齐 GB/T 43580-2023 等现行标准，是"补充共性规范 + 注入共识机制"，不是另立一套与之冲突的标准。表述上用"对齐/补充"，不用"取代/推翻"。这样未来被司法或行业采纳的路径才通畅。</p>
+    </div>
+    <div class="caveat">
+      <div class="ch">🟠 边界三：中立性的持续维护</div>
+      <p>"不属于单一公司"写在章程里容易，做起来难。需靠 TOC 席位限制、利益冲突回避、专利非主张条款共同保障；一旦天下必治被认定"实际控制协议"，运动的中立性就崩了。这是长期要盯的第一风险。</p>
+    </div>
+    <div class="caveat">
+      <div class="ch">🟠 边界四：合规与隐私</div>
+      <p>存证涉及个人信息、数据出境、电子签名法合规。协议默认"只上哈希不上原文"降低了风险，但具体实现方仍须自行满足属地法律要求；建议章程加入"合规由实现方负责"的免责条款。</p>
+    </div>
+  </section>
+
+  <!-- 附录 -->
+  <section id="s12">
+    <div class="chap"><span class="idx">附</span><span class="dot"></span><span class="idx">术语</span></div>
+    <h2>术语词典</h2>
+    <div class="dict">
+      <div><b>CEP</b> <span>共识存证协议（Consensus Evidence Protocol），本项目的规范总称。</span></div>
+      <div><b>存证唯一标识码</b> <span>evidence_id，一条存证的全局唯一标识，对齐国标 GB/T 43580-2023。</span></div>
+      <div><b>二次存证</b> <span>基于已有 evidence_id 建立映射关系，形成链式证据，证明演进。</span></div>
+      <div><b>多签</b> <span>多方对链上数据签名，提升主体证明力，对齐国标要素。</span></div>
+      <div><b>DCO</b> <span>开发者原产地证书，git 提交中的 Signed-off-by，证明贡献合法性。</span></div>
+      <div><b>CLA</b> <span>贡献者许可协议，将贡献权利授权给项目方；本项目建议早期不用。</span></div>
+      <div><b>TOC</b> <span>技术委员会，负责标准演进、版本路线与争议裁决。</span></div>
+      <div><b>lazy consensus</b> <span>惰性共识：公示期无实质反对即通过的决策机制。</span></div>
+      <div><b>参考实现</b> <span>由天下必治贡献的、可运行的协议实现；非唯一实现。</span></div>
+      <div><b>共识强度</b> <span>见证节点数、无异议时长等可量化指标，衡量社会共识程度。</span></div>
+      <div><b>创作体检</b> <span>引擎一的对外措辞；AI 基于知识库给出的启发式自查与风险提示，非法律审查。</span></div>
+      <div><b>点子陪练</b> <span>引擎二的对外措辞；AI 通过追问与方向启发，帮用户把模糊想法变完整。</span></div>
+      <div><b>RAG</b> <span>检索增强生成；先检索体系知识库再让大模型基于事实作答，降低幻觉。</span></div>
+    </div>
+
+    <div class="manifesto">
+      <h3>协议的立场</h3>
+      <p>我们相信，权利的根基不在印章，而在可被万人验证的事实。我们不做又一个权威，我们做一套让权威也必须尊重的事实基础。</p>
+      <p>任何人在任何时间创作了任何东西，都可以在这里留下不可磨灭、不可抵赖的痕迹——不申请、不等待、不求恩准。共识会记住它，数学会证明它，而制度，终将追认它。</p>
+      <span class="sig">共识存证协议 CEP · 草案 v0.1 · 知识产权革命公共技术底座</span>
+    </div>
+  </section>
+
+  <div class="end">
+    <p>发布即存证，共识即信用。<br>协议属于所有人，实现属于每个贡献者。</p>
+    <div class="sub">ipr.red（道）× 共识存证协议（器）× 天下必治 tianxia.biz（术）</div>
+  </div>
+  <div class="foot">
+    本文档为草案 v0.1，面向社区征求意见 · 引用标准：GB/T 43580-2023、T/GZDAF 006-2025、T/SAC 004-2024、最高法《关于互联网法院审理案件若干问题的规定》第11条 · 治理参考：CNCF / OpenSSF 最佳实践<br>
+    "数学信用高于国家信用"为传播口号；协议文本层面严格遵循"存证 ≠ 确权"的严谨边界。
+  </div>
+</main>
+</div>
+</body>
+</html>

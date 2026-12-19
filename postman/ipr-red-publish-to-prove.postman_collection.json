@@ -1,0 +1,1892 @@
+{
+  "info": {
+    "_postman_id": "6f3a9c21-7f3a-4c2e-9b1d-8f3a91c2a1b2",
+    "name": "IPR.RED 发布即存证 API",
+    "description": "《发布即存证》13 个接口的 Postman 调用集合（Collection v2.1）。\n\n使用步骤：\n1. 启动 mock：在项目根目录运行 `node mock-server.js`（默认 http://127.0.0.1:8787/v1）；\n2. 导入本集合 + 环境文件 `ipr-red-local-mock.postman_environment.json`，选择该环境；\n3. 按编号 01 → 13 顺序发送即可；`workId` / `slug` / `batchId` 会被前序请求自动写入变量；\n4. 公开接口（09/10/13）不需 token，已在请求级设为 noauth。\n\n场景切换（仅 mock）：?scenario=reviewing|rejected|failed|receipt|takedown，或请求头 X-Mock-Scenario。\n真实环境：把环境变量 baseUrl 改为 https://api.ipr.red/v1，token 改成真实 Bearer token。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8787/v1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "dev-token",
+      "type": "string"
+    },
+    {
+      "key": "workId",
+      "value": "w_7f3a91c2",
+      "type": "string"
+    },
+    {
+      "key": "slug",
+      "value": "work-8f3a91",
+      "type": "string"
+    },
+    {
+      "key": "batchId",
+      "value": "b_20261219_1",
+      "type": "string"
+    },
+    {
+      "key": "certNo",
+      "value": "IPR-20261219-8F3A9C21",
+      "type": "string"
+    },
+    {
+      "key": "fileId",
+      "value": "f_3d2c1b0a",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 · 上传",
+      "description": "文件作品的直传凭证",
+      "item": [
+        {
+          "name": "01 申请文件直传凭证 · POST /uploads",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 201\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"返回 file_id 与 upload_url\", function () {",
+                  "  pm.expect(j.file_id).to.match(/^f_/);",
+                  "  pm.expect(j.upload_url).to.be.a(\"string\");",
+                  "  pm.expect(j.expires_at).to.be.a(\"string\");",
+                  "});",
+                  "pm.collectionVariables.set(\"fileId\", j.file_id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"filename\": \"design-draft.pdf\",\n  \"content_type\": \"application/pdf\",\n  \"size_bytes\": 1048576\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/uploads",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "uploads"
+              ]
+            },
+            "description": "申请对象存储直传凭证；上传完成后拿 file_id 去 POST /works。"
+          },
+          "response": [
+            {
+              "name": "201 凭证创建成功",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"filename\": \"design-draft.pdf\",\n  \"content_type\": \"application/pdf\",\n  \"size_bytes\": 1048576\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/uploads",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "uploads"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"file_id\": \"f_3d2c1b0a\",\n  \"upload_url\": \"https://oss.ipr.red/upload/f_3d2c1b0a?sign=demo-signature\",\n  \"expires_at\": \"2026-12-19T18:35:31+08:00\",\n  \"upload_method\": \"PUT\",\n  \"upload_headers\": {\n    \"Content-Type\": \"application/pdf\"\n  }\n}\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 · 作品",
+      "description": "提交、列表、详情、轮询状态、下架",
+      "item": [
+        {
+          "name": "02 提交作品并进入审核 · POST /works",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 201\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"返回作品 ID、slug 与 64 位指纹\", function () {",
+                  "  pm.expect(j.id).to.match(/^w_/);",
+                  "  pm.expect(j.slug).to.be.a(\"string\");",
+                  "  pm.expect(j.hash).to.match(/^[0-9a-f]{64}$/);",
+                  "});",
+                  "pm.collectionVariables.set(\"workId\", j.id);",
+                  "pm.collectionVariables.set(\"slug\", j.slug);",
+                  "pm.collectionVariables.set(\"hash\", j.hash);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"论共识确权：从「盖章」到「见证」\",\n  \"author\": \"林远\",\n  \"type\": \"text\",\n  \"visibility\": \"public\",\n  \"content_text\": \"权利不是被授予的，而是被见证的。……\",\n  \"file_id\": null,\n  \"agree_terms\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/works",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "works"
+              ]
+            },
+            "description": "文本作品带 content_text；文件作品带 file_id（先调 01）。提交即返回指纹与 reviewing。"
+          },
+          "response": [
+            {
+              "name": "201 已受理（reviewing）",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"论共识确权：从「盖章」到「见证」\",\n  \"author\": \"林远\",\n  \"type\": \"text\",\n  \"visibility\": \"public\",\n  \"content_text\": \"权利不是被授予的，而是被见证的。……\",\n  \"file_id\": null,\n  \"agree_terms\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/works",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": \"w_7f3a91c2\",\n  \"slug\": \"work-8f3a91\",\n  \"addr\": \"work-8f3a91.ipr.red\",\n  \"status\": \"reviewing\",\n  \"hash\": \"8f3a9c21d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2bc21e\",\n  \"created_at\": \"2026-12-19T18:20:31+08:00\"\n}\n"
+            },
+            {
+              "name": "409 二级域名被占用",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"论共识确权：从「盖章」到「见证」\",\n  \"author\": \"林远\",\n  \"type\": \"text\",\n  \"visibility\": \"public\",\n  \"content_text\": \"权利不是被授予的，而是被见证的。……\",\n  \"file_id\": null,\n  \"agree_terms\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/works",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"SLUG_TAKEN\",\n    \"message\": \"二级域名已被占用\",\n    \"details\": {\n      \"slug\": \"work-8f3a91\",\n      \"suggest\": \"work-8f3a91-2\"\n    },\n    \"request_id\": \"req_9c8b7a6f\"\n  }\n}\n"
+            }
+          ]
+        },
+        {
+          "name": "03 我的作品列表 · GET /works",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"返回 items 数组与 total\", function () {",
+                  "  pm.expect(j.items).to.be.an(\"array\");",
+                  "  pm.expect(j.total).to.be.a(\"number\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/works?page=1&page_size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "works"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "page_size",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "支持 status / page / page_size（默认 20，最大 100）；status 可按需填 reviewing / anchored 等。"
+          },
+          "response": [
+            {
+              "name": "200 作品列表",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/works?page=1&page_size=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "page_size",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": \"w_7f3a91c2\",\n      \"title\": \"论共识确权：从「盖章」到「见证」\",\n      \"author\": \"林远\",\n      \"type\": \"text\",\n      \"visibility\": \"public\",\n      \"status\": \"anchored\",\n      \"slug\": \"work-8f3a91\",\n      \"addr\": \"work-8f3a91.ipr.red\",\n      \"page_url\": \"https://work-8f3a91.ipr.red\",\n      \"hash\": \"8f3a9c21d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2bc21e\",\n      \"size_bytes\": null,\n      \"content_text\": \"权利不是被授予的，而是被见证的。\\n\\n当发布本身成为存证，创作便不再需要等待一张迟到的证书。本文讨论共识确权如何从「盖章」走向「见证」……\",\n      \"cert_no\": \"IPR-20261219-8F3A9C21\",\n      \"review\": {\n        \"result\": \"passed\",\n        \"at\": \"2026-12-19T18:21:05+08:00\"\n      },\n      \"anchor\": {\n        \"batch_id\": \"b_20261219_1\",\n        \"txid\": \"b0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123\",\n        \"block_height\": 871533,\n        \"confirmed_at\": \"2026-12-19T18:31:02+08:00\"\n      },\n      \"created_at\": \"2026-12-19T18:20:31+08:00\",\n      \"published_at\": \"2026-12-19T18:21:05+08:00\",\n      \"takedown_at\": null\n    },\n    {\n      \"id\": \"w_5a1b2c3d\",\n      \"title\": \"《山海之间》摄影系列 · 第 7 组\",\n      \"author\": \"林远\",\n      \"type\": \"image\",\n      \"visibility\": \"private\",\n      \"status\": \"anchored\",\n      \"slug\": \"work-5a1b2c\",\n      \"addr\": \"work-5a1b2c.ipr.red\",\n      \"page_url\": \"https://work-5a1b2c.ipr.red\",\n      \"hash\": \"5a1b2c3d4e5f60718293a4b5c6d7e8f901a2b3c4d5e6f708192a3b4c5d6e7f809\",\n      \"size_bytes\": 8421376,\n      \"content_text\": null,\n      \"cert_no\": \"IPR-20261218-5A1B2C3D\",\n      \"review\": {\n        \"result\": \"passed\",\n        \"at\": \"2026-12-18T09:12:44+08:00\"\n      },\n      \"anchor\": {\n        \"batch_id\": \"b_20261218_3\",\n        \"txid\": \"c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2\",\n        \"block_height\": 871408,\n        \"confirmed_at\": \"2026-12-18T09:24:10+08:00\"\n      },\n      \"created_at\": \"2026-12-18T09:12:03+08:00\",\n      \"published_at\": \"2026-12-18T09:12:44+08:00\",\n      \"takedown_at\": null\n    }\n  ],\n  \"page\": 1,\n  \"page_size\": 20,\n  \"total\": 2\n}\n"
+            }
+          ]
+        },
+        {
+          "name": "04 作品详情 · GET /works/{id}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"返回当前作品详情\", function () {",
+                  "  pm.expect(j.id).to.be.a(\"string\");",
+                  "  pm.expect(j.status).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/works/{{workId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "works",
+                "{{workId}}"
+              ]
+            },
+            "description": "含正文、元数据与页面地址。"
+          },
+          "response": [
+            {
+              "name": "200 作品详情",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/works/{{workId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works",
+                    "{{workId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": \"w_7f3a91c2\",\n  \"title\": \"论共识确权：从「盖章」到「见证」\",\n  \"author\": \"林远\",\n  \"type\": \"text\",\n  \"visibility\": \"public\",\n  \"status\": \"anchored\",\n  \"slug\": \"work-8f3a91\",\n  \"addr\": \"work-8f3a91.ipr.red\",\n  \"page_url\": \"https://work-8f3a91.ipr.red\",\n  \"hash\": \"8f3a9c21d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2bc21e\",\n  \"size_bytes\": null,\n  \"content_text\": \"权利不是被授予的，而是被见证的。\\n\\n当发布本身成为存证，创作便不再需要等待一张迟到的证书。本文讨论共识确权如何从「盖章」走向「见证」……\",\n  \"cert_no\": \"IPR-20261219-8F3A9C21\",\n  \"review\": {\n    \"result\": \"passed\",\n    \"at\": \"2026-12-19T18:21:05+08:00\"\n  },\n  \"anchor\": {\n    \"batch_id\": \"b_20261219_1\",\n    \"txid\": \"b0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123\",\n    \"block_height\": 871533,\n    \"confirmed_at\": \"2026-12-19T18:31:02+08:00\"\n  },\n  \"created_at\": \"2026-12-19T18:20:31+08:00\",\n  \"published_at\": \"2026-12-19T18:21:05+08:00\",\n  \"takedown_at\": null\n}\n"
+            }
+          ]
+        },
+        {
+          "name": "05 轮询轻量状态 · GET /works/{id}/status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"status 属于状态机枚举\", function () {",
+                  "  pm.expect([\"draft\",\"reviewing\",\"rejected\",\"queued\",\"broadcasting\",\"anchored\",\"failed\",\"takedown\"]).to.include(j.status);",
+                  "});",
+                  "if (j.anchor && j.anchor.txid) {",
+                  "  pm.collectionVariables.set(\"batchId\", j.anchor.batch_id);",
+                  "  pm.collectionVariables.set(\"txid\", j.anchor.txid);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/works/{{workId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "works",
+                "{{workId}}",
+                "status"
+              ]
+            },
+            "description": "前端每 30 秒一次。mock 可用 ?scenario=reviewing|anchored|rejected|failed 切换。"
+          },
+          "response": [
+            {
+              "name": "200 已确认（anchored）",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/works/{{workId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works",
+                    "{{workId}}",
+                    "status"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": \"w_7f3a91c2\",\n  \"status\": \"anchored\",\n  \"review\": {\n    \"result\": \"passed\",\n    \"at\": \"2026-12-19T18:21:05+08:00\"\n  },\n  \"anchor\": {\n    \"batch_id\": \"b_20261219_1\",\n    \"txid\": \"b0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123\",\n    \"block_height\": 871533,\n    \"confirmed_at\": \"2026-12-19T18:31:02+08:00\"\n  },\n  \"page_url\": \"https://work-8f3a91.ipr.red\",\n  \"error\": null\n}\n"
+            },
+            {
+              "name": "200 审核中（reviewing）",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/works/{{workId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works",
+                    "{{workId}}",
+                    "status"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": \"w_7f3a91c2\",\n  \"status\": \"reviewing\",\n  \"review\": {\n    \"result\": \"pending\",\n    \"at\": \"2026-12-19T18:20:31+08:00\"\n  },\n  \"anchor\": null,\n  \"page_url\": null,\n  \"error\": null\n}\n"
+            },
+            {
+              "name": "200 审核未通过（rejected）",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/works/{{workId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works",
+                    "{{workId}}",
+                    "status"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": \"w_7f3a91c2\",\n  \"status\": \"rejected\",\n  \"review\": {\n    \"result\": \"rejected\",\n    \"at\": \"2026-12-19T18:21:05+08:00\",\n    \"reason\": \"正文包含疑似侵权内容，请修改后重新提交\"\n  },\n  \"anchor\": null,\n  \"page_url\": null,\n  \"error\": {\n    \"code\": \"REVIEW_REJECTED\",\n    \"message\": \"审核不通过：正文包含疑似侵权内容\"\n  }\n}\n"
+            },
+            {
+              "name": "200 上链失败重试中（failed）",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/works/{{workId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works",
+                    "{{workId}}",
+                    "status"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": \"w_7f3a91c2\",\n  \"status\": \"failed\",\n  \"review\": {\n    \"result\": \"passed\",\n    \"at\": \"2026-12-19T18:21:05+08:00\"\n  },\n  \"anchor\": {\n    \"batch_id\": \"b_20261219_1\",\n    \"txid\": null,\n    \"block_height\": null,\n    \"confirmed_at\": null\n  },\n  \"page_url\": \"https://work-8f3a91.ipr.red\",\n  \"error\": {\n    \"code\": \"CHAIN_UNAVAILABLE\",\n    \"message\": \"上链服务暂不可用，系统将自动重试\"\n  }\n}\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 · 证书",
+      "description": "机器可读证书与离线 HTML 证书",
+      "item": [
+        {
+          "name": "06 证书 JSON · GET /works/{id}/certificate",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"证书字段完整\", function () {",
+                  "  pm.expect(j.cert_no).to.match(/^IPR-/);",
+                  "  pm.expect(j.hash.algo).to.eql(\"sha256\");",
+                  "  pm.expect(j.hash.value).to.match(/^[0-9a-f]{64}$/);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/works/{{workId}}/certificate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "works",
+                "{{workId}}",
+                "certificate"
+              ]
+            },
+            "description": "未锚定时返回回执版（anchor.txid 为 null）。"
+          },
+          "response": [
+            {
+              "name": "200 正式版证书",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/works/{{workId}}/certificate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works",
+                    "{{workId}}",
+                    "certificate"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"cert_no\": \"IPR-20261219-8F3A9C21\",\n  \"version\": \"1.0\",\n  \"work\": {\n    \"title\": \"论共识确权：从「盖章」到「见证」\",\n    \"author\": \"林远\",\n    \"type\": \"text\"\n  },\n  \"hash\": {\n    \"algo\": \"sha256\",\n    \"value\": \"8f3a9c21d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2bc21e\"\n  },\n  \"visibility\": \"public\",\n  \"page_url\": \"https://work-8f3a91.ipr.red\",\n  \"anchor\": {\n    \"chain\": \"bitcoin\",\n    \"txid\": \"b0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123\",\n    \"block_height\": 871533,\n    \"confirmed_at\": \"2026-12-19T18:31:02+08:00\",\n    \"merkle_proof\": [\n      {\n        \"h\": \"3c1f0a9b8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f10\",\n        \"pos\": \"R\"\n      },\n      {\n        \"h\": \"a1b2c3d4e5f60718293a4b5c6d7e8f901a2b3c4d5e6f708192a3b4c5d6e7f809\",\n        \"pos\": \"L\"\n      }\n    ],\n    \"explorer_url\": \"https://mempool.space/tx/b0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123\"\n  },\n  \"issued_at\": \"2026-12-19T18:20:31+08:00\",\n  \"verify_url\": \"https://ipr.red/verify/8f3a9c21d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2bc21e\"\n}\n"
+            },
+            {
+              "name": "200 回执版证书（未锚定）",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/works/{{workId}}/certificate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works",
+                    "{{workId}}",
+                    "certificate"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"cert_no\": \"IPR-20261219-8F3A9C21\",\n  \"version\": \"1.0\",\n  \"work\": {\n    \"title\": \"论共识确权：从「盖章」到「见证」\",\n    \"author\": \"林远\",\n    \"type\": \"text\"\n  },\n  \"hash\": {\n    \"algo\": \"sha256\",\n    \"value\": \"8f3a9c21d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2bc21e\"\n  },\n  \"visibility\": \"public\",\n  \"page_url\": \"https://work-8f3a91.ipr.red\",\n  \"anchor\": {\n    \"chain\": \"bitcoin\",\n    \"txid\": null,\n    \"block_height\": null,\n    \"confirmed_at\": null,\n    \"merkle_proof\": [],\n    \"explorer_url\": null\n  },\n  \"issued_at\": \"2026-12-19T18:20:31+08:00\",\n  \"verify_url\": \"https://ipr.red/verify/8f3a9c21d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2bc21e\"\n}\n"
+            }
+          ]
+        },
+        {
+          "name": "07 离线证书 HTML · GET /works/{id}/certificate.html",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"返回 HTML 附件\", function () {",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"text/html\");",
+                  "  pm.expect(pm.response.headers.get(\"Content-Disposition\")).to.include(\"attachment\");",
+                  "});",
+                  "pm.test(\"证书正文含存证信息\", function () {",
+                  "  pm.expect(pm.response.text()).to.include(\"存证证书\");",
+                  "  pm.expect(pm.response.text()).to.include(\"IPR-20261219-8F3A9C21\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/works/{{workId}}/certificate.html",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "works",
+                "{{workId}}",
+                "certificate.html"
+              ]
+            },
+            "description": "返回自包含离线证书文件，Content-Disposition: attachment。"
+          },
+          "response": [
+            {
+              "name": "200 离线证书 HTML",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/works/{{workId}}/certificate.html",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works",
+                    "{{workId}}",
+                    "certificate.html"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "html",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/html; charset=utf-8"
+                }
+              ],
+              "body": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>IPR.RED 存证证书 · work-8f3a91</title>\n<style>\n  body{margin:0;background:#f4f0ec;color:#1a1a1a;font-family:-apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;line-height:1.7}\n  .cert{max-width:720px;margin:32px auto;background:#fff;border:1px solid #e5ded6;border-top:6px solid #C0392B;padding:36px 40px}\n  .kicker{font-size:12px;letter-spacing:.14em;color:#C0392B;font-weight:700}\n  h1{font-size:24px;margin:8px 0 4px}\n  .meta{color:#6b6259;font-size:13px}\n  .seal{display:inline-block;margin:18px 0;border:2px solid #C0392B;color:#C0392B;border-radius:50%;width:84px;height:84px;text-align:center;line-height:80px;font-weight:800;font-size:18px;letter-spacing:.08em}\n  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}\n  td{border-bottom:1px solid #eee;padding:8px 4px;vertical-align:top}\n  td:first-child{width:120px;color:#6b6259}\n  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;word-break:break-all}\n  .steps{background:#faf7f4;border:1px solid #eee5dc;padding:12px 16px;font-size:13px;white-space:pre-line}\n  .foot{margin-top:20px;font-size:12px;color:#8a8077}\n  @media print{body{background:#fff}.cert{border:none;margin:0;max-width:none}}\n</style>\n</head>\n<body>\n<div class=\"cert\">\n  <div class=\"kicker\">IPR.RED · 发布即存证</div>\n  <h1>论共识确权：从「盖章」到「见证」</h1>\n  <div class=\"meta\">作者：林远 · 存证编号：<code>IPR-20261219-8F3A9C21</code></div>\n  <div class=\"seal\">已上链</div>\n  <table>\n    <tr><td>内容指纹</td><td><code>sha256:8f3a9c21d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2bc21e</code></td></tr>\n    <tr><td>专属地址</td><td>https://work-8f3a91.ipr.red</td></tr>\n    <tr><td>链上锚定</td><td>bitcoin · 区块 #871533 · 2026-12-19T18:31:02+08:00</td></tr>\n    <tr><td>交易号</td><td><code>b0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123</code></td></tr>\n    <tr><td>存证时间</td><td>2026-12-19T18:20:31+08:00</td></tr>\n  </table>\n  <div class=\"steps\">① 用任意 SHA-256 工具对正文重新计算，得到 64 位十六进制指纹。\n② 与证书里的「内容指纹」逐字比对：一致 → 内容没有被改动过。\n③ 打开区块浏览器搜索「比特币交易」号：链上出现且时间吻合 → 证明那一刻内容已存在。\n④ 本文件是自包含的：断网、换电脑、换十年，双击就能打开；不需要登录任何平台。</div>\n  <div class=\"foot\">本证书为演示用 fixtures 样本（mock server），不代表真实链上交易。</div>\n</div>\n</body>\n</html>\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 · 下架",
+      "description": "作者申请下架",
+      "item": [
+        {
+          "name": "08 作者申请下架 · POST /works/{id}/takedown",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态为 takedown 且链上记录保留\", function () {",
+                  "  pm.expect(j.status).to.eql(\"takedown\");",
+                  "  pm.expect(j.chain_preserved).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"本人决定不再公开展示\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/works/{{workId}}/takedown",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "works",
+                "{{workId}}",
+                "takedown"
+              ]
+            },
+            "description": "下架后公开页 410，链上指纹与记录保留（锚定不可撤销）。"
+          },
+          "response": [
+            {
+              "name": "200 已下架",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"本人决定不再公开展示\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/works/{{workId}}/takedown",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works",
+                    "{{workId}}",
+                    "takedown"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": \"w_7f3a91c2\",\n  \"status\": \"takedown\",\n  \"takedown_at\": \"2026-12-19T18:40:12+08:00\",\n  \"chain_preserved\": true\n}\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 · 公开",
+      "description": "免登录的公开页数据",
+      "item": [
+        {
+          "name": "09 公开页数据 · GET /public/works/{slug}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"公开字段齐全\", function () {",
+                  "  pm.expect(j.title).to.be.a(\"string\");",
+                  "  pm.expect(j.hash).to.match(/^[0-9a-f]{64}$/);",
+                  "  pm.expect(j.anchored).to.be.a(\"boolean\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/public/works/{{slug}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "public",
+                "works",
+                "{{slug}}"
+              ]
+            },
+            "description": "免登录。已下架时返回 410（mock 可加 ?scenario=takedown）。"
+          },
+          "response": [
+            {
+              "name": "200 公开作品",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/public/works/{{slug}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "public",
+                    "works",
+                    "{{slug}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"title\": \"论共识确权：从「盖章」到「见证」\",\n  \"author\": \"林远\",\n  \"type\": \"text\",\n  \"visibility\": \"public\",\n  \"content_text\": \"权利不是被授予的，而是被见证的。\\n\\n当发布本身成为存证，创作便不再需要等待一张迟到的证书。本文讨论共识确权如何从「盖章」走向「见证」……\",\n  \"hash\": \"8f3a9c21d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2bc21e\",\n  \"anchored\": true,\n  \"anchor\": {\n    \"batch_id\": \"b_20261219_1\",\n    \"txid\": \"b0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123\",\n    \"block_height\": 871533,\n    \"confirmed_at\": \"2026-12-19T18:31:02+08:00\"\n  },\n  \"issued_at\": \"2026-12-19T18:20:31+08:00\",\n  \"page_url\": \"https://work-8f3a91.ipr.red\",\n  \"cert_no\": \"IPR-20261219-8F3A9C21\"\n}\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 · 验证",
+      "description": "独立核验内容 / 指纹 / 证书号",
+      "item": [
+        {
+          "name": "10 独立验证 · POST /verify",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"返回 found / hash_matches / anchored\", function () {",
+                  "  pm.expect(j.found).to.be.a(\"boolean\");",
+                  "  pm.expect(j.hash_matches).to.be.a(\"boolean\");",
+                  "  pm.expect(j.anchored).to.be.a(\"boolean\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"权利不是被授予的，而是被见证的。……\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/verify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verify"
+              ]
+            },
+            "description": "body 传 content、hash、cert_no 三者之一。"
+          },
+          "response": [
+            {
+              "name": "200 匹配且已上链",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"content\": \"权利不是被授予的，而是被见证的。……\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/verify",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "verify"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"found\": true,\n  \"hash_matches\": true,\n  \"anchored\": true,\n  \"block_height\": 871533,\n  \"confirmed_at\": \"2026-12-19T18:31:02+08:00\",\n  \"page_url\": \"https://work-8f3a91.ipr.red\"\n}\n"
+            },
+            {
+              "name": "200 内容被改动（hash_matches=false）",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"content\": \"权利不是被授予的，而是被见证的。……\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/verify",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "verify"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"found\": true,\n  \"hash_matches\": false,\n  \"anchored\": true,\n  \"block_height\": 871533,\n  \"confirmed_at\": \"2026-12-19T18:31:02+08:00\",\n  \"page_url\": \"https://work-8f3a91.ipr.red\"\n}\n"
+            },
+            {
+              "name": "200 查无此存证",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"content\": \"权利不是被授予的，而是被见证的。……\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/verify",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "verify"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"found\": false,\n  \"hash_matches\": false,\n  \"anchored\": false,\n  \"block_height\": null,\n  \"confirmed_at\": null,\n  \"page_url\": null\n}\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07 · 受理",
+      "description": "举报与订单",
+      "item": [
+        {
+          "name": "11 举报内容 · POST /reports",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 201\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"返回 report_id 且状态 received\", function () {",
+                  "  pm.expect(j.report_id).to.be.a(\"string\");",
+                  "  pm.expect(j.status).to.eql(\"received\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"work_id\": \"w_7f3a91c2\",\n  \"reason\": \"copyright\",\n  \"detail\": \"该作品疑似抄袭本人已发布文章\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/reports",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reports"
+              ]
+            },
+            "description": "reason: copyright | illegal | other；48 小时内处理。"
+          },
+          "response": [
+            {
+              "name": "201 已受理",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"work_id\": \"w_7f3a91c2\",\n  \"reason\": \"copyright\",\n  \"detail\": \"该作品疑似抄袭本人已发布文章\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/reports",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reports"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"report_id\": \"r_9f8e7d6c\",\n  \"status\": \"received\"\n}\n"
+            }
+          ]
+        },
+        {
+          "name": "12 创建订单 · POST /orders",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 201\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"返回订单号与支付参数\", function () {",
+                  "  pm.expect(j.order_id).to.match(/^o_/);",
+                  "  pm.expect(j.amount).to.be.a(\"number\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plan\": \"creator\",\n  \"amount\": 9900\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            },
+            "description": "plan: single | creator | org；amount 单位为分。"
+          },
+          "response": [
+            {
+              "name": "201 订单已创建",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"plan\": \"creator\",\n  \"amount\": 9900\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"order_id\": \"o_1a2b3c4d\",\n  \"status\": \"pending\",\n  \"amount\": 9900,\n  \"pay_params\": {\n    \"channel\": \"wechat\",\n    \"prepay_id\": \"wx_demo_20261219\",\n    \"qr_code\": \"https://pay.ipr.red/qr/o_1a2b3c4d\"\n  }\n}\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "08 · 上链",
+      "description": "批次与 Merkle 根（公开可查）",
+      "item": [
+        {
+          "name": "13 批次详情 · GET /anchor/batches/{id}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"批次字段完整\", function () {",
+                  "  pm.expect(j.merkle_root).to.match(/^[0-9a-f]{64}$/);",
+                  "  pm.expect(j.item_count).to.be.a(\"number\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/anchor/batches/{{batchId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "anchor",
+                "batches",
+                "{{batchId}}"
+              ]
+            },
+            "description": "免登录。返回 Merkle 根、txid、区块高度、条目数。"
+          },
+          "response": [
+            {
+              "name": "200 批次信息",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/anchor/batches/{{batchId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "anchor",
+                    "batches",
+                    "{{batchId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": \"b_20261219_1\",\n  \"merkle_root\": \"4f9c2a1b3d5e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f709\",\n  \"txid\": \"b0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123\",\n  \"block_height\": 871533,\n  \"status\": \"confirmed\",\n  \"item_count\": 100,\n  \"broadcast_at\": \"2026-12-19T18:25:00+08:00\",\n  \"confirmed_at\": \"2026-12-19T18:31:02+08:00\",\n  \"explorer_url\": \"https://mempool.space/tx/b0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123\"\n}\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "99 · 异常场景（仅 mock 可用）",
+      "description": "通过请求头 X-Mock-Scenario 触发各类错误响应；真实环境会忽略该头。",
+      "item": [
+        {
+          "name": "E1 402 额度用尽 · QUOTA_EXCEEDED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 402\", function () {",
+                  "  pm.response.to.have.status(402);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"错误码为 QUOTA_EXCEEDED\", function () {",
+                  "  pm.expect(j.error.code).to.eql(\"QUOTA_EXCEEDED\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Mock-Scenario",
+                "value": "quota-exceeded"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"额度用尽示例\",\n  \"author\": \"林远\",\n  \"type\": \"text\",\n  \"visibility\": \"public\",\n  \"content_text\": \"……\",\n  \"file_id\": null,\n  \"agree_terms\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/works",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "works"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "402 额度用尽",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Mock-Scenario",
+                    "value": "quota-exceeded"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"额度用尽示例\",\n  \"author\": \"林远\",\n  \"type\": \"text\",\n  \"visibility\": \"public\",\n  \"content_text\": \"……\",\n  \"file_id\": null,\n  \"agree_terms\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/works",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works"
+                  ]
+                }
+              },
+              "status": "Payment Required",
+              "code": 402,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"QUOTA_EXCEEDED\",\n    \"message\": \"本年度存证额度已用尽，请升级套餐\",\n    \"request_id\": \"req_11223344\"\n  }\n}\n"
+            }
+          ]
+        },
+        {
+          "name": "E2 409 二级域名被占用 · SLUG_TAKEN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 409\", function () {",
+                  "  pm.response.to.have.status(409);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"错误码为 SLUG_TAKEN 且给出建议\", function () {",
+                  "  pm.expect(j.error.code).to.eql(\"SLUG_TAKEN\");",
+                  "  pm.expect(j.error.details.suggest).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Mock-Scenario",
+                "value": "slug-taken"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"域名冲突示例\",\n  \"author\": \"林远\",\n  \"type\": \"text\",\n  \"visibility\": \"public\",\n  \"content_text\": \"……\",\n  \"file_id\": null,\n  \"slug\": \"work-8f3a91\",\n  \"agree_terms\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/works",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "works"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "409 域名被占用",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Mock-Scenario",
+                    "value": "slug-taken"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"域名冲突示例\",\n  \"author\": \"林远\",\n  \"type\": \"text\",\n  \"visibility\": \"public\",\n  \"content_text\": \"……\",\n  \"file_id\": null,\n  \"slug\": \"work-8f3a91\",\n  \"agree_terms\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/works",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"SLUG_TAKEN\",\n    \"message\": \"二级域名已被占用\",\n    \"details\": {\n      \"slug\": \"work-8f3a91\",\n      \"suggest\": \"work-8f3a91-2\"\n    },\n    \"request_id\": \"req_9c8b7a6f\"\n  }\n}\n"
+            }
+          ]
+        },
+        {
+          "name": "E3 422 指纹不一致 · HASH_MISMATCH",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 422\", function () {",
+                  "  pm.response.to.have.status(422);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"错误码为 HASH_MISMATCH\", function () {",
+                  "  pm.expect(j.error.code).to.eql(\"HASH_MISMATCH\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Mock-Scenario",
+                "value": "hash-mismatch"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"指纹不一致示例\",\n  \"author\": \"林远\",\n  \"type\": \"text\",\n  \"visibility\": \"public\",\n  \"content_text\": \"……\",\n  \"file_id\": null,\n  \"agree_terms\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/works",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "works"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "422 指纹不一致",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Mock-Scenario",
+                    "value": "hash-mismatch"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"指纹不一致示例\",\n  \"author\": \"林远\",\n  \"type\": \"text\",\n  \"visibility\": \"public\",\n  \"content_text\": \"……\",\n  \"file_id\": null,\n  \"agree_terms\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/works",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works"
+                  ]
+                }
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"HASH_MISMATCH\",\n    \"message\": \"前后端指纹不一致，请重试\",\n    \"details\": {\n      \"client_hash\": \"8f3a9c21d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2bc21e\",\n      \"server_hash\": \"0000000000000000000000000000000000000000000000000000000000000000\"\n    },\n    \"request_id\": \"req_55667788\"\n  }\n}\n"
+            }
+          ]
+        },
+        {
+          "name": "E4 429 限流 · RATE_LIMITED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 429\", function () {",
+                  "  pm.response.to.have.status(429);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"错误码为 RATE_LIMITED 且带 Retry-After\", function () {",
+                  "  pm.expect(j.error.code).to.eql(\"RATE_LIMITED\");",
+                  "  pm.expect(pm.response.headers.get(\"Retry-After\")).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Mock-Scenario",
+                "value": "rate-limited"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"限流示例\",\n  \"author\": \"林远\",\n  \"type\": \"text\",\n  \"visibility\": \"public\",\n  \"content_text\": \"……\",\n  \"file_id\": null,\n  \"agree_terms\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/works",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "works"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "429 限流",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Mock-Scenario",
+                    "value": "rate-limited"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"限流示例\",\n  \"author\": \"林远\",\n  \"type\": \"text\",\n  \"visibility\": \"public\",\n  \"content_text\": \"……\",\n  \"file_id\": null,\n  \"agree_terms\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/works",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works"
+                  ]
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"RATE_LIMITED\",\n    \"message\": \"操作过于频繁，请稍后再试\",\n    \"request_id\": \"req_778899aa\"\n  }\n}\n"
+            }
+          ]
+        },
+        {
+          "name": "E5 503 上链不可用 · CHAIN_UNAVAILABLE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 503\", function () {",
+                  "  pm.response.to.have.status(503);",
+                  "});",
+                  "const j = pm.response.json();",
+                  "pm.test(\"错误码为 CHAIN_UNAVAILABLE\", function () {",
+                  "  pm.expect(j.error.code).to.eql(\"CHAIN_UNAVAILABLE\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Mock-Scenario",
+                "value": "chain-unavailable"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"上链不可用示例\",\n  \"author\": \"林远\",\n  \"type\": \"text\",\n  \"visibility\": \"public\",\n  \"content_text\": \"……\",\n  \"file_id\": null,\n  \"agree_terms\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/works",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "works"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "503 上链服务不可用",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "X-Mock-Scenario",
+                    "value": "chain-unavailable"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"上链不可用示例\",\n  \"author\": \"林远\",\n  \"type\": \"text\",\n  \"visibility\": \"public\",\n  \"content_text\": \"……\",\n  \"file_id\": null,\n  \"agree_terms\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/works",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "works"
+                  ]
+                }
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"code\": \"CHAIN_UNAVAILABLE\",\n    \"message\": \"上链服务暂不可用，作品已进入队列，稍后自动重试\",\n    \"request_id\": \"req_8899aabb\"\n  }\n}\n"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

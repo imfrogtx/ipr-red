@@ -1,0 +1,63 @@
+{
+  "items": [
+    {
+      "id": "w_7f3a91c2",
+      "title": "论共识确权：从「盖章」到「见证」",
+      "author": "林远",
+      "type": "text",
+      "visibility": "public",
+      "status": "anchored",
+      "slug": "work-8f3a91",
+      "addr": "work-8f3a91.ipr.red",
+      "page_url": "https://work-8f3a91.ipr.red",
+      "hash": "8f3a9c21d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2bc21e",
+      "size_bytes": null,
+      "content_text": "权利不是被授予的，而是被见证的。\n\n当发布本身成为存证，创作便不再需要等待一张迟到的证书。本文讨论共识确权如何从「盖章」走向「见证」……",
+      "cert_no": "IPR-20261219-8F3A9C21",
+      "review": {
+        "result": "passed",
+        "at": "2026-12-19T18:21:05+08:00"
+      },
+      "anchor": {
+        "batch_id": "b_20261219_1",
+        "txid": "b0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123",
+        "block_height": 871533,
+        "confirmed_at": "2026-12-19T18:31:02+08:00"
+      },
+      "created_at": "2026-12-19T18:20:31+08:00",
+      "published_at": "2026-12-19T18:21:05+08:00",
+      "takedown_at": null
+    },
+    {
+      "id": "w_5a1b2c3d",
+      "title": "《山海之间》摄影系列 · 第 7 组",
+      "author": "林远",
+      "type": "image",
+      "visibility": "private",
+      "status": "anchored",
+      "slug": "work-5a1b2c",
+      "addr": "work-5a1b2c.ipr.red",
+      "page_url": "https://work-5a1b2c.ipr.red",
+      "hash": "5a1b2c3d4e5f60718293a4b5c6d7e8f901a2b3c4d5e6f708192a3b4c5d6e7f809",
+      "size_bytes": 8421376,
+      "content_text": null,
+      "cert_no": "IPR-20261218-5A1B2C3D",
+      "review": {
+        "result": "passed",
+        "at": "2026-12-18T09:12:44+08:00"
+      },
+      "anchor": {
+        "batch_id": "b_20261218_3",
+        "txid": "c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2",
+        "block_height": 871408,
+        "confirmed_at": "2026-12-18T09:24:10+08:00"
+      },
+      "created_at": "2026-12-18T09:12:03+08:00",
+      "published_at": "2026-12-18T09:12:44+08:00",
+      "takedown_at": null
+    }
+  ],
+  "page": 1,
+  "page_size": 20,
+  "total": 2
+}

@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "REVIEW_REJECTED",
+    "message": "审核不通过：正文包含疑似侵权内容",
+    "details": {
+      "reason": "正文包含疑似侵权内容，请修改后重新提交"
+    },
+    "request_id": "req_66778899"
+  }
+}

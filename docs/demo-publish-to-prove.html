@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPR.RED · 发布即存证</title>
+<style>
+  :root{
+    --red:#C0392B; --red-deep:#922B21; --red-soft:#FBE9E7; --red-line:#F5C6C0;
+    --ink:#1C1C1C; --ink-2:#4A4A4A; --ink-3:#7B7B7B;
+    --paper:#FBFAF8; --card:#FFFFFF; --line:#E8E4DE;
+    --ok:#1E7B45; --ok-soft:#E9F5EE;
+    --shadow:0 1px 3px rgba(0,0,0,.05),0 10px 30px rgba(0,0,0,.06);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .flip{display:inline-block;transform:scaleX(-1)}
+  .mono{font-family:var(--mono)}
+
+  /* header */
+  header.top{position:sticky;top:0;z-index:50;background:rgba(251,250,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:baseline;gap:10px}
+  .brand .mark{font-size:24px;font-weight:900;letter-spacing:-.03em}
+  .brand .mark .r{color:var(--red)}
+  .brand .sub{font-size:11px;letter-spacing:.16em;color:var(--ink-3)}
+  nav.topnav{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--ink-2)}
+  nav.topnav a:hover{color:var(--red)}
+  nav.topnav a.cta{background:var(--red);color:#fff;padding:7px 16px;border-radius:8px;font-weight:600}
+  nav.topnav a.cta:hover{background:var(--red-deep);color:#fff}
+
+  /* hero */
+  .hero{padding:76px 0 56px;border-bottom:1px solid var(--line)}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--red);border:1px solid var(--red-line);border-radius:20px;padding:5px 14px;margin-bottom:22px}
+  .hero h1{font-size:64px;font-weight:900;letter-spacing:-.04em;line-height:1.08;margin-bottom:14px}
+  .hero h1 .dot{color:var(--red)}
+  .hero .tagline{font-size:20px;color:var(--ink-2);margin-bottom:16px}
+  .hero .lead{font-size:15px;color:var(--ink-2);max-width:720px;margin-bottom:30px}
+  .hero .lead b{color:var(--red-deep)}
+  .hero .lead .flip{color:var(--red);font-weight:900}
+  .btn{display:inline-block;background:var(--red);color:#fff;border:none;border-radius:10px;padding:13px 26px;font-size:15px;font-weight:700;cursor:pointer;transition:.15s}
+  .btn:hover{background:var(--red-deep)}
+  .btn.ghost{background:transparent;color:var(--red-deep);border:1.5px solid var(--red-line)}
+  .btn.ghost:hover{background:var(--red-soft)}
+  .btn.sm{padding:8px 16px;font-size:13px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+  .facts{display:flex;gap:48px;flex-wrap:wrap}
+  .facts .f b{display:block;font-size:30px;font-weight:900;letter-spacing:-.02em}
+  .facts .f b i{font-style:normal;color:var(--red)}
+  .facts .f span{font-size:13px;color:var(--ink-3)}
+
+  /* section heading */
+  section{padding:64px 0}
+  .sec-head{margin-bottom:30px}
+  .sec-head .no{font-family:var(--mono);font-size:12px;color:var(--red);letter-spacing:.12em}
+  .sec-head h2{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:4px 0 6px}
+  .sec-head p{font-size:14.5px;color:var(--ink-2)}
+
+  /* features */
+  .feat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .fcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 22px;box-shadow:var(--shadow)}
+  .fcard .ico{font-size:26px;margin-bottom:12px}
+  .fcard h3{font-size:17px;font-weight:800;margin-bottom:8px}
+  .fcard p{font-size:13.5px;color:var(--ink-2)}
+  .fcard p b{color:var(--red-deep)}
+
+  /* flow */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px}
+  .step .n{font-family:var(--mono);color:var(--red);font-size:13px;font-weight:700;letter-spacing:.1em;margin-bottom:8px}
+  .step h4{font-size:16px;font-weight:800;margin-bottom:6px}
+  .step p{font-size:13px;color:var(--ink-2)}
+  .step:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--red);font-size:18px;font-weight:700;z-index:2}
+
+  /* create */
+  .create-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px}
+  .panel h3{font-size:18px;font-weight:800;margin-bottom:4px}
+  .panel .hint{font-size:12.5px;color:var(--ink-3);margin-bottom:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+  .field input[type=text],.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink);outline:none;transition:.15s}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(192,57,43,.09)}
+  .field textarea{resize:vertical;min-height:110px}
+  .field .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .filebox{border:1.5px dashed var(--red-line);border-radius:9px;padding:12px 14px;font-size:13px;color:var(--ink-2);background:#FFFCFB}
+  .filebox input{max-width:100%}
+  .check{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--ink-2);margin:12px 0;cursor:pointer}
+  .check input{margin-top:3px;accent-color:var(--red)}
+  .form-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .form-actions .tip{font-size:12px;color:var(--ink-3)}
+
+  /* result */
+  #result-empty{border:1.5px dashed var(--line);border-radius:12px;padding:42px 24px;text-align:center;color:var(--ink-3);font-size:13.5px}
+  #result-empty .big{font-size:32px;margin-bottom:10px;opacity:.5}
+  .busy-list{list-style:none;font-size:13.5px}
+  .busy-list li{padding:8px 0;color:var(--ink-3);display:flex;gap:10px;align-items:center}
+  .busy-list li.done{color:var(--ok);font-weight:600}
+  .busy-list li.active{color:var(--red);font-weight:600}
+  .dotspin{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--red);animation:spin .7s linear infinite;flex:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* certificate card */
+  .cert{border:1.5px solid var(--red-line);border-radius:14px;background:#fff;padding:22px;position:relative;overflow:hidden}
+  .cert::after{content:"";position:absolute;inset:7px;border:1px solid var(--red-soft);border-radius:9px;pointer-events:none}
+  .cert-top{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
+  .seal{flex:none;width:78px;height:78px;border-radius:50%;border:3px double var(--red);color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg);opacity:.92;background:#FFF8F7}
+  .seal b{font-size:15px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+  .seal span{font-size:9px;letter-spacing:.14em;margin-top:2px}
+  .cert-top .ch{min-width:0}
+  .cert-top .ct-tag{font-size:11px;letter-spacing:.16em;color:var(--red);font-weight:700}
+  .cert-top h4{font-size:19px;font-weight:800;line-height:1.3;margin:3px 0 2px;word-break:break-word}
+  .cert-top .ct-meta{font-size:12.5px;color:var(--ink-3)}
+  .cert dl{display:grid;grid-template-columns:96px 1fr;gap:6px 10px;font-size:12.5px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+  .cert dt{color:var(--ink-3)}
+  .cert dd{word-break:break-all;color:var(--ink)}
+  .cert dd.h{font-family:var(--mono);font-size:11.5px;line-height:1.55}
+  .status-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 11px;border-radius:20px;margin-bottom:12px}
+  .pill-ok{background:var(--ok-soft);color:var(--ok)}
+  .pill-red{background:var(--red-soft);color:var(--red-deep)}
+  .result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .addrbox{margin-top:12px;background:var(--red-soft);border-radius:9px;padding:10px 14px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .addrbox code{font-family:var(--mono);font-weight:700;color:var(--red-deep);word-break:break-all}
+  .copybtn{border:1px solid var(--red-line);background:#fff;color:var(--red-deep);font-size:12px;padding:4px 10px;border-radius:7px;cursor:pointer;white-space:nowrap}
+  .copybtn:hover{background:var(--red-soft)}
+
+  /* toast */
+  #toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:#1C1C1C;color:#fff;font-size:13.5px;padding:10px 20px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:99;max-width:80vw}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* plaza */
+  .plaza{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+  .pcard .pt{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .pcard .pt .type{font-size:11px;background:var(--red-soft);color:var(--red-deep);padding:2px 9px;border-radius:5px;font-weight:600}
+  .pcard .pt .when{font-size:11.5px;color:var(--ink-3)}
+  .pcard h4{font-size:16px;font-weight:800;margin-bottom:4px;line-height:1.35}
+  .pcard .by{font-size:12.5px;color:var(--ink-3);margin-bottom:10px}
+  .pcard .hash{font-family:var(--mono);font-size:11px;color:var(--ink-2);word-break:break-all;background:var(--paper);border-radius:7px;padding:7px 10px;margin-bottom:8px}
+  .pcard .lnk{font-size:12px;color:var(--red);font-family:var(--mono)}
+
+  /* pricing */
+  .prices{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .pr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column}
+  .pr.hot{border:1.5px solid var(--red);box-shadow:0 8px 28px rgba(192,57,43,.12);position:relative}
+  .pr.hot::before{content:"最受欢迎";position:absolute;top:-11px;left:20px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px}
+  .pr .nm{font-size:14px;font-weight:800;margin-bottom:6px}
+  .pr .price{font-size:32px;font-weight:900;letter-spacing:-.02em}
+  .pr .price small{font-size:13px;font-weight:600;color:var(--ink-3)}
+  .pr .desc{font-size:12.5px;color:var(--ink-3);margin:6px 0 14px}
+  .pr ul{list-style:none;font-size:13px;color:var(--ink-2);flex:1}
+  .pr li{padding:5px 0 5px 20px;position:relative}
+  .pr li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:700}
+  .pr .choose{margin-top:16px;width:100%;text-align:center}
+
+  /* boundary */
+  .boundary .box{background:#FFF9E6;border:1px solid #F0E0A8;border-radius:12px;padding:22px 26px;font-size:13.5px;color:#6B5B1E}
+  .boundary .box b{color:#8A6D1F}
+  .boundary .box + .box{margin-top:12px}
+  .boundary .box h4{font-size:14.5px;color:#6B5B1E;margin-bottom:4px}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 46px;font-size:12.5px;color:var(--ink-3)}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer .fl{display:flex;align-items:baseline;gap:8px;font-weight:800;color:var(--ink)}
+  footer .fl .r{color:var(--red)}
+
+  @media(max-width:900px){
+    .feat,.steps,.prices{grid-template-columns:repeat(2,1fr)}
+    .plaza{grid-template-columns:1fr}
+    .create-grid{grid-template-columns:1fr}
+    .hero h1{font-size:44px}
+    .step:not(:last-child)::after{display:none}
+  }
+  @media(max-width:600px){
+    .feat,.steps,.prices{grid-template-columns:1fr}
+    nav.topnav a:not(.cta){display:none}
+    .hero h1{font-size:38px}
+  }
+  @media print{header.top{position:static}.btn,.form-actions{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <span class="mark">IP<span class="r flip">R</span></span>
+      <span class="sub">IPR.RED</span>
+    </a>
+    <nav class="topnav">
+      <a href="#flow">怎么存</a>
+      <a href="#create">立即存证</a>
+      <a href="#plaza">存证广场</a>
+      <a href="#pricing">价格</a>
+      <a class="cta" href="#create">免费体验</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- hero -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker">知识产权革命 · 第一件落地工具</span>
+      <h1>发布<span class="dot">·</span>即<span class="dot">·</span>存证</h1>
+      <p class="tagline">给每一件作品，一枚不会消失的身份证。</p>
+      <p class="lead">
+        写一段字，传一张图，点一下发布——平台自动给你一个专属的 <b>你的名字.ipr.red</b> 页面，盖上一枚带指纹的印章，并把指纹钉进比特币区块链。<br>
+        <b>平台不在了，你的证据还在。</b>革命不喊口号，先把你的作品钉在人类的账本上。
+      </p>
+      <div class="hero-cta">
+        <a class="btn" href="#create">免费存证我的第一件作品</a>
+        <a class="btn ghost" href="#plaza">看看别人存了什么</a>
+      </div>
+      <div class="facts">
+        <div class="f"><b><i>0</i> 元</b><span>首次体验</span></div>
+        <div class="f"><b><i>≈10</i> 分钟</b><span>比特币上链确认</span></div>
+        <div class="f"><b><i>∞</i></b><span>证书离线永久可验</span></div>
+        <div class="f"><b><i>1</i> 个链接</b><span>专属二级域名</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- features -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="no">WHY IT'S HARD TO FAKE</div>
+        <h2>为什么这个存证「硬」</h2>
+        <p>不是一张截图、不是一个后台记录——是一条谁都能查、谁也改不了的链上证据。</p>
+      </div>
+      <div class="feat">
+        <div class="fcard">
+          <div class="ico">⚡</div>
+          <h3>发布即存证</h3>
+          <p>不填表、不申请、不排队。点下发布那一刻，<b>SHA-256 指纹就定了</b>——原文改一个标点，指纹全变。</p>
+        </div>
+        <div class="fcard">
+          <div class="ico">⛓</div>
+          <h3>钉在比特币上</h3>
+          <p>指纹写进全球最久、最去中心化的公开账本。<b>不用信任本平台</b>，任何人都能在区块浏览器查到。</p>
+        </div>
+        <div class="fcard">
+          <div class="ico">📄</div>
+          <h3>证书可离线</h3>
+          <p>下载一个文件，<b>双击就能看</b>。断网、换电脑、过十年，照样能打开自证——文件本身就是证据。</p>
+        </div>
+        <div class="fcard">
+          <div class="ico">🌐</div>
+          <h3>公开可查</h3>
+          <p>页面长期可访问。你<b>随时可以下架</b>，但链上记录删不掉——撤回的是展示，撤不回的是「存在过」。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- flow -->
+  <section id="flow" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="no">HOW IT WORKS</div>
+        <h2>四步，从一段文字到链上证据</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">STEP 01</div><h4>写 / 传</h4><p>文章、图片、设计稿、代码——贴正文或传文件，都可以。</p></div>
+        <div class="step"><div class="n">STEP 02</div><h4>算指纹</h4><p>浏览器本地算 SHA-256。原文不经过任何人，也能先算出指纹。</p></div>
+        <div class="step"><div class="n">STEP 03</div><h4>上比特币</h4><p>指纹打包进一笔比特币交易，约 10 分钟确认。</p></div>
+        <div class="step"><div class="n">STEP 04</div><h4>拿证书</h4><p>专属地址 + 离线证书，随时可以给任何人看。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- create -->
+  <section id="create" style="padding-top:6px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="no">TRY IT NOW</div>
+        <h2>现在存一件 · 功能演示</h2>
+        <p>指纹在你的浏览器里真实计算（SHA-256）；上链为模拟演示，不会真的花费比特币。</p>
+      </div>
+      <div class="create-grid">
+        <!-- form -->
+        <div class="panel">
+          <h3>发布你的作品</h3>
+          <div class="hint">填完下面，点「发布并上链」。</div>
+          <div class="field">
+            <label for="f-title">作品标题</label>
+            <input type="text" id="f-title" maxlength="60" placeholder="例如：我的第一篇原创散文">
+          </div>
+          <div class="field">
+            <label for="f-author">署名</label>
+            <input type="text" id="f-author" maxlength="24" placeholder="你的名字或笔名">
+          </div>
+          <div class="field">
+            <label for="f-type">类型</label>
+            <select id="f-type">
+              <option>文字作品</option>
+              <option>图片 / 设计</option>
+              <option>代码 / 技术文档</option>
+              <option>视频 / 音频</option>
+              <option>其他</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-body">正文（也是被存证的内容）</label>
+            <textarea id="f-body" placeholder="把要存证的文字贴在这里……"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-file">或上传文件（图片 / PDF / 文档）</label>
+            <div class="filebox"><input type="file" id="f-file">　有文件时，以文件的字节为准计算指纹。</div>
+          </div>
+          <label class="check"><input type="checkbox" id="f-private"> 仅保存指纹，不公开正文（私密存证 —— 原文只有你自己知道）</label>
+          <label class="check"><input type="checkbox" id="f-agree"> 我承诺内容为本人原创或已获授权，并知悉「存证 ≠ 确权」</label>
+          <div class="form-actions">
+            <button class="btn" id="btn-seal" type="button">发布并上链 →</button>
+            <span class="tip">← 点击后约 2 秒生成证书（演示）</span>
+          </div>
+        </div>
+
+        <!-- result -->
+        <div class="panel" id="result-panel">
+          <h3>你的存证证书</h3>
+          <div class="hint">生成后会出现在这里，并可下载成离线文件。</div>
+
+          <div id="result-empty">
+            <div class="big">📜</div>
+            你的存证证书会出现在这里。<br>
+            右边会给你：专属二级域名、内容指纹、<br>比特币交易号、离线证书下载。
+          </div>
+
+          <div id="result-busy" hidden>
+            <ul class="busy-list">
+              <li id="bs1"><span class="dotspin"></span> 正在计算内容指纹 (SHA-256)…</li>
+              <li id="bs2"><span class="dotspin"></span> 正在生成专属地址…</li>
+              <li id="bs3"><span class="dotspin"></span> 正在广播到比特币网络（模拟）…</li>
+              <li id="bs4"><span class="dotspin"></span> 正在制作离线证书…</li>
+            </ul>
+          </div>
+
+          <div id="result-done" hidden>
+            <div class="status-pill pill-ok" id="pill">● 已锚定 · 比特币（演示）</div>
+            <div class="cert" id="cert-card">
+              <div class="cert-top">
+                <div class="seal"><b>IP<span class="flip">R</span></b><span>· 存 证 ·</span></div>
+                <div class="ch">
+                  <div class="ct-tag">IPR.RED · 存证证书</div>
+                  <h4 id="c-title">—</h4>
+                  <div class="ct-meta" id="c-meta">—</div>
+                </div>
+              </div>
+              <dl>
+                <dt>内容指纹</dt><dd class="h" id="c-hash">—</dd>
+                <dt>存证编号</dt><dd class="h" id="c-no">—</dd>
+                <dt>比特币交易</dt><dd class="h" id="c-tx">—</dd>
+                <dt>区块高度</dt><dd class="h" id="c-block">—</dd>
+                <dt>存证时间</dt><dd id="c-time">—</dd>
+              </dl>
+            </div>
+            <div class="addrbox">
+              <span>专属地址 → <code id="c-addr">—</code></span>
+              <button class="copybtn" id="btn-copy" type="button">复制</button>
+            </div>
+            <div class="result-actions">
+              <button class="btn sm" id="btn-download" type="button">⬇ 下载离线证书</button>
+              <a class="btn sm ghost" id="lnk-explorer" target="_blank" rel="noopener" href="https://mempool.space/">区块浏览器 ↗</a>
+              <button class="btn sm ghost" id="btn-again" type="button">再存一件</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- plaza -->
+  <section id="plaza">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="no">PUBLIC LEDGER</div>
+        <h2>存证广场 · 已经有人把作品钉上去了</h2>
+        <p>每一条都可以点开验证：页面地址、内容指纹、比特币交易号。</p>
+      </div>
+      <div class="plaza">
+        <div class="pcard">
+          <div class="pt"><span class="type">文字作品</span><span class="when">2026-12-18</span></div>
+          <h4>论共识确权：从「盖章」到「见证」</h4>
+          <div class="by">林远</div>
+          <div class="hash">SHA-256 · 8f3a…c21e</div>
+          <div class="lnk">lin-yuan.ipr.red</div>
+        </div>
+        <div class="pcard">
+          <div class="pt"><span class="type">图片 / 设计</span><span class="when">2026-12-19</span></div>
+          <h4>山海异兽记 · 插画组</h4>
+          <div class="by">阿墨</div>
+          <div class="hash">SHA-256 · 2d90…7f4b</div>
+          <div class="lnk">a-mo.ipr.red</div>
+        </div>
+        <div class="pcard">
+          <div class="pt"><span class="type">代码 / 技术文档</span><span class="when">2026-12-17</span></div>
+          <h4>开源存证 SDK v0.1</h4>
+          <div class="by">泛舟实验室</div>
+          <div class="hash">SHA-256 · c4e1…9a05</div>
+          <div class="lnk">fanzhou.ipr.red</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- pricing -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="no">PRICING</div>
+        <h2>存证怎么收费</h2>
+        <p>内测定价，可按需调整。基础存证永远有一档免费——革命，得让人先试得起。</p>
+      </div>
+      <div class="prices">
+        <div class="pr">
+          <div class="nm">首次体验</div>
+          <div class="price">¥0</div>
+          <div class="desc">先试一次，看看证据长什么样</div>
+          <ul>
+            <li>1 件作品存证</li>
+            <li>完整存证证书</li>
+            <li>专属页面 30 天</li>
+          </ul>
+          <a class="btn ghost choose" href="#create">免费试一次</a>
+        </div>
+        <div class="pr">
+          <div class="nm">单次存证</div>
+          <div class="price">¥9.9 <small>/ 件</small></div>
+          <div class="desc">随手存，长期挂着</div>
+          <ul>
+            <li>1 件作品永久存证</li>
+            <li>离线证书可下载</li>
+            <li>页面长期公开</li>
+          </ul>
+          <a class="btn ghost choose" href="#create">存一件</a>
+        </div>
+        <div class="pr hot">
+          <div class="nm">创作者</div>
+          <div class="price">¥99 <small>/ 年</small></div>
+          <div class="desc">写完就存，存完就发</div>
+          <ul>
+            <li>无限次存证</li>
+            <li>独立二级域名 名字.ipr.red</li>
+            <li>作品集页面</li>
+            <li>证书批量打包下载</li>
+          </ul>
+          <a class="btn choose" href="#create">开始创作</a>
+        </div>
+        <div class="pr">
+          <div class="nm">机构</div>
+          <div class="price">¥999 <small>/ 年起</small></div>
+          <div class="desc">工作室、公司、律所</div>
+          <ul>
+            <li>团队账号 + 批量存证</li>
+            <li>品牌存证页与目录</li>
+            <li>API 接入</li>
+            <li>对公发票</li>
+          </ul>
+          <a class="btn ghost choose" href="#create">联系开通</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- boundary -->
+  <section class="boundary" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="no">HONEST BOUNDARY</div>
+        <h2>先把三句话说明白</h2>
+      </div>
+      <div class="box">
+        <h4>① 存证 ≠ 确权</h4>
+        存证能证明的是：<b>「在某个时间点，这份内容已经存在，且此后未被改动」</b>。它不替代版权登记、商标注册或专利授权——那是另一套程序。但它是面对争议时，你手里最硬的一块事实底牌。
+      </div>
+      <div class="box">
+        <h4>② 内容有红线，存证不豁免责任</h4>
+        违法、侵权、违禁内容会<b>一键下架</b>，链上指纹仍在（这是特性，不是漏洞）：下架的是展示，留下的是「曾有人为此负责」的痕迹。发布前需实名，违规内容可被追究。
+      </div>
+      <div class="box">
+        <h4>③ 平台不在了，证据还在</h4>
+        证书是<b>自包含</b>的：原文、指纹、时间、交易号全写在文件里；链上记录在比特币的公开账本上，任何人都能查。你不需要再信任我们一次。
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fl">IP<span class="r flip">R</span>.RED <span style="font-weight:400;color:var(--ink-3);font-size:12px">· 知识产权革命 · 发布即存证</span></div>
+    <div>本文档为功能原型演示 · 上链数据为模拟 · 指纹为真实 SHA-256</div>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ---------- SHA-256 (pure JS, works offline) ---------- */
+function sha256Hex(bytes){
+  const K=[
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const l=bytes.length;
+  const bitLenHi=Math.floor(l/536870912);
+  const bitLenLo=(l*8)>>>0;
+  const total=Math.ceil((l+9)/64)*64;
+  const data=new Uint8Array(total);
+  data.set(bytes);
+  data[l]=0x80;
+  const dv=new DataView(data.buffer);
+  dv.setUint32(total-8,bitLenHi);
+  dv.setUint32(total-4,bitLenLo);
+  const rotr=(x,n)=>((x>>>n)|(x<<(32-n)))>>>0;
+  const w=new Uint32Array(64);
+  for(let i=0;i<total;i+=64){
+    for(let j=0;j<16;j++) w[j]=dv.getUint32(i+j*4);
+    for(let j=16;j<64;j++){
+      const s0=rotr(w[j-15],7)^rotr(w[j-15],18)^(w[j-15]>>>3);
+      const s1=rotr(w[j-2],17)^rotr(w[j-2],19)^(w[j-2]>>>10);
+      w[j]=(w[j-16]+s0+w[j-7]+s1)>>>0;
+    }
+    let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(let j=0;j<64;j++){
+      const S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
+      const ch=(e&f)^(~e&g);
+      const t1=(h+S1+ch+K[j]+w[j])>>>0;
+      const S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
+      const maj=(a&b)^(a&c)^(b&c);
+      const t2=(S0+maj)>>>0;
+      h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+    }
+    H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;
+    H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
+  }
+  return H.map(x=>x.toString(16).padStart(8,'0')).join('');
+}
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder();
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function pad(n){return String(n).padStart(2,'0');}
+function fmtTime(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+let toastTimer=null;
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
+}
+function randHex(n){let s='';for(let i=0;i<n;i++)s+=Math.floor(Math.random()*16).toString(16);return s;}
+function makeSlug(title,hash){
+  let s=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  if(!s) s='work-'+hash.slice(0,6);
+  if(s.length>22) s=s.slice(0,22).replace(/-+$/g,'');
+  return s;
+}
+
+let current=null;
+
+/* ---------- seal flow ---------- */
+async function doSeal(){
+  const title=$('f-title').value.trim();
+  const author=$('f-author').value.trim();
+  const type=$('f-type').value;
+  const body=$('f-body').value;
+  const file=$('f-file').files[0];
+  const priv=$('f-private').checked;
+  const agree=$('f-agree').checked;
+
+  if(!title){toast('请先填一个作品标题');return;}
+  if(!author){toast('请填一个署名');return;}
+  if(!body.trim() && !file){toast('写点正文，或上传一个文件');return;}
+  if(!agree){toast('请先勾选原创承诺');return;}
+
+  let bytes;
+  if(file){ bytes=new Uint8Array(await file.arrayBuffer()); }
+  else { bytes=enc.encode(body); }
+
+  const hash=sha256Hex(bytes);
+  const now=new Date();
+  const slug=makeSlug(title,hash);
+
+  const data={
+    title,author,type,priv,hash,
+    slug,addr:slug+'.ipr.red',
+    time:fmtTime(now),
+    no:'IPR-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'-'+hash.slice(0,8).toUpperCase(),
+    txid:randHex(64),
+    block:String(871200+Math.floor(Math.random()*3000)),
+    publicText: priv ? '' : body
+  };
+  current=data;
+
+  /* busy animation */
+  $('result-empty').hidden=true;
+  $('result-done').hidden=true;
+  $('result-busy').hidden=false;
+  const bs=[$('bs1'),$('bs2'),$('bs3'),$('bs4')];
+  const labels=['正在计算内容指纹 (SHA-256)…','正在生成专属地址…','正在广播到比特币网络（模拟）…','正在制作离线证书…'];
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  for(let i=0;i<bs.length;i++){
+    bs[i].className='';
+    bs[i].innerHTML='<span class="dotspin"></span> '+labels[i];
+    bs[i].classList.add('active');
+    await wait(420);
+    bs[i].classList.remove('active');
+    bs[i].classList.add('done');
+    bs[i].innerHTML=bs[i].innerHTML.replace(/<span class="dotspin"><\/span> /,'✓ ');
+  }
+  $('result-busy').hidden=true;
+
+  /* fill cert */
+  $('c-title').textContent=data.title;
+  $('c-meta').textContent='署名 '+data.author+' · '+data.type+' · 公开程度 '+(data.priv?'仅指纹公开':'正文公开');
+  $('c-hash').textContent=data.hash;
+  $('c-no').textContent=data.no;
+  $('c-tx').textContent=data.txid.slice(0,24)+'…'+data.txid.slice(-8);
+  $('c-block').textContent='#'+data.block;
+  $('c-time').textContent=data.time;
+  $('c-addr').textContent=data.addr;
+  $('lnk-explorer').href='https://mempool.space/';
+  $('result-done').hidden=false;
+  $('pill').textContent='● 已锚定 · 比特币（演示）';
+}
+
+/* ---------- download standalone certificate ---------- */
+function certHtml(d){
+  const bodyBlock = d.priv
+    ? '<div class="lockbox">此作品为私密存证：仅指纹已上链，正文不公开。</div>'
+    : '<div class="bodybox">'+esc(d.publicText).replace(/\n/g,'<br>')+'</div>';
+  const e=esc;
+  return '<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="UTF-8"><title>IPR.RED 存证证书 · '+e(d.title)+'</title>'
+  +'<style>'
+  +'*{box-sizing:border-box;margin:0;padding:0}'
+  +'body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#FBFAF8;color:#1C1C1C;line-height:1.7;padding:40px 16px}'
+  +'.cert{max-width:720px;margin:0 auto;background:#fff;border:2px solid #F5C6C0;border-radius:16px;padding:34px 34px 30px;position:relative}'
+  +'.cert:before{content:"";position:absolute;inset:9px;border:1px solid #FBE9E7;border-radius:10px;pointer-events:none}'
+  +'.top{display:flex;gap:18px;align-items:flex-start;margin-bottom:18px}'
+  +'.seal{flex:none;width:92px;height:92px;border-radius:50%;border:3px double #C0392B;color:#C0392B;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg);background:#FFF8F7}'
+  +'.seal b{font-size:18px;font-weight:900;line-height:1.1}.seal span{font-size:10px;letter-spacing:.16em;margin-top:2px}'
+  +'.flip{display:inline-block;transform:scaleX(-1)}'
+  +'.tag{font-size:11px;letter-spacing:.16em;color:#C0392B;font-weight:700}'
+  +'h1{font-size:24px;font-weight:800;line-height:1.3;margin:4px 0 4px;word-break:break-word}'
+  +'.meta{font-size:13px;color:#7B7B7B}'
+  +'dl{display:grid;grid-template-columns:100px 1fr;gap:6px 12px;font-size:13px;border-top:2px solid #FBE9E7;padding-top:14px;margin-bottom:14px}'
+  +'dt{color:#7B7B7B}dd{word-break:break-all}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.6}'
+  +'.bodybox,.lockbox{background:#FBFAF8;border:1px solid #E8E4DE;border-radius:10px;padding:16px 18px;font-size:14px;margin-bottom:16px;white-space:normal;word-break:break-word;max-height:360px;overflow:auto}'
+  +'.lockbox{color:#7B7B7B;text-align:center;padding:24px}'
+  +'.verify{background:#FFF9E6;border:1px solid #F0E0A8;border-radius:10px;padding:16px 18px;font-size:13px;color:#6B5B1E;margin-bottom:14px}'
+  +'.verify h3{font-size:14px;margin-bottom:6px;color:#6B5B1E}'
+  +'.verify ol{padding-left:20px}.verify li{margin:4px 0}'
+  +'.foot{font-size:12px;color:#7B7B7B;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}'
+  +'a{color:#C0392B;word-break:break-all}'
+  +'@media print{body{background:#fff;padding:0}.cert{box-shadow:none}}'
+  +'</style></head><body><div class="cert">'
+  +'<div class="top"><div class="seal"><b>IP<span class="flip">R</span></b><span>· 存 证 ·</span></div><div>'
+  +'<div class="tag">IPR.RED · 存证证书 · CERTIFICATE OF EXISTENCE</div>'
+  +'<h1>'+e(d.title)+'</h1>'
+  +'<div class="meta">署名 '+e(d.author)+' · '+e(d.type)+' · '+e(d.time)+'</div></div></div>'
+  +'<dl>'
+  +'<dt>内容指纹</dt><dd class="mono">'+e(d.hash)+'</dd>'
+  +'<dt>存证编号</dt><dd class="mono">'+e(d.no)+'</dd>'
+  +'<dt>比特币交易</dt><dd class="mono">'+e(d.txid)+'</dd>'
+  +'<dt>区块高度</dt><dd class="mono">#'+e(d.block)+'</dd>'
+  +'<dt>专属地址</dt><dd class="mono">https://'+e(d.addr)+'</dd>'
+  +'<dt>存证时间</dt><dd>'+e(d.time)+'</dd>'
+  +'</dl>'
+  +bodyBlock
+  +'<div class="verify"><h3>这枚证书怎么验（离线也行）</h3><ol>'
+  +'<li>用任意 SHA-256 工具对上面的正文重新计算，得到 64 位十六进制指纹。</li>'
+  +'<li>与证书里的「内容指纹」逐字比对：一致 → 内容没有被改动过。</li>'
+  +'<li>打开区块浏览器搜索「比特币交易」号：链上出现且时间吻合 → 证明那一刻内容已存在。</li>'
+  +'<li>本文件是自包含的：断网、换电脑、换十年，双击就能打开；不需要登录任何平台。</li>'
+  +'</ol></div>'
+  +'<div class="foot"><span>IPR.RED · 发布即存证 · 知识产权革命</span><span>区块浏览器：<a href="https://mempool.space/">mempool.space</a></span></div>'
+  +'</div></body></html>';
+}
+
+function downloadCert(){
+  if(!current){toast('先存一件作品');return;}
+  const blob=new Blob([certHtml(current)],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='IPR.RED-存证证书-'+current.slug+'.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  toast('证书已下载：双击即可打开，离线也能验');
+}
+
+function resetForm(){
+  ['f-title','f-author','f-body'].forEach(id=>$(id).value='');
+  $('f-file').value='';
+  $('f-private').checked=false;
+  $('f-agree').checked=false;
+  $('result-done').hidden=true;
+  $('result-busy').hidden=true;
+  $('result-empty').hidden=false;
+  current=null;
+  window.scrollTo({top:$('create').offsetTop-70,behavior:'smooth'});
+}
+
+/* ---------- bindings ---------- */
+$('btn-seal').addEventListener('click',function(){
+  this.disabled=true; this.textContent='正在处理…';
+  doSeal().catch(e=>{console.error(e);toast('出错了：'+e.message);})
+    .finally(()=>{this.disabled=false; this.textContent='发布并上链 →';});
+});
+$('btn-download').addEventListener('click',downloadCert);
+$('btn-again').addEventListener('click',resetForm);
+$('btn-copy').addEventListener('click',async function(){
+  if(!current)return;
+  try{ await navigator.clipboard.writeText('https://'+current.addr); toast('已复制专属地址'); }
+  catch(e){ toast('复制失败，请手动选中复制'); }
+});
+</script>
+</body>
+</html>

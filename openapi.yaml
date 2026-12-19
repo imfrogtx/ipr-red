@@ -1,0 +1,1132 @@
+openapi: 3.0.3
+info:
+  title: IPR.RED 发布即存证 API
+  version: "1.0.0"
+  description: |
+    IPR.RED「发布即存证」产品接口（草案 v1.0）。
+
+    - Base URL：`https://api.ipr.red/v1`
+    - 认证：除 `GET /public/works/{slug}`、`POST /verify`、`GET /anchor/batches/{id}` 外，均需 `Authorization: Bearer <token>`。
+    - 时间：全部为 ISO 8601（带时区），例如 `2026-12-19T18:20:31+08:00`。
+    - 内容类型：请求与响应均为 `application/json`（证书 HTML 除外）。
+    - 错误响应统一为 `{"error":{"code":"...","message":"...","request_id":"..."}}`。
+
+    **状态机（唯一事实来源）**：`draft → reviewing → queued → broadcasting → anchored`，
+    另有 `rejected`（审核未通过，可修改后重提）、`failed`（上链失败，自动重试回 `broadcasting`）、
+    `takedown`（已下架，公开页 410，链上记录保留）。
+    规则：状态只进不退；进入 `anchored` 后不可撤销。
+
+    **Webhook（机构档）**：事件 `review.passed` / `review.rejected` / `anchor.broadcast` /
+    `anchor.confirmed` / `work.takedown`，以 `X-IPR-Signature: sha256=hmac(secret, raw_body)` 签名。
+    详见 `x-webhooks` 扩展字段。
+
+    **配套文件**：`fixtures/` 为示例数据（与本文档示例一致），`mock-server.js` 可零依赖启动本地
+    mock 服务（默认 `http://127.0.0.1:8787/v1`，用 `?scenario=` 或 `X-Mock-Scenario` 切换场景），
+    `IPR.RED_发布即存证.postman_collection.json` 为 Postman 调用集合，
+    `IPR.RED_API调用示例.html` 为 13 个接口的 cURL / JavaScript / Python 调用示例。
+servers:
+  - url: https://api.ipr.red/v1
+    description: 生产环境
+security:
+  - bearerAuth: []
+tags:
+  - name: 上传
+    description: 文件直传凭证
+  - name: 作品
+    description: 提交、查询、状态、下架
+  - name: 证书
+    description: 机器可读证书与离线 HTML 证书
+  - name: 公开
+    description: 免登录的公开页数据
+  - name: 验证
+    description: 独立核验内容/指纹/证书号
+  - name: 受理
+    description: 举报与支付订单
+  - name: 上链
+    description: 批次与 Merkle 证明
+paths:
+  /uploads:
+    post:
+      tags: [上传]
+      operationId: createUploadTicket
+      summary: 申请文件直传凭证
+      description: |
+        客户端凭此凭证直接上传到对象存储（不经过业务服务器）。
+        上传完成后将返回的 `file_id` 用于 `POST /works`。
+        文件限制见 `FILE_TOO_LARGE`（413）与 `UNSUPPORTED_TYPE`（415）。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UploadRequest"
+            example:
+              filename: "design-draft.pdf"
+              content_type: "application/pdf"
+              size_bytes: 1048576
+      responses:
+        "201":
+          description: 凭证创建成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadTicket"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "402":
+          $ref: "#/components/responses/PaymentRequired"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /works:
+    post:
+      tags: [作品]
+      operationId: createWork
+      summary: 提交作品并进入审核
+      description: |
+        文本作品直接携带 `content_text`；文件作品先调用 `POST /uploads` 拿到 `file_id`。
+        `content_text` 与 `file_id` 至少提供一个。
+        提交即返回指纹与 `reviewing` 状态（不等待上链确认）。
+        前后端 SHA-256 必须一致，否则返回 `HASH_MISMATCH`。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WorkCreateRequest"
+            example:
+              title: "论共识确权：从「盖章」到「见证」"
+              author: "林远"
+              type: "text"
+              visibility: "public"
+              content_text: "……正文……"
+              file_id: null
+              agree_terms: true
+      responses:
+        "201":
+          description: 已受理（进入 reviewing）
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkCreated"
+              example:
+                id: "w_7f3a91c2"
+                slug: "work-8f3a91"
+                addr: "work-8f3a91.ipr.red"
+                status: "reviewing"
+                hash: "8f3a9c21d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2bc21e"
+                created_at: "2026-12-19T18:20:31+08:00"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "402":
+          $ref: "#/components/responses/PaymentRequired"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+    get:
+      tags: [作品]
+      operationId: listWorks
+      summary: 我的作品列表
+      parameters:
+        - name: status
+          in: query
+          required: false
+          description: 按状态过滤
+          schema:
+            $ref: "#/components/schemas/WorkStatus"
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: page_size
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          description: 作品列表
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkList"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /works/{id}:
+    get:
+      tags: [作品]
+      operationId: getWork
+      summary: 作品详情
+      description: 含正文、元数据与页面地址。
+      parameters:
+        - $ref: "#/components/parameters/WorkId"
+      responses:
+        "200":
+          description: 作品详情
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkDetail"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /works/{id}/status:
+    get:
+      tags: [作品]
+      operationId: getWorkStatus
+      summary: 轮询用轻量状态接口
+      description: 前端每 30 秒轮询一次，直到状态进入终态（anchored / failed 视为可结束，takedown 除外）。只返回状态相关字段，便于降频与省流。
+      parameters:
+        - $ref: "#/components/parameters/WorkId"
+      responses:
+        "200":
+          description: 当前状态
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkStatusResponse"
+              example:
+                id: "w_7f3a91c2"
+                status: "anchored"
+                review:
+                  result: "passed"
+                  at: "2026-12-19T18:21:05+08:00"
+                anchor:
+                  batch_id: "b_20261219_1"
+                  txid: "b0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123"
+                  block_height: 871533
+                  confirmed_at: "2026-12-19T18:31:02+08:00"
+                page_url: "https://work-8f3a91.ipr.red"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /works/{id}/certificate:
+    get:
+      tags: [证书]
+      operationId: getCertificateJson
+      summary: 证书 JSON（机器可读版）
+      description: 字段定义见 PRD 第 08 章。未锚定时返回回执版（anchor 可为空）。
+      parameters:
+        - $ref: "#/components/parameters/WorkId"
+      responses:
+        "200":
+          description: 证书 JSON
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Certificate"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /works/{id}/certificate.html:
+    get:
+      tags: [证书]
+      operationId: downloadCertificateHtml
+      summary: 下载离线证书 HTML
+      description: |
+        返回自包含的离线证书（`Content-Disposition: attachment`）。
+        未锚定时返回回执版；anchored 后返回正式版，可重新下载覆盖回执版。
+        文件名：`IPR.RED-存证证书-<slug>.html`。
+      parameters:
+        - $ref: "#/components/parameters/WorkId"
+      responses:
+        "200":
+          description: 离线证书文件
+          headers:
+            Content-Disposition:
+              description: 'attachment; filename="IPR.RED-存证证书-<slug>.html"'
+              schema:
+                type: string
+          content:
+            text/html:
+              schema:
+                type: string
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /works/{id}/takedown:
+    post:
+      tags: [作品]
+      operationId: takedownWork
+      summary: 作者申请下架
+      description: 下架后公开页返回 410，链上记录与指纹元数据保留（锚定不可撤销）。
+      parameters:
+        - $ref: "#/components/parameters/WorkId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TakedownRequest"
+            example:
+              reason: "本人决定不再公开展示"
+      responses:
+        "200":
+          description: 已下架
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TakedownResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /public/works/{slug}:
+    get:
+      tags: [公开]
+      operationId: getPublicWork
+      summary: 公开页数据（免登录）
+      description: 返回标题、作者、正文（仅公开模式）、指纹、锚定状态、存证时间。已下架返回 410。
+      security: []
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          description: 二级域名前缀（如 `work-8f3a91`）
+          schema:
+            type: string
+            pattern: "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$"
+      responses:
+        "200":
+          description: 公开作品数据
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicWork"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "410":
+          description: 作品已下架（Gone）
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error:
+                  code: "NOT_FOUND"
+                  message: "该作品已下架"
+                  request_id: "req_5f2c9a1e"
+  /verify:
+    post:
+      tags: [验证]
+      operationId: verify
+      summary: 独立验证
+      description: 传内容、指纹或证书号三者之一，返回链上核验结果。内部先对内容计算 SHA-256，再与存证记录比对。
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VerifyRequest"
+            example:
+              content: "……或直接传原文……"
+      responses:
+        "200":
+          description: 核验结果
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerifyResponse"
+              example:
+                found: true
+                hash_matches: true
+                anchored: true
+                block_height: 871533
+                confirmed_at: "2026-12-19T18:31:02+08:00"
+                page_url: "https://work-8f3a91.ipr.red"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /reports:
+    post:
+      tags: [受理]
+      operationId: createReport
+      summary: 举报内容
+      description: 举报侵权、违法或其他不当内容。48 小时内处理，处理结果通过站内信/邮件回告。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReportRequest"
+            example:
+              work_id: "w_7f3a91c2"
+              reason: "copyright"
+              detail: "该作品疑似抄袭本人已发布文章"
+      responses:
+        "201":
+          description: 已受理
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportCreated"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /orders:
+    post:
+      tags: [受理]
+      operationId: createOrder
+      summary: 创建订单
+      description: 创建套餐订单并返回支付参数；支付回调后额度到账。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderRequest"
+            example:
+              plan: "creator"
+              amount: 9900
+      responses:
+        "201":
+          description: 订单已创建
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderCreated"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+  /anchor/batches/{id}:
+    get:
+      tags: [上链]
+      operationId: getAnchorBatch
+      summary: 批次详情（公开可查）
+      description: 返回某批次的 Merkle 根、txid、区块高度、包含条目数。
+      security: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: 批次 ID，如 `b_20261219_1`
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 批次信息
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnchorBatch"
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    WorkId:
+      name: id
+      in: path
+      required: true
+      description: 作品 ID，如 `w_7f3a91c2`
+      schema:
+        type: string
+        pattern: "^w_[a-z0-9]+$"
+  responses:
+    BadRequest:
+      description: 字段缺失或格式错误（INVALID_INPUT）
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error:
+              code: "INVALID_INPUT"
+              message: "title 不能为空"
+              request_id: "req_a1b2c3d4"
+    Unauthorized:
+      description: 未登录或 token 失效（UNAUTHENTICATED）
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Forbidden:
+      description: 无权操作（FORBIDDEN）
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    NotFound:
+      description: 资源不存在（NOT_FOUND）
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Conflict:
+      description: 二级域名已被占用（SLUG_TAKEN）；前端自动建议加 `-2`
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error:
+              code: "SLUG_TAKEN"
+              message: "二级域名已被占用"
+              request_id: "req_9c8b7a6f"
+    PaymentRequired:
+      description: 额度用尽（QUOTA_EXCEEDED）或未支付（PAYMENT_REQUIRED）；前端拉起付费
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error:
+              code: "QUOTA_EXCEEDED"
+              message: "本年度存证额度已用尽"
+              request_id: "req_11223344"
+    PayloadTooLarge:
+      description: 文件超限（FILE_TOO_LARGE）
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    UnsupportedMediaType:
+      description: 类型不支持（UNSUPPORTED_TYPE）
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Unprocessable:
+      description: 审核不通过（REVIEW_REJECTED）或指纹不一致（HASH_MISMATCH）
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error:
+              code: "HASH_MISMATCH"
+              message: "前后端指纹不一致，请重试"
+              request_id: "req_55667788"
+    RateLimited:
+      description: 操作过于频繁（RATE_LIMITED）
+      headers:
+        Retry-After:
+          description: 建议等待秒数
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+  schemas:
+    WorkType:
+      type: string
+      enum: [text, image, design, code, video, other]
+    Visibility:
+      type: string
+      enum: [public, private]
+      description: public 公开展示；private 仅指纹公开、正文不落库
+    WorkStatus:
+      type: string
+      enum: [draft, reviewing, rejected, queued, broadcasting, anchored, failed, takedown]
+      description: |
+        draft 编辑中 → reviewing 审核中 → queued 待打包 → broadcasting 已广播 → anchored 已确认（终态）
+        rejected 审核未通过（可修改重提）；failed 上链失败自动重试；takedown 已下架（公开页 410）
+    ErrorCode:
+      type: string
+      enum:
+        - INVALID_INPUT
+        - UNAUTHENTICATED
+        - FORBIDDEN
+        - NOT_FOUND
+        - REVIEW_REJECTED
+        - HASH_MISMATCH
+        - SLUG_TAKEN
+        - QUOTA_EXCEEDED
+        - PAYMENT_REQUIRED
+        - FILE_TOO_LARGE
+        - UNSUPPORTED_TYPE
+        - RATE_LIMITED
+        - CHAIN_UNAVAILABLE
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              $ref: "#/components/schemas/ErrorCode"
+            message:
+              type: string
+              description: 面向用户的可读说明
+              example: "title 不能为空"
+            details:
+              type: object
+              additionalProperties: true
+              description: 可选，字段级错误明细
+            request_id:
+              type: string
+              example: "req_a1b2c3d4"
+    UploadRequest:
+      type: object
+      required: [filename, content_type, size_bytes]
+      properties:
+        filename:
+          type: string
+          example: "design-draft.pdf"
+        content_type:
+          type: string
+          example: "application/pdf"
+        size_bytes:
+          type: integer
+          minimum: 1
+          example: 1048576
+    UploadTicket:
+      type: object
+      required: [file_id, upload_url, expires_at]
+      properties:
+        file_id:
+          type: string
+          example: "f_3d2c1b0a"
+        upload_url:
+          type: string
+          format: uri
+          example: "https://oss.ipr.red/upload/f_3d2c1b0a?sign=..."
+        expires_at:
+          type: string
+          format: date-time
+          example: "2026-12-19T18:35:31+08:00"
+        upload_method:
+          type: string
+          default: PUT
+          example: "PUT"
+        upload_headers:
+          type: object
+          additionalProperties:
+            type: string
+          description: 直传时需携带的请求头
+    WorkCreateRequest:
+      type: object
+      required: [title, author, type, visibility, agree_terms]
+      description: content_text 与 file_id 至少提供一个
+      properties:
+        title:
+          type: string
+          maxLength: 200
+          example: "论共识确权：从「盖章」到「见证」"
+        author:
+          type: string
+          maxLength: 100
+          example: "林远"
+        type:
+          $ref: "#/components/schemas/WorkType"
+        visibility:
+          $ref: "#/components/schemas/Visibility"
+        content_text:
+          type: string
+          nullable: true
+          description: 文本内容（type=text 时使用）
+          example: "……正文……"
+        file_id:
+          type: string
+          nullable: true
+          description: 通过 /uploads 获得的文件 ID
+          example: null
+        slug:
+          type: string
+          nullable: true
+          description: 可选自定义二级域名前缀；冲突返回 SLUG_TAKEN
+          pattern: "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$"
+          example: "lin-yuan"
+        agree_terms:
+          type: boolean
+          description: 必须为 true（已阅读并同意用户协议与存证说明）
+          example: true
+    WorkCreated:
+      type: object
+      required: [id, slug, addr, status, hash, created_at]
+      properties:
+        id:
+          type: string
+          example: "w_7f3a91c2"
+        slug:
+          type: string
+          example: "work-8f3a91"
+        addr:
+          type: string
+          example: "work-8f3a91.ipr.red"
+        status:
+          $ref: "#/components/schemas/WorkStatus"
+        hash:
+          type: string
+          description: SHA-256 指纹（64 位 hex）
+          example: "8f3a9c21d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2bc21e"
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-12-19T18:20:31+08:00"
+    ReviewInfo:
+      type: object
+      properties:
+        result:
+          type: string
+          enum: [passed, rejected, pending]
+        at:
+          type: string
+          format: date-time
+        reason:
+          type: string
+          description: 拒绝时给出具体原因
+    AnchorInfo:
+      type: object
+      nullable: true
+      properties:
+        batch_id:
+          type: string
+          example: "b_20261219_1"
+        txid:
+          type: string
+          nullable: true
+          description: 未广播/确认前为 null
+          example: "b0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123"
+        block_height:
+          type: integer
+          nullable: true
+          example: 871533
+        confirmed_at:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2026-12-19T18:31:02+08:00"
+    WorkDetail:
+      type: object
+      required: [id, title, author, type, visibility, status, hash, created_at]
+      properties:
+        id:
+          type: string
+          example: "w_7f3a91c2"
+        title:
+          type: string
+        author:
+          type: string
+        type:
+          $ref: "#/components/schemas/WorkType"
+        visibility:
+          $ref: "#/components/schemas/Visibility"
+        status:
+          $ref: "#/components/schemas/WorkStatus"
+        slug:
+          type: string
+        addr:
+          type: string
+          example: "work-8f3a91.ipr.red"
+        page_url:
+          type: string
+          format: uri
+          example: "https://work-8f3a91.ipr.red"
+        hash:
+          type: string
+        size_bytes:
+          type: integer
+          nullable: true
+        content_text:
+          type: string
+          nullable: true
+          description: 公开模式返回正文；私密模式为 null
+        cert_no:
+          type: string
+          nullable: true
+          example: "IPR-20261219-8F3A9C21"
+        review:
+          $ref: "#/components/schemas/ReviewInfo"
+        anchor:
+          $ref: "#/components/schemas/AnchorInfo"
+        created_at:
+          type: string
+          format: date-time
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+        takedown_at:
+          type: string
+          format: date-time
+          nullable: true
+    WorkList:
+      type: object
+      required: [items, page, page_size, total]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/WorkDetail"
+        page:
+          type: integer
+          example: 1
+        page_size:
+          type: integer
+          example: 20
+        total:
+          type: integer
+          example: 42
+    WorkStatusResponse:
+      type: object
+      required: [id, status]
+      properties:
+        id:
+          type: string
+        status:
+          $ref: "#/components/schemas/WorkStatus"
+        review:
+          $ref: "#/components/schemas/ReviewInfo"
+        anchor:
+          $ref: "#/components/schemas/AnchorInfo"
+        page_url:
+          type: string
+          format: uri
+          nullable: true
+          description: 审核通过/建页之后才返回；reviewing / rejected 时为 null
+          example: "https://work-8f3a91.ipr.red"
+        error:
+          type: object
+          nullable: true
+          properties:
+            code:
+              $ref: "#/components/schemas/ErrorCode"
+            message:
+              type: string
+          description: 失败/拒绝时给出可读原因
+    TakedownRequest:
+      type: object
+      required: [reason]
+      properties:
+        reason:
+          type: string
+          maxLength: 500
+          example: "本人决定不再公开展示"
+    TakedownResponse:
+      type: object
+      required: [id, status, takedown_at, chain_preserved]
+      properties:
+        id:
+          type: string
+        status:
+          $ref: "#/components/schemas/WorkStatus"
+        takedown_at:
+          type: string
+          format: date-time
+        chain_preserved:
+          type: boolean
+          description: 恒为 true——下架只撤展示，链上指纹保留
+          example: true
+    CertHash:
+      type: object
+      required: [algo, value]
+      properties:
+        algo:
+          type: string
+          enum: [sha256]
+        value:
+          type: string
+          pattern: "^[0-9a-f]{64}$"
+    MerkleProofItem:
+      type: object
+      required: [h, pos]
+      properties:
+        h:
+          type: string
+          description: 兄弟节点哈希
+        pos:
+          type: string
+          enum: [L, R]
+          description: 兄弟节点在左(L)或右(R)
+    CertAnchor:
+      type: object
+      properties:
+        chain:
+          type: string
+          example: "bitcoin"
+        txid:
+          type: string
+          nullable: true
+          description: 未锚定时为 null
+        block_height:
+          type: integer
+          nullable: true
+        confirmed_at:
+          type: string
+          format: date-time
+          nullable: true
+        merkle_proof:
+          type: array
+          items:
+            $ref: "#/components/schemas/MerkleProofItem"
+        explorer_url:
+          type: string
+          format: uri
+          nullable: true
+          example: "https://mempool.space/tx/b0a1c2..."
+    Certificate:
+      type: object
+      required: [cert_no, version, work, hash, visibility, page_url, issued_at]
+      properties:
+        cert_no:
+          type: string
+          example: "IPR-20261219-8F3A9C21"
+        version:
+          type: string
+          example: "1.0"
+        work:
+          type: object
+          required: [title, author, type]
+          properties:
+            title:
+              type: string
+            author:
+              type: string
+            type:
+              $ref: "#/components/schemas/WorkType"
+        hash:
+          $ref: "#/components/schemas/CertHash"
+        visibility:
+          $ref: "#/components/schemas/Visibility"
+        page_url:
+          type: string
+          format: uri
+          example: "https://lin-yuan.ipr.red"
+        anchor:
+          $ref: "#/components/schemas/CertAnchor"
+        issued_at:
+          type: string
+          format: date-time
+          example: "2026-12-19T18:20:31+08:00"
+        verify_url:
+          type: string
+          format: uri
+          example: "https://ipr.red/verify/8f3a…c21e"
+    PublicWork:
+      type: object
+      required: [title, author, type, visibility, hash, anchored, issued_at]
+      properties:
+        title:
+          type: string
+        author:
+          type: string
+        type:
+          $ref: "#/components/schemas/WorkType"
+        visibility:
+          $ref: "#/components/schemas/Visibility"
+        content_text:
+          type: string
+          nullable: true
+          description: 仅 public 模式返回；private 为 null
+        hash:
+          type: string
+        anchored:
+          type: boolean
+        anchor:
+          $ref: "#/components/schemas/AnchorInfo"
+        issued_at:
+          type: string
+          format: date-time
+        page_url:
+          type: string
+          format: uri
+        cert_no:
+          type: string
+          nullable: true
+    VerifyRequest:
+      type: object
+      description: content / hash / cert_no 三者至少提供一个
+      properties:
+        content:
+          type: string
+          description: 原文内容（服务端计算 UTF-8 字节的 SHA-256）
+        hash:
+          type: string
+          pattern: "^[0-9a-f]{64}$"
+        cert_no:
+          type: string
+          example: "IPR-20261219-8F3A9C21"
+    VerifyResponse:
+      type: object
+      required: [found, hash_matches, anchored]
+      properties:
+        found:
+          type: boolean
+          description: 是否存在对应存证记录
+        hash_matches:
+          type: boolean
+          description: 传入内容/指纹与存证指纹是否一致
+        anchored:
+          type: boolean
+          description: 是否已上链确认
+        block_height:
+          type: integer
+          nullable: true
+        confirmed_at:
+          type: string
+          format: date-time
+          nullable: true
+        page_url:
+          type: string
+          format: uri
+          nullable: true
+    ReportRequest:
+      type: object
+      required: [work_id, reason]
+      properties:
+        work_id:
+          type: string
+          example: "w_7f3a91c2"
+        reason:
+          type: string
+          enum: [copyright, illegal, other]
+        detail:
+          type: string
+          maxLength: 2000
+    ReportCreated:
+      type: object
+      required: [report_id, status]
+      properties:
+        report_id:
+          type: string
+          example: "r_9f8e7d6c"
+        status:
+          type: string
+          example: "received"
+    OrderRequest:
+      type: object
+      required: [plan, amount]
+      properties:
+        plan:
+          type: string
+          enum: [single, creator, org]
+          description: 单次 / 创作者年费 / 机构年费
+        amount:
+          type: integer
+          description: 金额（分）
+          example: 9900
+    OrderCreated:
+      type: object
+      required: [order_id, status, amount]
+      properties:
+        order_id:
+          type: string
+          example: "o_1a2b3c4d"
+        status:
+          type: string
+          example: "pending"
+        amount:
+          type: integer
+          example: 9900
+        pay_params:
+          type: object
+          additionalProperties: true
+          description: 支付拉起参数（由支付渠道决定）
+    AnchorBatch:
+      type: object
+      required: [id, merkle_root, status, item_count]
+      properties:
+        id:
+          type: string
+          example: "b_20261219_1"
+        merkle_root:
+          type: string
+          description: 批次 Merkle 根（32 字节 hex）
+        txid:
+          type: string
+          nullable: true
+        block_height:
+          type: integer
+          nullable: true
+        status:
+          type: string
+          enum: [queued, broadcasting, confirmed, failed]
+        item_count:
+          type: integer
+          example: 100
+        broadcast_at:
+          type: string
+          format: date-time
+          nullable: true
+        confirmed_at:
+          type: string
+          format: date-time
+          nullable: true
+        explorer_url:
+          type: string
+          format: uri
+          nullable: true
+x-webhooks:
+  workEvents:
+    description: |
+      机构档可配置回调地址。事件类型：
+      `review.passed` / `review.rejected` / `anchor.broadcast` / `anchor.confirmed` / `work.takedown`。
+      请求头 `X-IPR-Signature: sha256=hmac(secret, raw_body)`，接收方需校验签名。
+    post:
+      summary: IPR.RED 事件回调
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [event, work_id]
+              properties:
+                event:
+                  type: string
+                  enum: [review.passed, review.rejected, anchor.broadcast, anchor.confirmed, work.takedown]
+                work_id:
+                  type: string
+                txid:
+                  type: string
+                block_height:
+                  type: integer
+                reason:
+                  type: string
+            example:
+              event: "anchor.confirmed"
+              work_id: "w_7f3a91c2"
+              txid: "b0a1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123"
+              block_height: 871533
+      responses:
+        "200":
+          description: 接收成功（接收方返回 2xx 即视为送达）

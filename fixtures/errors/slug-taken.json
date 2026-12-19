@@ -1,0 +1,11 @@
+{
+  "error": {
+    "code": "SLUG_TAKEN",
+    "message": "二级域名已被占用",
+    "details": {
+      "slug": "work-8f3a91",
+      "suggest": "work-8f3a91-2"
+    },
+    "request_id": "req_9c8b7a6f"
+  }
+}

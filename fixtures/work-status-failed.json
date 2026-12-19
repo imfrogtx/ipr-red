@@ -1,0 +1,19 @@
+{
+  "id": "w_7f3a91c2",
+  "status": "failed",
+  "review": {
+    "result": "passed",
+    "at": "2026-12-19T18:21:05+08:00"
+  },
+  "anchor": {
+    "batch_id": "b_20261219_1",
+    "txid": null,
+    "block_height": null,
+    "confirmed_at": null
+  },
+  "page_url": "https://work-8f3a91.ipr.red",
+  "error": {
+    "code": "CHAIN_UNAVAILABLE",
+    "message": "上链服务暂不可用，系统将自动重试"
+  }
+}

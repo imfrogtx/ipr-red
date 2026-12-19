@@ -1,0 +1,11 @@
+{
+  "error": {
+    "code": "HASH_MISMATCH",
+    "message": "前后端指纹不一致，请重试",
+    "details": {
+      "client_hash": "8f3a9c21d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2bc21e",
+      "server_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "request_id": "req_55667788"
+  }
+}

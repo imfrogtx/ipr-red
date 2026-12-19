@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>域名革命 · 完整体系</title>
+<style>
+  :root{
+    --blue:#1F5FA8; --blue-deep:#154678; --blue-soft:#E9F1FA; --blue-line:#BFD6EE;
+    --ink:#1C1C1C; --ink-2:#4A4A4A; --ink-3:#7B7B7B;
+    --paper:#F9FBFD; --card:#FFFFFF; --line:#E4E9EE; --gold:#B8860B;
+    --shadow:0 1px 3px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.85;font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:230px 1fr;gap:56px}
+  /* ---------- 侧栏 ---------- */
+  nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:48px 0 40px;align-self:start}
+  nav .brand{font-size:13px;letter-spacing:.14em;color:var(--blue);font-weight:700;margin-bottom:6px}
+  nav .brandsub{font-size:11px;color:var(--ink-3);margin-bottom:26px;letter-spacing:.05em}
+  nav a{display:block;font-size:13px;color:var(--ink-2);text-decoration:none;padding:6px 0 6px 12px;border-left:2px solid transparent;transition:.18s}
+  nav a:hover{color:var(--blue);border-left-color:var(--blue-line)}
+  nav a .n{color:var(--ink-3);font-size:11px;margin-right:8px;font-variant-numeric:tabular-nums}
+  nav .divider{height:1px;background:var(--line);margin:16px 0}
+  /* ---------- 主体 ---------- */
+  main{padding:56px 0 120px;min-width:0}
+  .cover{padding:36px 0 60px;border-bottom:3px solid var(--blue);margin-bottom:20px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--blue);border:1px solid var(--blue-line);border-radius:20px;padding:5px 14px;margin-bottom:26px}
+  .cover h1{font-size:56px;line-height:1.15;letter-spacing:-.02em;font-weight:800;margin-bottom:8px}
+  .cover h1 em{font-style:normal;color:var(--blue)}
+  .cover .en{font-size:15px;letter-spacing:.18em;color:var(--ink-3);margin-bottom:32px}
+  .thesis{font-size:20px;line-height:1.75;color:var(--ink);border-left:4px solid var(--blue);padding:4px 0 4px 22px;max-width:760px}
+  .thesis strong{color:var(--blue-deep)}
+  .meta{margin-top:34px;display:flex;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+  .meta b{color:var(--ink-2);font-weight:600}
+  section{padding:54px 0 8px;scroll-margin-top:20px}
+  .chap{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .chap .idx{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.1em}
+  .chap .dot{width:22px;height:2px;background:var(--blue-line)}
+  h2{font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.01em}
+  h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:var(--ink)}
+  h3 .tag{font-size:11px;color:var(--blue);font-weight:600;letter-spacing:.08em;display:block;margin-bottom:2px}
+  p{margin:12px 0;color:var(--ink-2)}
+  .lead{font-size:17px;color:var(--ink);line-height:1.8}
+  strong{color:var(--ink);font-weight:700}
+  .blue{color:var(--blue);font-weight:700}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+  .card .ic{font-size:12px;letter-spacing:.1em;color:var(--blue);font-weight:700;margin-bottom:10px}
+  .card h4{font-size:16px;margin-bottom:8px;font-weight:700}
+  .card p{font-size:14px;line-height:1.7;margin:0}
+  .card.accent{background:var(--blue-soft);border-color:var(--blue-line)}
+  blockquote{margin:24px 0;padding:22px 26px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:0 10px 10px 0;font-size:17px;line-height:1.8;color:var(--ink)}
+  blockquote .src{display:block;font-size:12px;color:var(--ink-3);margin-top:10px}
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+  th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--blue-soft);color:var(--blue-deep);font-weight:700;font-size:13px;letter-spacing:.03em}
+  tr:last-child td{border-bottom:none}
+  td:first-child{font-weight:600;color:var(--ink)}
+  .steps{counter-reset:step;margin:24px 0}
+  .step{position:relative;padding:0 0 22px 62px;counter-increment:step}
+  .step::before{content:counter(step);position:absolute;left:0;top:0;width:38px;height:38px;background:var(--blue);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .step::after{content:"";position:absolute;left:18.5px;top:42px;bottom:2px;width:1px;background:var(--blue-line)}
+  .step:last-child::after{display:none}
+  .step h4{font-size:16px;margin:6px 0 4px;font-weight:700}
+  .step p{font-size:14px;margin:0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+  .panel{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--card)}
+  .panel .dom{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:20px;font-weight:700;color:var(--blue);margin-bottom:4px}
+  .panel h4{font-size:15px;color:var(--ink-3);font-weight:500;margin-bottom:16px}
+  .panel ul{list-style:none;font-size:14px}
+  .panel li{padding:7px 0 7px 20px;position:relative;border-top:1px solid var(--line)}
+  .panel li::before{content:"—";position:absolute;left:0;color:var(--blue)}
+  .slogans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:22px 0}
+  .slogan{padding:20px 22px;background:var(--ink);color:#fff;border-radius:10px;font-size:17px;font-weight:600;line-height:1.5}
+  .slogan span{color:#7FB3E8}
+  .manifesto{background:linear-gradient(160deg,#154678,#1F5FA8);color:#fff;border-radius:16px;padding:44px 46px;margin:26px 0;box-shadow:var(--shadow)}
+  .manifesto h3{color:#fff;margin:0 0 20px;font-size:24px}
+  .manifesto p{color:rgba(255,255,255,.94);font-size:16px;line-height:2}
+  .manifesto .sig{display:block;margin-top:24px;font-size:13px;letter-spacing:.12em;color:rgba(255,255,255,.75)}
+  .road{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:24px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .phase{padding:24px;background:var(--card);border-right:1px solid var(--line)}
+  .phase:last-child{border-right:none}
+  .phase .ph{font-size:11px;letter-spacing:.12em;color:var(--blue);font-weight:700;margin-bottom:8px}
+  .phase h4{font-size:17px;margin-bottom:10px}
+  .phase p{font-size:13.5px;line-height:1.7;margin:0}
+  .caveat{background:#FFF9E6;border:1px solid #F0E0A8;border-radius:10px;padding:20px 24px;margin:22px 0}
+  .caveat .ch{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.06em;margin-bottom:8px}
+  .caveat p{font-size:14px;margin:6px 0;color:#6B5B1E}
+  .dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 26px;margin:20px 0}
+  .dict div{padding:10px 0;border-bottom:1px dashed var(--line)}
+  .dict b{color:var(--blue-deep)}
+  .dict span{color:var(--ink-2);font-size:14px}
+  .end{padding:60px 0 0;text-align:center;border-top:3px solid var(--blue);margin-top:60px}
+  .end p{font-size:22px;font-weight:700;color:var(--ink);line-height:1.7}
+  .end .sub{font-size:14px;color:var(--ink-3);font-weight:400;margin-top:16px}
+  .foot{text-align:center;font-size:12px;color:var(--ink-3);padding:40px 0 0;line-height:1.9}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--blue-soft);padding:1px 6px;border-radius:4px;font-size:.92em;color:var(--blue-deep)}
+
+  @media(max-width:900px){
+    .wrap{grid-template-columns:1fr;gap:0}
+    nav{position:static;height:auto;padding:24px 0;border-bottom:1px solid var(--line);margin-bottom:10px}
+    nav a{display:inline-block;margin-right:14px;border-left:none;border-bottom:2px solid transparent}
+    .cover h1{font-size:40px}
+    .two,.road{grid-template-columns:1fr}
+    .phase{border-right:none;border-bottom:1px solid var(--line)}
+  }
+  @media print{
+    nav{display:none}.wrap{display:block;max-width:100%}main{padding:0}
+    body{background:#fff}.card,.panel,table,.manifesto{box-shadow:none}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <div class="brand">域名革命</div>
+  <div class="brandsub">DNR · PUB — 完整体系</div>
+  <a href="#cover"><span class="n">00</span>卷首 · 时代判断</a>
+  <div class="divider"></div>
+  <a href="#c1"><span class="n">01</span>为什么必须革命</a>
+  <a href="#c2"><span class="n">02</span>什么是域名革命</a>
+  <a href="#c3"><span class="n">03</span>思想根基</a>
+  <a href="#c4"><span class="n">04</span>技术机制</a>
+  <a href="#c5"><span class="n">05</span>平权路径</a>
+  <a href="#c6"><span class="n">06</span>双革命协同</a>
+  <a href="#c7"><span class="n">07</span>生态定位</a>
+  <a href="#c8"><span class="n">08</span>话语体系</a>
+  <a href="#c9"><span class="n">09</span>路线图</a>
+  <a href="#c10"><span class="n">10</span>风险与边界</a>
+  <div class="divider"></div>
+  <a href="#end"><span class="n">终</span>尾声</a>
+</nav>
+
+<main>
+
+<div class="cover" id="cover">
+  <span class="kicker">生态战略 · 第一级火箭</span>
+  <h1>域名<em>革命</em></h1>
+  <div class="en">THE DOMAIN NAME REVOLUTION &nbsp;·&nbsp; DNR.PUB</div>
+  <p class="thesis">
+    这不是一场颠覆制度的革命，而是一场<strong>颠覆成见的平权革命</strong>。<br>
+    它要做的只有一件事：把后缀的选择权，从"只有 .com 才正规"的集体迷信中解放出来——
+    揭示一个被集体忽视的事实：<strong>那么多后缀，是一座金库</strong>，而人们居然都不愿意去用。
+  </p>
+  <div class="meta">
+    <span><b>域名</b> &nbsp;dnr.pub</span>
+    <span><b>性质</b> &nbsp;平权革命 · 心智解放</span>
+    <span><b>路径</b> &nbsp;破除成见 · 释放金库</span>
+    <span><b>定位</b> &nbsp;生态系统表达层基础设施</span>
+  </div>
+</div>
+
+<!-- 01 -->
+<section id="c1">
+  <div class="chap"><span class="idx">CHAPTER 01</span><span class="dot"></span></div>
+  <h2>为什么必须革命：一道头脑中的桎梏</h2>
+  <p class="lead">这场革命的敌人不是制度，不是权威，而是人心中一道看不见的成见。它比任何有形的壁垒都更难打破，因为它藏在"大家都这么认为"里。</p>
+
+  <h3><span class="tag">1.1 · 成见</span>只有 .com 才正规</h3>
+  <p>长久以来，一个隐形的公式支配着所有人对域名的认知：<strong>好域名 = 某个词.com</strong>。其他的后缀，被默认为"次一等""不正规""像垃圾站"。这不是技术事实，而是一种<strong>集体心理定式</strong>——一道横亘在人们头脑中的桎梏。</p>
+  <blockquote>
+    "都以为只有 .com，那么多的后缀，实际上是个金库，居然都不愿意去用。"
+    <span class="src">— 革命的起点：一个被忽视的事实</span>
+  </blockquote>
+
+  <h3><span class="tag">1.2 · 金库</span>成见与事实的严重脱节</h3>
+  <p>当成见遭遇数据，它立刻现出荒谬。全球域名系统早已不是一个后缀的天下：</p>
+  <div class="cards">
+    <div class="card accent"><div class="ic">3.869 亿</div><h4>全球域名总量</h4><p>2025 年末全球顶级域名注册总量，同比增长约 2.2%，创历史新高。</p></div>
+    <div class="card"><div class="ic">12.4%</div><h4>新 gTLD 份额</h4><p>新通用顶级域名近 4800 万个，2025 年 Q3 同比增速达 21%，是增长核心引擎。</p></div>
+    <div class="card"><div class="ic">1,265 种</div><h4>根区后缀</h4><p>截至 2025 年底，根区已委派 1,265 个域名后缀（含 IDN）——每一扇都是一扇门。</p></div>
+  </div>
+  <p>而 .com 的份额正在<strong>持续下降</strong>（约 1.61 亿注册，虽仍第一，但同比下滑）。也就是说：世界早已走向多元，只有人们的<b>观念</b>还停留在一元。<strong>金库一直敞开着，只是没人肯走进去。</strong></p>
+
+  <h3><span class="tag">1.3 · 历史节点</span>时代正在推你一把</h3>
+  <p>2026 年，域名史上第二次大扩容正在发生——而这恰好证明了"多元后缀"是不可逆转的方向：</p>
+  <table>
+    <tr><th>时间</th><th>事件</th><th>意义</th></tr>
+    <tr><td>2026.04.30</td><td>ICANN 开启新 gTLD 申请窗口</td><td>十余年来首次，企业可申请 .brand / .city / .industry 等专属后缀</td></tr>
+    <tr><td>2026.08.12</td><td>申请窗口关闭</td><td>扩至 27 种文字，首次大规模支持中文等非拉丁文字</td></tr>
+    <tr><td>2026.10.07</td><td>揭晓日：1615 份申请</td><td>其中 333 份品牌类申请——品牌自己要做后缀</td></tr>
+  </table>
+  <p>ICANN 的调查显示：<strong>92% 的营销人员认可 gTLD 的价值</strong>——差异化、信任、SEO。这不是小众先知，这是正在发生的行业共识。域名革命不是你一个人的战斗，是时代已经打开的一扇门。</p>
+
+  <h3><span class="tag">1.4 · 黏性反证</span>被嫌弃的后缀，其实最忠诚</h3>
+  <p>最能戳破成见的，是续费率——用户用脚投票的结果。中文域名的近 6 季度平均续费率高达 <strong>57%</strong>，远超新 gTLD 的平均 17%，直接比肩 .com/.cn 的 62%。鄂尔多斯、蜜雪冰城等品牌已把中文域名作为官网主域名。</p>
+  <p>结论清晰：<strong>所谓"冷门后缀不好"，多半是没用过的人的想象。</strong>真正用过的人，黏性极高。成见，是唯一真正的障碍。</p>
+</section>
+
+<!-- 02 -->
+<section id="c2">
+  <div class="chap"><span class="idx">CHAPTER 02</span><span class="dot"></span></div>
+  <h2>什么是域名革命</h2>
+  <p class="lead">给它一个精确的定义，划清它的边界——它温和，但不软弱；它平权，但有锋芒。</p>
+
+  <blockquote>
+    <strong>域名革命</strong>：以"后缀平权"破除"只有 .com 才正规"的认知垄断，把域名的选择权从单一后缀的迷信中解放出来，让每一个创造者都能根据自己的品牌语义，自由取用多后缀这座金库的一场心智解放运动。
+    <span class="src">— 体系核心定义</span>
+  </blockquote>
+
+  <h3><span class="tag">2.1 · 三大转向</span>革命的三个轴心</h3>
+  <table>
+    <tr><th>维度</th><th>旧范式</th><th>新范式（革命）</th></tr>
+    <tr><td>认知框架</td><td>只有 .com 是正统</td><td><span class="blue">所有后缀生而平等</span></td></tr>
+    <tr><td>资源观</td><td>好域名稀缺、抢破头</td><td><span class="blue">多后缀是未被开采的金库</span></td></tr>
+    <tr><td>选择逻辑</td><td>跟随默认、怕出错</td><td><span class="blue">按品牌语义主动定义</span></td></tr>
+  </table>
+
+  <h3><span class="tag">2.2 · 它不是什么</span>划清边界</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="ic">不是 · 否定 .com</div>
+      <h4>不是要打倒 .com</h4>
+      <p>.com 依然是重要的通用入口。革命反对的不是它本身，而是"非它不可"的迷信。平权，意味着每个后缀各有其位。</p>
+    </div>
+    <div class="card">
+      <div class="ic">不是 · 囤积炒作</div>
+      <h4>不是域名投机</h4>
+      <p>革命追求的是<strong>使用价值的释放</strong>——让品牌找到最契合的表达，而不是把后缀当筹码囤积居奇。</p>
+    </div>
+    <div class="card accent">
+      <div class="ic">是 · 平权与解放</div>
+      <h4>是心智的平权</h4>
+      <p>把被一个后缀垄断的想象力，还给所有后缀、所有创造者。它改变的不是网址，而是人看待网址的方式。</p>
+    </div>
+  </div>
+
+  <h3><span class="tag">2.3 · 烈度</span>为什么是平权，不是颠覆</h3>
+  <p>严格地说，这不是一场"真正的"暴力式颠覆革命。它不改变制度、不夺取权力，它只做一件事——<strong>拆除一道成见</strong>。它解放的是认知，重构的是习惯。正因如此，它配得上 <code>.pub</code>（public，公共、平权）而非 <code>.red</code>：温和地邀请所有人走进金库，而不是激烈地推翻什么。</p>
+</section>
+
+<!-- 03 -->
+<section id="c3">
+  <div class="chap"><span class="idx">CHAPTER 03</span><span class="dot"></span></div>
+  <h2>思想根基：为什么后缀本就该平权</h2>
+  <p class="lead">"后缀平权"不是一厢情愿的口号，它有语言学、品牌学、经济学和技术架构四重支撑。</p>
+
+  <h3><span class="tag">3.1 · 语言学</span>符号的价值来自约定，不来自出身</h3>
+  <p>现代语言学奠基人索绪尔指出：语言符号的价值来自<strong>社会约定</strong>，而非符号本身的"天然高贵"。一个词之所以有价值，是因为大家共同认可它指代什么。域名的道理完全相同——<strong>.com 的权威不是天生的，是几十年使用习惯积累的约定</strong>。既然是约定，就可以被新的约定重塑。当足够多的人开始使用并信任其他后缀，平权就成了新的现实。</p>
+
+  <h3><span class="tag">3.2 · 品牌学</span>品牌的本质是区分</h3>
+  <p>品牌的核心功能是<strong>差异化</strong>——在众多竞争者中被识别、被记住。当一个品牌选用一个与自身语义高度契合的后缀（法律用 <code>.law</code>、红色革命用 <code>.red</code>、公共平权用 <code>.pub</code>），后缀本身就成为品牌叙事的一部分。这比挤进 .com 的红海、用一个毫无语义的字母组合要高明得多。<strong>后缀不是地址的尾巴，是品牌的第二个词。</strong></p>
+
+  <h3><span class="tag">3.3 · 经济学</span>路径依赖与长尾金库</h3>
+  <p>为什么人们死守 .com？这是典型的<strong>路径依赖</strong>——过去的成功选择锁定了未来的选择，即便有更优解也不愿改变。但互联网的边际成本几乎为零，域名后缀的供给是丰饶的。在丰饶的世界里坚持单一选择，是对资源的巨大浪费。那些被称为"长尾"的海量后缀， aggregate 起来正是一座比 .com 更广阔的金库。</p>
+
+  <h3><span class="tag">3.4 · 技术架构</span>DNS 天生平等</h3>
+  <p>最根本的一点：在 DNS 的技术架构里，<strong>所有后缀在协议层面完全平等</strong>。根服务器不区分 .com 与 .pub，解析逻辑对一视同仁。所谓"等级"，纯粹是人为的观念投射。技术已经平权了，落后的只有人的认知。革命，不过让观念追上技术。</p>
+</section>
+
+<!-- 04 -->
+<section id="c4">
+  <div class="chap"><span class="idx">CHAPTER 04</span><span class="dot"></span></div>
+  <h2>技术机制：金库里到底有什么</h2>
+  <p class="lead">"多后缀是金库"不是修辞。这座金库有清晰的储量、结构和开采工具。</p>
+
+  <h3><span class="tag">4.1 · 储量</span>一座正在扩容的金库</h3>
+  <table>
+    <tr><th>资产类别</th><th>规模 / 数据</th><th>含义</th></tr>
+    <tr><td>全球域名总量</td><td>3.869 亿（2025 Q4）</td><td>持续增长的庞大基础盘</td></tr>
+    <tr><td>新 gTLD</td><td>近 4800 万个，同比 +21%</td><td>最快增长极，金库在扩容</td></tr>
+    <tr><td>根区后缀种类</td><td>1,265 种（含 IDN）</td><td>选择空间远未被充分使用</td></tr>
+    <tr><td>2026 轮次申请</td><td>1,615 份（333 份品牌类）</td><td>品牌开始自建后缀，进入深水区</td></tr>
+    <tr><td>中文域名保有量</td><td>30.1 万，占 IDN gTLD 的 82.5%</td><td>中文世界是全球 IDN 第一</td></tr>
+  </table>
+
+  <h3><span class="tag">4.2 · 结构</span>后缀不是同质品，而是分层的工具</h3>
+  <p>金库里的资产各有用途。聪明的开采者按语义分层取用，而非只盯一种：</p>
+  <div class="cards">
+    <div class="card"><div class="ic">通用权威层</div><h4>.com / .net / .org</h4><p>通用入口，建立基础信任。适合作为主站或国际业务的压舱石。</p></div>
+    <div class="card"><div class="ic">行业语义层</div><h4>.law / .red / .pub / .me</h4><p>后缀自带行业或理念含义，让域名成为品牌叙事的一部分——这是金库里最锋利的一层。</p></div>
+    <div class="card"><div class="ic">母语认同层</div><h4>.网址 / .中文 / IDN</h4><p>中文域名续费率 57%，黏性比肩传统域名。母语入口，是未被充分开采的富矿。</p></div>
+  </div>
+
+  <h3><span class="tag">4.3 · 工具</span>成熟的品牌防御矩阵方法论</h3>
+  <p>行业已形成成熟的评估框架。"中国企业品牌域名价值指数"中，<strong>核心域名持有度占 20%</strong>、<strong>TLD 应用成熟度占 15%</strong>——多后缀布局是专业品牌管理的共识动作。领先企业的标准策略就是"核心 + 防御"矩阵：主域承载品牌，多个后缀做防御性注册，防止流量分流与抢注。</p>
+  <p>这意味着：域名革命不只是"换个后缀"的理念，它已经有一整套可执行的工具箱——从注册、解析、防御到监测，一应俱全。<strong>金库不仅储量丰富，连开采的矿机都准备好了。</strong></p>
+</section>
+
+<!-- 05 -->
+<section id="c5">
+  <div class="chap"><span class="idx">CHAPTER 05</span><span class="dot"></span></div>
+  <h2>平权路径：从成见到金库的四步</h2>
+  <p class="lead">一场心智革命如何落地？四步：破成见、见金库、选语义、建矩阵。</p>
+
+  <div class="steps">
+    <div class="step"><h4>破成见</h4><p>认清"只有 .com 才正规"是一个被制造出来的幻觉。用数据、用案例、用身边的事实，拆掉头脑中那道桎梏。这是第一步，也是最难的一步。</p></div>
+    <div class="step"><h4>见金库</h4><p>睁开眼睛看见真实的多后缀世界——1265 种后缀、4800 万新注册、21% 的增速。把"别人都用 .com"的焦虑，换成"这里有海量选择"的兴奋。</p></div>
+    <div class="step"><h4>选语义</h4><p>不再问"哪个后缀最正规"，而是问"哪个后缀最配我的品牌"。让后缀与品牌语义共振：<code>ipr.red</code> 是革命，<code>dnr.pub</code> 是平权，<code>base.law</code> 是法律——后缀成为品牌叙事的一部分。</p></div>
+    <div class="step"><h4>建矩阵</h4><p>主域 + 防御矩阵，形成完整的品牌资产包。一个主域承载品牌，相关后缀做防御性注册，按"整套品牌资产"运营，而非孤立的一个网址。</p></div>
+  </div>
+
+  <div class="caveat">
+    <div class="ch">◆ 实践中的诚实提醒</div>
+    <p><strong>平权 ≠ 等价。</strong>所有后缀在技术上平等，但在用户认知、搜索引擎权重、商业信任上仍有差异。革命的正确答案是"按需选择"，而非"随便哪个都行"——高价值的核心业务，仍应以通用后缀或主域为锚，再以语义后缀做品牌表达与防御。承认这种差异，不是向成见投降，而是让平权建立在务实之上。</p>
+    <p>同时注意 GEO 合规细节：<strong>canonical URL 统一、www→apex 的 301、避免 SPA fallback 造成的软 404</strong>——多后缀矩阵若配置不当，反而会稀释权重。平权是战略，规范是战术，两者都要。</p>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="c6">
+  <div class="chap"><span class="idx">CHAPTER 06</span><span class="dot"></span></div>
+  <h2>双革命协同：两级火箭</h2>
+  <p class="lead">域名革命与知识产权革命，不是两件孤立的事，而是同一场解放的两级——先解放表达的工具，再解放权利的归属。</p>
+
+  <div class="two">
+    <div class="panel">
+      <div class="dom">dnr.pub</div>
+      <h4>域名革命 · 平权革命</h4>
+      <ul>
+        <li>破：只有 .com 才正规的头脑成见</li>
+        <li>立：多元后缀都是待开采的金库</li>
+        <li>性质：心智解放，温和平权</li>
+        <li>层级：第一级火箭 · 解放表达工具</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="dom">ipr.red</div>
+      <h4>知识产权革命 · 颠覆革命</h4>
+      <ul>
+        <li>破：国家垄断确权、蜗牛式速度</li>
+        <li>立：共识确权、数学信用</li>
+        <li>性质：制度重构，颠覆式</li>
+        <li>层级：第二级火箭 · 解放权利归属</li>
+      </ul>
+    </div>
+  </div>
+
+  <blockquote>
+    两场革命的共同内核：<strong>把被少数人垄断的稀缺资源，还给所有人。</strong><br>
+    域名革命让表达平权，知识产权革命让确权平权。前者回答"用什么表达"，后者回答"凭什么拥有"。
+  </blockquote>
+  <p>烈度不同，后缀的颜色就不同：<code>.pub</code> 取 public 的公共、平权之意，温和地邀请；<code>.red</code> 取红色革命的颠覆、重构之意，鲜明地宣战。第一级火箭先把人从"只有 .com"的迷信里送上天，第二级火箭再把人从"必须盖章"的依赖里送出去。<strong>先解放表达，再解放权利——这是完整的解放。</strong></p>
+</section>
+
+<!-- 07 -->
+<section id="c7">
+  <div class="chap"><span class="idx">CHAPTER 07</span><span class="dot"></span></div>
+  <h2>生态定位：域名革命在系统中的位置</h2>
+  <p class="lead">它不是独立项目，而是整个生态系统的表达层基础设施——让生态里的每一个创造者，都有称手的表达工具。</p>
+
+  <h3><span class="tag">7.1 · 生态版图</span>它服务于谁</h3>
+  <p>生态系统的构成是：<strong>超级个体 → 品牌点幂（PINPAI.ME）→ 品牌 → OPC → 人民 → 共同体</strong>。域名革命在这个链条中扮演<strong>表达层基础设施</strong>的角色——让链条上每一层，都能找到与自身语义契合的域名，用最小的成本建立最高识别度的数字身份。</p>
+
+  <h3><span class="tag">7.2 · 三级点幂</span>表达解放如何助推点幂</h3>
+  <div class="cards">
+    <div class="card"><div class="ic">个体点幂</div><h4>一个人的公司</h4><p>超级个体崛起，一个域名就是一个人的数字门面。平权的后缀，让每个人不必挤进 .com 的红海。</p></div>
+    <div class="card"><div class="ic">品牌点幂</div><h4>品牌的指数裂变</h4><p>PINPAI.ME 的品牌点幂，需要后缀作为品牌叙事的一部分。语义化的后缀，放大每一次裂变的识别度。</p></div>
+    <div class="card accent"><div class="ic">共同体</div><h4>人民与共同体</h4><p>母语域名、行业后缀，降低表达门槛。当每个人都能用称手的后缀，共同体才真正拥有自己的数字空间。</p></div>
+  </div>
+
+  <h3><span class="tag">7.3 · 生态健康</span>为什么它不可替代</h3>
+  <p>没有后缀平权，生态里的每一个品牌都只能挤在同一个后缀里争夺残羹，想象力被锁死、成本被推高。域名革命通过<strong>破除成见</strong>，把一座金库向整个生态开放——让超级个体、品牌、共同体都能以自己定义的方式存在。它是生态系统的<strong>表达器官</strong>——让创造不仅能被确权（第二级火箭），更能被看见、被记住（第一级火箭）。</p>
+</section>
+
+<!-- 08 -->
+<section id="c8">
+  <div class="chap"><span class="idx">CHAPTER 08</span><span class="dot"></span></div>
+  <h2>话语体系：口号、宣言与概念</h2>
+  <p class="lead">平权革命需要自己的语言，温和但有穿透力。以下是可直接用于传播的核心话语。</p>
+
+  <h3><span class="tag">8.1 · 核心口号</span>可传播的锤子</h3>
+  <div class="slogans">
+    <div class="slogan">后缀平权，<span>金库开门</span></div>
+    <div class="slogan"><span>只有 .com</span>，是一道成见</div>
+    <div class="slogan">不是地址的尾巴，<span>是品牌的第二个词</span></div>
+    <div class="slogan">技术早已平权，<span>落后的是观念</span></div>
+    <div class="slogan">别挤红海，<span>去开采金库</span></div>
+    <div class="slogan"><span>用什么表达</span>，由你定义</div>
+  </div>
+
+  <h3><span class="tag">8.2 · 革命宣言</span>完整文本</h3>
+  <div class="manifesto">
+    <h3>域名革命宣言</h3>
+    <p>我们相信，"好域名 = 某个词.com"是一个时代的成见，不是永恒的真理。</p>
+    <p>我们相信，一千多个后缀生而平等——在技术的眼里，它们从来没有高低之分。</p>
+    <p>我们相信，那么多后缀是一座金库，而我们都被告知只看得见其中的一间房。</p>
+    <p>当世界早已走向多元，当新后缀以每年 21% 的速度生长，当品牌开始申请属于自己的后缀，我们选择不再等待别人的许可。</p>
+    <p>我们先放下成见，睁开眼睛，按自己的品牌语义去选择、去定义、去建立属于自己的后缀矩阵。我们不用抢破头挤进红海，因为金库的大门本就敞开。</p>
+    <p>这不是颠覆，这是平权。不是要打倒谁，而是要把被一个后缀垄断的想象力，还给所有人。</p>
+    <p>域名革命——破除成见，后缀平权，金库开门。</p>
+    <span class="sig">DNR.PUB · 域名革命</span>
+  </div>
+
+  <h3><span class="tag">8.3 · 概念词典</span>统一术语</h3>
+  <div class="dict">
+    <div><b>后缀平权</b> — <span>所有域名后缀在理念与选择权上一律平等</span></div>
+    <div><b>金库</b> — <span>被忽视的多后缀所蕴含的未释放价值</span></div>
+    <div><b>成见桎梏</b> — <span>"只有 .com 才正规"的集体心理定式</span></div>
+    <div><b>语义后缀</b> — <span>后缀本身参与品牌叙事，成为"第二个词"</span></div>
+    <div><b>核心 + 防御矩阵</b> — <span>主域承载品牌、多后缀防御的专业布局</span></div>
+    <div><b>路径依赖</b> — <span>过去的选择锁定未来、拒绝更优解的经济学现象</span></div>
+    <div><b>双革命</b> — <span>域名革命（平权）+ 知识产权革命（颠覆）</span></div>
+    <div><b>表达层基础设施</b> — <span>域名革命在生态中的功能定位</span></div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section id="c9">
+  <div class="chap"><span class="idx">CHAPTER 09</span><span class="dot"></span></div>
+  <h2>路线图：从破见到开门</h2>
+  <p class="lead">平权革命分三步走：先把成见说破，再把金库打开，最后让矩阵落地。</p>
+  <div class="road">
+    <div class="phase">
+      <div class="ph">PHASE 01</div>
+      <h4>破见</h4>
+      <p>发布体系与宣言，用数据和案例拆穿"只有 .com"的成见。让"后缀平权"从一个主张，变成可被引用、可被引申的共识。</p>
+    </div>
+    <div class="phase">
+      <div class="ph">PHASE 02</div>
+      <h4>开门</h4>
+      <p>展示金库，示范语义后缀的用法。用 <code>dnr.pub</code> / <code>ipr.red</code> / <code>base.law</code> 等实例，让"后缀是品牌第二个词"变得直观可感。</p>
+    </div>
+    <div class="phase">
+      <div class="ph">PHASE 03</div>
+      <h4>建阵</h4>
+      <p>推动"核心 + 防御"矩阵成为生态标准动作，把多后缀布局沉淀为品牌管理的默认范式，让平权从理念变成习惯。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="c10">
+  <div class="chap"><span class="idx">CHAPTER 10</span><span class="dot"></span></div>
+  <h2>风险与边界：诚实地看</h2>
+  <p class="lead">一套能经得起追问的体系，必须自己先把最难的问题说透。</p>
+  <div class="caveat">
+    <div class="ch">◆ 边界一 · 平权不等于等价</div>
+    <p>所有后缀技术上平等，但认知、SEO、信任度存在差异。正确表述是"按需选择"，而非"哪个都一样"。承认差异不是投降，而是让平权建立在务实基础上——否则一句"新后缀不靠谱"就能把整个体系噎住。</p>
+  </div>
+  <div class="caveat">
+    <div class="ch">◆ 边界二 · 警惕投机化误读</div>
+    <p>"金库"的说法容易被误读为鼓励域名囤积炒作。体系必须明确：革命追求的是<strong>使用价值的释放</strong>，是把后缀用在真实的品牌表达上，而非把它当筹码。否则就背离了平权的初衷，沦为新一轮的稀缺制造。</p>
+  </div>
+  <div class="caveat">
+    <div class="ch">◆ 边界三 · 合规与规范</div>
+    <p>多后缀矩阵必须配套规范的 GEO 配置（canonical、301、避免软 404），否则分散权重、损害收录。部分后缀（如 .law）有注册资质限制，需按规则持有。革命的锋芒在理念层，落地时必须遵守技术与管理规则。</p>
+  </div>
+  <p style="margin-top:20px">承认这三条边界，不会削弱革命，反而让它更难被击倒——因为它经得起最懂行的人的追问。</p>
+</section>
+
+<div class="end" id="end">
+  <p>放下成见，金库开门。<br>后缀平权，用自己的方式表达。</p>
+  <div class="sub">域名革命 · DNR.PUB · 技术早已平权，落后的是观念</div>
+</div>
+
+<div class="foot">
+  域名革命完整体系 · 生态战略文档<br>
+  事实锚点：全球域名报告(2025/2026)、DNIB Q4 2025、ICANN 2026 轮次公告、CNNIC、中文域名行业数据、《全球域名发展统计报告 2026Q2》
+</div>
+
+</main>
+</div>
+</body>
+</html>

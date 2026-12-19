@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "CHAIN_UNAVAILABLE",
+    "message": "上链服务暂不可用，作品已进入队列，稍后自动重试",
+    "request_id": "req_8899aabb"
+  }
+}

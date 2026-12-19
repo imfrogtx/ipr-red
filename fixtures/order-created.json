@@ -1,0 +1,10 @@
+{
+  "order_id": "o_1a2b3c4d",
+  "status": "pending",
+  "amount": 9900,
+  "pay_params": {
+    "channel": "wechat",
+    "prepay_id": "wx_demo_20261219",
+    "qr_code": "https://pay.ipr.red/qr/o_1a2b3c4d"
+  }
+}

@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>发布即存证 · 产品需求文档（PRD）</title>
+<style>
+  :root{
+    --red:#C0392B; --red-deep:#922B21; --red-soft:#FBE9E7; --red-line:#F5C6C0;
+    --ink:#1C1C1C; --ink-2:#4A4A4A; --ink-3:#7B7B7B;
+    --paper:#FBFAF8; --card:#FFFFFF; --line:#E8E4DE; --gold:#B8860B;
+    --blue:#1F5D8C; --blue-soft:#EAF2F8; --blue-line:#B9D4E8;
+    --green:#1E7A5A; --green-soft:#E8F5EF;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --shadow:0 1px 3px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:236px 1fr;gap:56px}
+  nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:48px 0 40px;align-self:start}
+  nav .brand{font-size:13px;letter-spacing:.14em;color:var(--red);font-weight:700;margin-bottom:6px}
+  nav .brandsub{font-size:11px;color:var(--ink-3);margin-bottom:26px;letter-spacing:.05em}
+  nav a{display:block;font-size:13px;color:var(--ink-2);text-decoration:none;padding:6px 0 6px 12px;border-left:2px solid transparent;transition:.18s}
+  nav a:hover{color:var(--red);border-left-color:var(--red-line)}
+  nav a .n{color:var(--ink-3);font-size:11px;margin-right:8px;font-variant-numeric:tabular-nums}
+  nav .divider{height:1px;background:var(--line);margin:16px 0}
+  nav .tagchip{display:inline-block;font-size:10px;letter-spacing:.1em;color:var(--gold);border:1px solid #E8D9A8;border-radius:4px;padding:2px 7px;margin-top:14px}
+  main{padding:56px 0 120px;min-width:0}
+  .cover{padding:36px 0 60px;border-bottom:3px solid var(--red);margin-bottom:20px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--red);border:1px solid var(--red-line);border-radius:20px;padding:5px 14px;margin-bottom:26px}
+  .cover h1{font-size:52px;line-height:1.15;letter-spacing:-.02em;font-weight:800;margin-bottom:8px}
+  .cover h1 em{font-style:normal;color:var(--red)}
+  .cover .en{font-size:15px;letter-spacing:.14em;color:var(--ink-3);margin-bottom:12px}
+  .cover .subt{font-size:14px;color:var(--ink-3);margin-bottom:32px}
+  .thesis{font-size:20px;line-height:1.75;color:var(--ink);border-left:4px solid var(--red);padding:4px 0 4px 22px;max-width:780px}
+  .thesis strong{color:var(--red-deep)}
+  .meta{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px 24px;font-size:13px;color:var(--ink-3)}
+  .meta b{color:var(--ink-2);font-weight:600;display:block;font-size:11px;letter-spacing:.06em;margin-bottom:2px}
+  section{padding:54px 0 8px;scroll-margin-top:20px}
+  .chap{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .chap .idx{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.1em}
+  .chap .dot{width:22px;height:2px;background:var(--red-line)}
+  h2{font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.01em}
+  h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:var(--ink)}
+  h3 .tag{font-size:11px;color:var(--red);font-weight:600;letter-spacing:.08em;display:block;margin-bottom:2px}
+  h4{font-size:16px;margin:20px 0 8px}
+  p{margin:12px 0;color:var(--ink-2)}
+  .lead{font-size:17px;color:var(--ink);line-height:1.8}
+  strong{color:var(--ink);font-weight:700}
+  .red{color:var(--red);font-weight:700} .blue{color:var(--blue);font-weight:700} .green{color:var(--green);font-weight:700}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+  .card .ic{font-size:12px;letter-spacing:.1em;color:var(--red);font-weight:700;margin-bottom:10px}
+  .card h4{font-size:16px;margin-bottom:8px;font-weight:700;margin-top:0}
+  .card p{font-size:14px;line-height:1.7;margin:0}
+  .card.accent{background:var(--red-soft);border-color:var(--red-line)}
+  .card.blue{background:var(--blue-soft);border-color:var(--blue-line)} .card.blue .ic{color:var(--blue)}
+  .card.green{background:var(--green-soft);border-color:#BFE3D4} .card.green .ic{color:var(--green)}
+  blockquote{margin:24px 0;padding:22px 26px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:0 10px 10px 0;font-size:17px;line-height:1.8;color:var(--ink)}
+  blockquote .src{display:block;font-size:12px;color:var(--ink-3);margin-top:10px}
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:14px;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--red-soft);color:var(--red-deep);font-weight:700;font-size:13px;letter-spacing:.03em}
+  tr:last-child td{border-bottom:none}
+  td:first-child{font-weight:600;color:var(--ink)}
+  code{font-family:var(--mono);font-size:.88em;background:var(--red-soft);color:var(--red-deep);padding:1px 6px;border-radius:4px}
+  pre{background:#1E2429;color:#E6E6E6;border-radius:10px;padding:20px 22px;margin:18px 0;font-family:var(--mono);font-size:12.5px;line-height:1.7;overflow-x:auto;box-shadow:var(--shadow);white-space:pre-wrap;word-break:break-word}
+  pre .k{color:#E6A8A0} pre .s{color:#A8D5A2} pre .c{color:#8A97A3} pre .n{color:#E8C88A} pre .v{color:#A9C7E8}
+  .steps{counter-reset:step;margin:24px 0}
+  .step{position:relative;padding:0 0 22px 62px;counter-increment:step}
+  .step::before{content:counter(step);position:absolute;left:0;top:0;width:38px;height:38px;background:var(--red);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .step::after{content:"";position:absolute;left:18.5px;top:42px;bottom:2px;width:1px;background:var(--red-line)}
+  .step:last-child::after{display:none}
+  .step h4{font-size:16px;margin:6px 0 4px;font-weight:700}
+  .step p{font-size:14px;margin:0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+  .panel{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--card)}
+  .panel .dom{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--red);margin-bottom:4px}
+  .panel h4{font-size:15px;color:var(--ink-3);font-weight:500;margin:0 0 16px}
+  .panel ul{list-style:none;font-size:14px}
+  .panel li{padding:7px 0 7px 20px;position:relative;border-top:1px solid var(--line)}
+  .panel li::before{content:"—";position:absolute;left:0;color:var(--red)}
+  .caveat{background:#FFF9E6;border:1px solid #F0E0A8;border-radius:10px;padding:20px 24px;margin:22px 0}
+  .caveat .ch{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.06em;margin-bottom:8px}
+  .caveat p{font-size:14px;margin:6px 0;color:#6B5B1E}
+  .pri{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:4px;margin-right:6px;font-family:var(--mono)}
+  .p0{background:#FDEDEC;color:#922B21} .p1{background:#FEF5E7;color:#9A6B0B} .p2{background:#EAF2F8;color:#1F5D8C}
+  .ac{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:14px 20px;margin:12px 0;font-size:14px}
+  .ac .ach{font-weight:700;color:var(--green);font-size:12px;letter-spacing:.06em;margin-bottom:6px}
+  .ac ul{list-style:none} .ac li{padding:3px 0 3px 18px;position:relative;color:var(--ink-2)}
+  .ac li::before{content:"□";position:absolute;left:0;color:var(--ink-3)}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0;font-size:13px}
+  .flow .node{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-weight:600;box-shadow:var(--shadow)}
+  .flow .node.hi{background:var(--red);color:#fff;border-color:var(--red)}
+  .flow .node.act{background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue)}
+  .flow .arw{color:var(--ink-3);font-weight:700}
+  .manifesto{background:linear-gradient(160deg,#922B21,#C0392B);color:#fff;border-radius:16px;padding:44px 46px;margin:26px 0;box-shadow:var(--shadow)}
+  .manifesto h3{color:#fff;margin:0 0 20px;font-size:24px}
+  .manifesto p{color:rgba(255,255,255,.94);font-size:16px;line-height:2}
+  .manifesto .sig{display:block;margin-top:24px;font-size:13px;letter-spacing:.12em;color:rgba(255,255,255,.75)}
+  .road{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:24px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .phase{padding:24px;background:var(--card);border-right:1px solid var(--line)}
+  .phase:last-child{border-right:none}
+  .phase .ph{font-size:11px;letter-spacing:.12em;color:var(--red);font-weight:700;margin-bottom:8px}
+  .phase h4{font-size:17px;margin:0 0 10px}
+  .phase p{font-size:13.5px;line-height:1.7;margin:0}
+  .dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 26px;margin:20px 0}
+  .dict div{padding:10px 0;border-bottom:1px dashed var(--line)}
+  .dict b{color:var(--red-deep)} .dict span{color:var(--ink-2);font-size:14px}
+  .end{padding:60px 0 0;text-align:center;border-top:3px solid var(--red);margin-top:60px}
+  .end p{font-size:22px;font-weight:700;color:var(--ink);line-height:1.7}
+  .end .sub{font-size:14px;color:var(--ink-3);font-weight:400;margin-top:16px}
+  .foot{text-align:center;font-size:12px;color:var(--ink-3);padding:40px 0 0;line-height:1.9}
+  .api-ch{margin:26px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .m{font-family:var(--mono);font-size:11px;font-weight:800;padding:3px 9px;border-radius:5px;letter-spacing:.04em}
+  .m-get{background:var(--blue-soft);color:var(--blue)} .m-post{background:var(--green-soft);color:var(--green)}
+  .api-path{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ink)}
+  .api-desc{font-size:13.5px;color:var(--ink-2);margin:4px 0 8px}
+  @media(max-width:900px){
+    .wrap{grid-template-columns:1fr;gap:0}
+    nav{position:static;height:auto;padding:24px 0;border-bottom:1px solid var(--line);margin-bottom:10px}
+    nav a{display:inline-block;margin-right:14px;border-left:none;border-bottom:2px solid transparent}
+    .cover h1{font-size:36px}
+    .two,.road{grid-template-columns:1fr}
+    .phase{border-right:none;border-bottom:1px solid var(--line)}
+  }
+  @media print{
+    nav{display:none} .wrap{display:block;max-width:none} body{background:#fff;font-size:12px}
+    section{page-break-inside:avoid;padding:24px 0} .cover h1{font-size:36px}
+    .card,table,pre,blockquote{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="brand">发布即存证 · PRD</div>
+  <div class="brandsub">Publish-to-Anchor · v1.0</div>
+  <a href="#s0"><span class="n">00</span>文档信息 · 速览</a>
+  <a href="#s1"><span class="n">01</span>定位与成功指标</a>
+  <a href="#s2"><span class="n">02</span>用户与场景</a>
+  <a href="#s3"><span class="n">03</span>范围与优先级</a>
+  <div class="divider"></div>
+  <a href="#s4"><span class="n">04</span>核心流程与状态机</a>
+  <a href="#s5"><span class="n">05</span>域名与自动建页</a>
+  <a href="#s6"><span class="n">06</span>上链流程</a>
+  <a href="#s7"><span class="n">07</span>审核流与合规</a>
+  <div class="divider"></div>
+  <a href="#s8"><span class="n">08</span>离线证书规范</a>
+  <a href="#s9"><span class="n">09</span>定价与商业逻辑</a>
+  <a href="#s10"><span class="n">10</span>接口清单</a>
+  <a href="#s11"><span class="n">11</span>数据模型</a>
+  <div class="divider"></div>
+  <a href="#s12"><span class="n">12</span>非功能需求</a>
+  <a href="#s13"><span class="n">13</span>埋点与指标</a>
+  <a href="#s14"><span class="n">14</span>风险与降级</a>
+  <a href="#s15"><span class="n">15</span>迭代路线与验收</a>
+  <a href="#s16"><span class="n">附</span>术语词典</a>
+  <span class="tagchip">READY FOR DEV</span>
+</nav>
+
+<main>
+  <div class="cover" id="s0">
+    <span class="kicker">ipr.red · 商业化落地层</span>
+    <h1>发布即存证<br><em>产品需求文档</em></h1>
+    <div class="en">Publish-to-Anchor — Product Requirements Document (PRD)</div>
+    <div class="subt">发布即建页 · 发布即指纹 · 发布即锚定比特币 · v1.0 · 可交付开发</div>
+    <p class="thesis">这份文档是<strong>施工图</strong>，不是宣传稿。它把「发布即存证」拆到页面、字段、状态机、上链协议、审核规则、定价额度、接口报文——开发拿到能直接写，测试拿到能直接验。</p>
+    <div class="meta">
+      <span><b>版本</b> v1.0</span>
+      <span><b>状态</b> 待评审 / 可开工</span>
+      <span><b>归属</b> ipr.red 运动层（商业化落地）</span>
+      <span><b>技术底座</b> 泛解析二级域名 + SHA-256 + 比特币 OP_RETURN</span>
+      <span><b>上游依据</b> 共识存证协议 CEP · L1 存在性证明</span>
+      <span><b>北极星指标</b> 每周成功锚定的存证数</span>
+    </div>
+  </div>
+
+  <!-- 01 -->
+  <section id="s1">
+    <div class="chap"><span class="idx">01</span><span class="dot"></span><span class="idx">定位</span></div>
+    <h2>产品定位与成功指标</h2>
+    <p class="lead">一句话：<strong>让任何一个没有网站的人，在点下「发布」的那一刻，同时得到一个页面、一枚指纹、一条比特币上不可篡改的存在证明。</strong></p>
+    <p>它把《共识存证协议》最底层的 L1「存在性证明」做成了普通人点得动的一次性工具。革命不喊口号——先把作品钉在人类的账本上。</p>
+
+    <div class="cards">
+      <div class="card accent"><div class="ic">用户侧</div><h4>没有网站的人也能留下证据</h4><p>自动建页 + 二级域名 + 证书下载，零门槛。发布完就能把链接甩给任何人看。</p></div>
+      <div class="card blue"><div class="ic">平台侧</div><h4>运动的第一件「消费品」</h4><p>从「讲理念」变成「给价值」：每个人用自己的作品，亲身体验一次共识存证。</p></div>
+      <div class="card green"><div class="ic">商业侧</div><h4>第一次可以收钱的地方</h4><p>免费 1 件引流，单次 / 创作者 / 机构三档收费，订阅毛利覆盖长期存储与上链成本。</p></div>
+    </div>
+
+    <h3>成功指标（北极星 + 辅助）</h3>
+    <table>
+      <tr><th>层级</th><th>指标</th><th>定义</th><th>MVP 目标</th></tr>
+      <tr><td>北极星</td><td>Weekly Anchored</td><td>每周进入 <code>anchored</code> 状态的存证数</td><td>首季 100 件/周</td></tr>
+      <tr><td>转化</td><td>Seal Funnel</td><td>访问 → 点发布 → 审核通过 → 确认上链</td><td>发布→上链 ≥ 85%</td></tr>
+      <tr><td>价值感</td><td>证书下载率</td><td>已锚定作品中下载离线证书的比例</td><td>≥ 40%</td></tr>
+      <tr><td>留存</td><td>7 日回访率</td><td>存证后 7 天内再次打开作品页或再存一件</td><td>≥ 25%</td></tr>
+      <tr><td>商业</td><td>付费转化率</td><td>体验过免费额度后购买任一付费档的比例</td><td>≥ 5%</td></tr>
+    </table>
+  </section>
+
+  <!-- 02 -->
+  <section id="s2">
+    <div class="chap"><span class="idx">02</span><span class="dot"></span><span class="idx">场景</span></div>
+    <h2>用户与场景</h2>
+
+    <div class="two">
+      <div class="panel"><div class="dom">创作者（主力）</div><h4>写作者 / 画师 / 设计师 / 开发者 / 自媒体</h4>
+        <ul>
+          <li>写完稿子先存证再发平台，防洗稿</li>
+          <li>设计稿交给客户前先留一份证据</li>
+          <li>懒得建站，顺手要一个能公开的作品页</li>
+          <li>纠纷时，把证书甩出去</li>
+        </ul>
+      </div>
+      <div class="panel"><div class="dom">小团队 / 机构</div><h4>工作室 · 小公司 · 律所 · 内容团队</h4>
+        <ul>
+          <li>批量存证，团队账号</li>
+          <li>要一个品牌存证目录页</li>
+          <li>要 API，把存证嵌进自己的流程</li>
+          <li>要发票，要可审计记录</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>四个典型使用场景</h3>
+    <div class="steps">
+      <div class="step"><h4>「先存再发」防洗稿</h4><p>写完一篇文章 → 上传 → 拿到 <code>xxx.ipr.red</code> 和证书 → 再去公众号/小红书发布。被人搬运时，证书时间早于对方。</p></div>
+      <div class="step"><h4>「交稿前留证」</h4><p>设计师把终稿 PNG/JPG 存证，跟客户谈稿费时手里有底牌；客户也可以凭指纹确认收到的就是初稿那一版。</p></div>
+      <div class="step"><h4>「没有网站的人要个门面」</h4><p>一个链接展示作品全文 + 存证徽章，发朋友圈/发简历/发投标文件都能用，全程不用买服务器。</p></div>
+      <div class="step"><h4>「维权时拿出来」</h4><p>下载的离线证书，双击就能打开——证据在文件里，不需要登录平台，也不需要律师先去调后台。</p></div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section id="s3">
+    <div class="chap"><span class="idx">03</span><span class="dot"></span><span class="idx">范围</span></div>
+    <h2>功能范围与优先级</h2>
+    <p class="lead">先做一条能跑通、能收钱的闭环：<strong>发布 → 审核 → 锚定 → 证书 → 收费</strong>。装饰性的东西全部放后面。</p>
+    <table>
+      <tr><th>优先级</th><th>模块</th><th>功能</th><th>验收要点</th></tr>
+      <tr><td><span class="pri p0">P0</span>MVP</td><td>发布</td><td>标题/署名/类型/正文/文件、公开或私密、原创承诺勾选</td><td>必填校验、大小限制、前端实时算指纹预览</td></tr>
+      <tr><td><span class="pri p0">P0</span>MVP</td><td>指纹</td><td>浏览器 + 服务端各算一次 SHA-256 并比对</td><td>两值不一致直接拒收</td></tr>
+      <tr><td><span class="pri p0">P0</span>MVP</td><td>建页</td><td>自动生成 <code>slug.ipr.red</code> 公开页 + 证书卡</td><td>页面可访问，含指纹/时间/锚定状态</td></tr>
+      <tr><td><span class="pri p0">P0</span>MVP</td><td>上链</td><td>批量 Merkle + OP_RETURN 广播 + 状态轮询</td><td>从 submitted 到 anchored 全自动</td></tr>
+      <tr><td><span class="pri p0">P0</span>MVP</td><td>证书</td><td>离线自包含 HTML 下载 + 回执版/正式版</td><td>断网双击可开；内容可重算验证</td></tr>
+      <tr><td><span class="pri p0">P0</span>MVP</td><td>审核</td><td>敏感词机审 + 人工复审队列 + 拒绝原因</td><td>高风险必人审；不通过可改重提</td></tr>
+      <tr><td><span class="pri p0">P0</span>MVP</td><td>收费</td><td>免费 1 件 + 单次 ¥9.9 支付</td><td>支付成功才进入上链队列</td></tr>
+      <tr><td><span class="pri p1">P1</span></td><td>账号</td><td>手机号注册、实名、创作者年费、机构年费</td><td>实名后才能公开页面</td></tr>
+      <tr><td><span class="pri p1">P1</span></td><td>治理</td><td>举报入口、下架/恢复、账号处置、申诉</td><td>举报 48h 内处理并留痕</td></tr>
+      <tr><td><span class="pri p1">P1</span></td><td>证书验证页</td><td><code>ipr.red/verify</code> 输入/扫码/证书号查真伪</td><td>任何证书可被第三方独立核验</td></tr>
+      <tr><td><span class="pri p1">P1</span></td><td>自定义 slug</td><td>创作者档可改一次二级域名</td><td>保留字校验、冲突处理</td></tr>
+      <tr><td><span class="pri p2">P2</span></td><td>作品集</td><td>个人主页聚合全部存证</td><td>列表 + 排序 + 分享卡</td></tr>
+      <tr><td><span class="pri p2">P2</span></td><td>开放 API</td><td>机构接入存证、Webhook 回调</td><td>签名校验 + 限流</td></tr>
+      <tr><td><span class="pri p2">P2</span></td><td>AI 双引擎打通</td><td>体检/陪练结束后一键「存证这件作品」</td><td>预填标题正文，跳转同一流程</td></tr>
+      <tr><td><span class="pri p2">P2</span></td><td>多链锚定</td><td>比特币 + 天下链索引双锚</td><td>不阻塞主流程</td></tr>
+    </table>
+  </section>
+
+  <!-- 04 -->
+  <section id="s4">
+    <div class="chap"><span class="idx">04</span><span class="dot"></span><span class="idx">流程</span></div>
+    <h2>核心流程与状态机</h2>
+    <p class="lead">整条链路只有一条主线。任何一步失败都有明确状态和出口，不出现「卡在半空不知道下一步」的黑洞。</p>
+
+    <h3>主流程</h3>
+    <div class="flow">
+      <span class="node">写 / 传</span><span class="arw">→</span>
+      <span class="node act">机审（敏感词 + 类型）</span><span class="arw">→</span>
+      <span class="node">人工复审（高风险）</span><span class="arw">→</span>
+      <span class="node">算指纹 SHA-256</span><span class="arw">→</span>
+      <span class="node">建页 + 二级域名</span><span class="arw">→</span>
+      <span class="node">上链队列（批量）</span><span class="arw">→</span>
+      <span class="node hi">比特币广播</span><span class="arw">→</span>
+      <span class="node hi">确认 ≈10 分钟</span><span class="arw">→</span>
+      <span class="node act">anchored</span><span class="arw">→</span>
+      <span class="node">证书下载</span>
+    </div>
+
+    <h3>状态机（唯一事实来源）</h3>
+    <table>
+      <tr><th>status</th><th>含义</th><th>页面可见</th><th>可下载证书</th><th>出口</th></tr>
+      <tr><td><code>draft</code></td><td>编辑中，未提交</td><td>否</td><td>否</td><td>→ reviewing</td></tr>
+      <tr><td><code>reviewing</code></td><td>机审 / 人工审核中</td><td>否</td><td>否</td><td>→ queued / rejected</td></tr>
+      <tr><td><code>rejected</code></td><td>审核未通过</td><td>否</td><td>否</td><td>修改后 → reviewing</td></tr>
+      <tr><td><code>queued</code></td><td>已通过，待打包上链</td><td>是（「待上链」）</td><td>回执版</td><td>→ broadcasting</td></tr>
+      <tr><td><code>broadcasting</code></td><td>已广播，等区块确认</td><td>是（「待确认」）</td><td>回执版</td><td>→ anchored / failed</td></tr>
+      <tr><td><code>anchored</code></td><td>已确认上链（终态）</td><td>是（带 ✓ 徽章）</td><td>正式版</td><td>→ takedown（可下架）</td></tr>
+      <tr><td><code>failed</code></td><td>上链失败，自动重试中</td><td>是（「重试中」）</td><td>回执版</td><td>→ broadcasting</td></tr>
+      <tr><td><code>takedown</code></td><td>已下架（用户自删或违规）</td><td>否（410 下架页）</td><td>原证书仍有效</td><td>可申诉恢复 / 不可逆</td></tr>
+    </table>
+
+    <div class="caveat">
+      <div class="ch">两条不可违背的规则</div>
+      <p>① <b>锚定不可撤销</b>：进入 <code>anchored</code> 后没有任何接口能「删掉链上记录」——下架只改页面可见性。</p>
+      <p>② <b>状态只进不退</b>：reviewing → queued → broadcasting → anchored 单向；失败只回到 broadcasting，不允许从 anchored 回到未上链。</p>
+    </div>
+
+    <h3>页面体验要点</h3>
+    <ul style="list-style:none;font-size:14.5px">
+      <li style="padding:6px 0">• 提交后立刻显示「已受理」回执（含指纹），不让用户干等 10 分钟；</li>
+      <li style="padding:6px 0">• 状态卡显示：待审核 / 待上链 / 已广播（预计确认时间）/ 已确认（区块高度 + 交易号）；</li>
+      <li style="padding:6px 0">• 页面每 30 秒轮询一次 <code>GET /works/{id}/status</code>，直到终态后停止；</li>
+      <li style="padding:6px 0">• 任何一步失败都给「人能看懂的一句话 + 重试按钮」，不显示裸报错。</li>
+    </ul>
+  </section>
+
+  <!-- 05 -->
+  <section id="s5">
+    <div class="chap"><span class="idx">05</span><span class="dot"></span><span class="idx">建页</span></div>
+    <h2>域名与自动建页</h2>
+    <p class="lead">用户不懂域名、不想买服务器——平台替他做好：一次点击，得到一个能打开的地址和一页能看的作品。</p>
+
+    <h3>二级域名规则</h3>
+    <table>
+      <tr><th>项</th><th>规则</th></tr>
+      <tr><td>格式</td><td><code>&lt;slug&gt;.ipr.red</code>（例：<code>lin-yuan.ipr.red</code>）</td></tr>
+      <tr><td>生成</td><td>标题 → 转小写 → 保留 ASCII 字母数字、中文无法转写 → 用连字符折叠 → 去首尾连字符；长度 3–24</td></tr>
+      <tr><td>纯中文标题回退</td><td><code>work-&lt;hash 前 6 位&gt;</code>（例：<code>work-8f3a91.ipr.red</code>）</td></tr>
+      <tr><td>冲突处理</td><td>已被占用 → 追加 <code>-2</code>、<code>-3</code>…；或在创作者档允许用户重设一次</td></tr>
+      <tr><td>保留字（禁止注册）</td><td><code>www api admin mail blog docs status cert verify app m pay auth sso cdn img static dev test staging</code> 及官方页面名，全量维护在 <code>reserved_slugs</code> 配置表</td></tr>
+      <tr><td>解析与证书</td><td><code>*.ipr.red</code> 泛解析 CNAME 到平台前端；TLS 用通配符证书（自动续期）</td></tr>
+    </table>
+
+    <h3>自动生成的作品页</h3>
+    <div class="two">
+      <div class="panel"><div class="dom">公开页（visibility=public）</div><h4>内容 + 存证徽章</h4>
+        <ul>
+          <li>标题 / 署名 / 类型 / 发布时间</li>
+          <li>正文（或文件预览）；文本自动转义，禁止 HTML 注入</li>
+          <li>存证徽章：指纹前 12 位 + 状态（✓ 已锚定）+ 「查看证书」</li>
+          <li>页脚：存证编号、交易号链接、举报入口</li>
+          <li>「我已在 ipr.red 存证」可分享卡片（og:title / og:image）</li>
+        </ul>
+      </div>
+      <div class="panel"><div class="dom">私密页（visibility=private）</div><h4>只证明存在，不公开内容</h4>
+        <ul>
+          <li>仅显示标题、作者、指纹、时间、状态</li>
+          <li>正文不落库、不展示（只存指纹）</li>
+          <li><code>&lt;meta name="robots" content="noindex"&gt;</code></li>
+          <li>同样可下载证书，但证书内不含正文</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>下架（takedown）</h3>
+    <p>下架不删数据记录、不删链上指纹：公开页改为 410「此页已下架」提示页；<code>works.visibility</code> 保持原值，<code>status=takedown</code>。此前已下载的离线证书依旧有效——这正是「撤回的是展示，撤不回的是存在」。</p>
+  </section>
+
+  <!-- 06 -->
+  <section id="s6">
+    <div class="chap"><span class="idx">06</span><span class="dot"></span><span class="idx">上链</span></div>
+    <h2>上链流程（比特币锚定）</h2>
+    <p class="lead">只把<strong>指纹</strong>写上链，不把原文写上链。链只负责一件事：证明「某个指纹在某时刻已经存在」。</p>
+
+    <h3>指纹规范（必须严格一致，否则验证会错）</h3>
+    <table>
+      <tr><th>类型</th><th>输入</th><th>算法</th><th>输出</th></tr>
+      <tr><td>文本</td><td>用户提交的正文，UTF-8 编码；仅做 <code>\r\n → \n</code> 归一化，<b>不 trim、不改写</b></td><td>SHA-256</td><td>64 位小写十六进制</td></tr>
+      <tr><td>文件</td><td>原始字节流，<b>不做任何转码</b></td><td>SHA-256</td><td>64 位小写十六进制</td></tr>
+      <tr><td>校验</td><td>浏览器算一次、服务端收到后再算一次，两者必须相等；不等 → <code>422 HASH_MISMATCH</code></td><td>—</td><td>—</td></tr>
+    </table>
+
+    <h3>锚定方式：批量 Merkle 树（默认）</h3>
+    <div class="steps">
+      <div class="step"><h4>收集叶子</h4><p>上链队列中的每件作品：<code>leaf = SHA-256(0x00 ‖ work.hash)</code>（带域分隔前缀，防第二原像）。</p></div>
+      <div class="step"><h4>生成 Merkle 根</h4><p>相邻两两 <code>SHA-256(0x01 ‖ left ‖ right)</code> 逐层向上，得到 32 字节 <code>merkle_root</code>。</p></div>
+      <div class="step"><h4>打包触发</h4><p>每 <b>10 分钟</b> 或队列累计 <b>100 件</b> 触发一批（先到先触发）。</p></div>
+      <div class="step"><h4>写进 OP_RETURN</h4><p>比特币交易输出：<code>OP_RETURN &lt;4 字节魔数 "IPR1" + 32 字节 root&gt;</code>（共 36 字节，远小于 80 字节上限），交易广播到 mempool。</p></div>
+      <div class="step"><h4>保存证明路径</h4><p>每件作品保存 <code>proof_path</code>（兄弟哈希 + 左右方向）与 <code>batch_id</code>；任何人凭它都能从自己的 leaf 一路算回 root。</p></div>
+      <div class="step"><h4>等待确认</h4><p>监听区块确认；交易进块后写 <code>block_height</code>、<code>confirmed_at</code>，该批所有作品置 <code>anchored</code>。</p></div>
+    </div>
+
+    <div class="caveat">
+      <div class="ch">备选方案（P1，可并行）</div>
+      <p>接 <b>OpenTimestamps (OTS)</b> 日历聚合：把 Merkle 根提交到 OTS 日历，由它再聚合写入比特币，省去自建广播与手续费管理；<code>.ots</code> 证明文件可一并打包进离线证书。适合不想自己管比特币节点的阶段。</p>
+    </div>
+
+    <h3>上链时序（服务端）</h3>
+    <pre><span class="c"># 伪代码：批量锚定 worker（每 60s 扫一次队列）</span>
+loop:
+  items = db.query(<span class="s">"SELECT * FROM anchor_queue WHERE status='queued' LIMIT 500"</span>)
+  if items.len() &lt; 1: sleep 60s; continue
+  if now - last_batch_at &lt; 10min AND items.len() &lt; 100: sleep 60s; continue
+
+  leaves = [sha256(<span class="n">b"\x00"</span> + item.hash) <span class="k">for</span> item <span class="k">in</span> items]
+  root, proofs = merkle_build(leaves)              <span class="c"># 返回每个叶子的路径</span>
+
+  txid = bitcoin.broadcast_op_return(<span class="n">b"IPR1"</span> + root)   <span class="c"># 36 bytes payload</span>
+  batch = db.insert_anchor_batch(root, txid, <span class="s">"broadcasting"</span>)
+  db.attach_items(batch.id, items, proofs)         <span class="c"># 写 proof_path</span>
+
+  confirm = bitcoin.wait_confirm(txid, confs=1)    <span class="c"># 约 10 分钟</span>
+  db.mark_batch_anchored(batch.id, confirm.block_height, confirm.time)
+  <span class="c"># 失败：tx 未进块 → 重新广播 / 换新批次，status 仍可恢复</span></pre>
+
+    <h3>为什么是比特币，而不是自家链</h3>
+    <p>因为承诺是「<strong>平台不在了，证据还在</strong>」。比特币是唯一一条不需要信任任何单一机构、已经跑了十五年的公开账本。天下链可以做「存证索引与服务层」，但锚定层放比特币，逻辑才闭环。</p>
+  </section>
+
+  <!-- 07 -->
+  <section id="s7">
+    <div class="chap"><span class="idx">07</span><span class="dot"></span><span class="idx">审核</span></div>
+    <h2>审核流与合规</h2>
+    <p class="lead">先把话说硬：<strong>存证不能免除平台的内容责任。</strong>「上链了就能告他」不是免责理由——平台作为公开发布渠道，必须自己扛审核义务。</p>
+
+    <h3>审核流程（三级）</h3>
+    <div class="flow">
+      <span class="node act">① 机审（&lt;1s）</span><span class="arw">→</span>
+      <span class="node">② 人工复审（高风险）</span><span class="arw">→</span>
+      <span class="node">③ 抽检（低风险）</span><span class="arw">→</span>
+      <span class="node hi">通过 → 入上链队列</span>
+    </div>
+    <table>
+      <tr><th>级别</th><th>做什么</th><th>触发</th><th>时限</th></tr>
+      <tr><td>① 机审</td><td>敏感词/违禁词库、文件类型与大小、图片 OCR+涉黄涉暴模型（P1）、外链黑名单</td><td>全部提交</td><td>&lt; 1 秒</td></tr>
+      <tr><td>② 人工复审</td><td>人工看内容 + 判定是否原创承诺明显造假</td><td>机审命中、政治/敏感/维权/爆料类、机构批量</td><td>24 小时内</td></tr>
+      <tr><td>③ 抽检</td><td>按 5% 随机抽检，事后发现违规→下架</td><td>机审通过</td><td>每日</td></tr>
+      <tr><td>拒绝</td><td>给明确原因（命中哪类规则），允许修改后重提</td><td>任一级不通过</td><td>即时</td></tr>
+    </table>
+
+    <h3>发布前强制条件</h3>
+    <table>
+      <tr><th>条件</th><th>说明</th><th>何时</th></tr>
+      <tr><td>匿名承诺</td><td>勾选「本人原创或已获授权，知悉存证≠确权」</td><td>P0 必填</td></tr>
+      <tr><td>实名</td><td>手机号 + 实名信息</td><td>P1，公开页前必须</td></tr>
+      <tr><td>频率</td><td>免费用户 20 件/日；商户按额度</td><td>P0</td></tr>
+      <tr><td>大小</td><td>文本 ≤ 200KB；文件 ≤ 20MB（P1 → 50MB）</td><td>P0</td></tr>
+    </table>
+
+    <h3>违规处置</h3>
+    <div class="two">
+      <div class="panel"><div class="dom">下架（takedown）</div><h4>页面消失，链上留痕</h4>
+        <ul>
+          <li>公开页替换为 410 下架页</li>
+          <li>正文从展示层清除；链上指纹保留</li>
+          <li>记审计日志：操作人、时间、依据</li>
+        </ul>
+      </div>
+      <div class="panel"><div class="dom">账号处置</div><h4>分级，不搞一刀切</h4>
+        <ul>
+          <li>首次：警告 + 内容下架</li>
+          <li>二次：限流 / 暂停发布 7 天</li>
+          <li>严重或违法：封禁 + 留存证据配合调查</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>举报与投诉</h3>
+    <ul style="list-style:none;font-size:14.5px">
+      <li style="padding:6px 0">• 每个公开页有「举报」入口（侵权 / 违法 / 其他）；</li>
+      <li style="padding:6px 0">• 权利人侵权投诉：48 小时内处理，可先行下架、通知发布者申辩；</li>
+      <li style="padding:6px 0">• 举报受理后，在页面上显示「已受理」状态并回执。</li>
+    </ul>
+
+    <blockquote>固定免责声明（全站统一文案，不得自行改写）：
+      「本页内容由用户发布并自行承诺原创或已获授权。IPR.RED 仅证明该内容在所示时间已经存在且未被修改，<strong>不对内容合法性、原创性及权利归属作任何认定，亦不构成法律意见</strong>。」
+      <span class="src">前端页面、证书、报告处统一使用</span>
+    </blockquote>
+  </section>
+
+  <!-- 08 -->
+  <section id="s8">
+    <div class="chap"><span class="idx">08</span><span class="dot"></span><span class="idx">证书</span></div>
+    <h2>离线证书规范</h2>
+    <p class="lead">证书要满足一句话：<strong>断网、换电脑、换十年，双击就能打开；不需要登录任何平台，也能自己验一遍。</strong></p>
+
+    <h3>文件形态</h3>
+    <table>
+      <tr><th>项</th><th>规则</th></tr>
+      <tr><td>格式</td><td>单文件 <code>.html</code>（自包含：内联 CSS、无外链字体/图片/脚本）；可选附带 <code>.json</code> 机器可读版</td></tr>
+      <tr><td>文件名</td><td><code>IPR.RED-存证证书-&lt;slug&gt;.html</code></td></tr>
+      <tr><td>依赖</td><td>零依赖（系统字体栈、无 CDN、无 JS 也可以正常显示）</td></tr>
+      <tr><td>安全</td><td>正文/标题全部 HTML 转义；禁止嵌入 <code>&lt;script&gt;</code>、<code>&lt;iframe&gt;</code>；无外链自动加载</td></tr>
+      <tr><td>打印</td><td>带 <code>@media print</code>，可直接打印成 PDF 存档</td></tr>
+    </table>
+
+    <h3>证书内容（必须字段）</h3>
+    <table>
+      <tr><th>字段</th><th>说明</th><th>示例</th></tr>
+      <tr><td>cert_no</td><td>存证编号</td><td><code>IPR-20261219-8F3A9C21</code></td></tr>
+      <tr><td>title / author / type</td><td>标题、署名、类型</td><td>—</td></tr>
+      <tr><td>hash</td><td>SHA-256 指纹（64 hex）+ 算法名</td><td><code>sha256:8f3a…c21e</code></td></tr>
+      <tr><td>visibility</td><td>public / private</td><td>—</td></tr>
+      <tr><td>page_url</td><td>专属地址</td><td><code>https://lin-yuan.ipr.red</code></td></tr>
+      <tr><td>anchor</td><td>链名、txid、block_height、confirmed_at、merkle proof（若批量）、explorer_url</td><td><code>bitcoin · #871533</code></td></tr>
+      <tr><td>issued_at</td><td>存证时间（ISO 8601 + 本地时区）</td><td><code>2026-12-19T18:20:31+08:00</code></td></tr>
+      <tr><td>body</td><td>公开模式：含正文；私密模式：写「仅指纹公开」</td><td>—</td></tr>
+      <tr><td>verify_steps</td><td>四步验证说明（见下）</td><td>—</td></tr>
+    </table>
+
+    <h3>两种版本</h3>
+    <div class="two">
+      <div class="panel"><div class="dom">回执版（回执 / 待确认时）</div><h4>立即可下载</h4>
+        <ul>
+          <li>标注「已受理 · 待上链确认」</li>
+          <li>有指纹、时间、存证编号</li>
+          <li>txid 一栏显示「待生成」</li>
+        </ul>
+      </div>
+      <div class="panel"><div class="dom">正式版（anchored 后）</div><h4>完整效力</h4>
+        <ul>
+          <li>含 txid、block_height、confirmed_at</li>
+          <li>含区块浏览器外链（文本链接，离线不依赖）</li>
+          <li>可重新下载覆盖回执版</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>证书里印的四步验证（逐字）</h3>
+    <pre>① 用任意 SHA-256 工具对正文重新计算，得到 64 位十六进制指纹。
+② 与证书里的「内容指纹」逐字比对：一致 → 内容没有被改动过。
+③ 打开区块浏览器搜索「比特币交易」号：链上出现且时间吻合 → 证明那一刻内容已存在。
+④ 本文件是自包含的：断网、换电脑、换十年，双击就能打开；不需要登录任何平台。</pre>
+
+    <h3>证书 JSON（机器可读版）</h3>
+    <pre>{
+  <span class="k">"cert_no"</span>: <span class="s">"IPR-20261219-8F3A9C21"</span>,
+  <span class="k">"version"</span>: <span class="s">"1.0"</span>,
+  <span class="k">"work"</span>: { <span class="k">"title"</span>: <span class="s">"…"</span>, <span class="k">"author"</span>: <span class="s">"…"</span>, <span class="k">"type"</span>: <span class="s">"text"</span> },
+  <span class="k">"hash"</span>: { <span class="k">"algo"</span>: <span class="s">"sha256"</span>, <span class="k">"value"</span>: <span class="s">"64位hex"</span> },
+  <span class="k">"visibility"</span>: <span class="s">"public"</span>,
+  <span class="k">"page_url"</span>: <span class="s">"https://lin-yuan.ipr.red"</span>,
+  <span class="k">"anchor"</span>: {
+    <span class="k">"chain"</span>: <span class="s">"bitcoin"</span>,
+    <span class="k">"txid"</span>: <span class="s">"…"</span>,
+    <span class="k">"block_height"</span>: <span class="n">871533</span>,
+    <span class="k">"confirmed_at"</span>: <span class="s">"2026-12-19T18:31:02+08:00"</span>,
+    <span class="k">"merkle_proof"</span>: [ { <span class="k">"h"</span>: <span class="s">"…"</span>, <span class="k">"pos"</span>: <span class="s">"R"</span> } ]
+  },
+  <span class="k">"issued_at"</span>: <span class="s">"2026-12-19T18:20:31+08:00"</span>,
+  <span class="k">"verify_url"</span>: <span class="s">"https://ipr.red/verify/8f3a…c21e"</span>
+}</pre>
+  </section>
+
+  <!-- 09 -->
+  <section id="s9">
+    <div class="chap"><span class="idx">09</span><span class="dot"></span><span class="idx">定价</span></div>
+    <h2>定价与商业逻辑</h2>
+    <p class="lead">原则一句话：<strong>先让所有人免费试一次，再让常用的人为「长期、安心、体面」付费。</strong></p>
+
+    <table>
+      <tr><th>档位</th><th>价格</th><th>额度</th><th>包含</th></tr>
+      <tr><td>首次体验</td><td>¥0</td><td>1 件（终身）</td><td>完整存证 + 证书下载 + 页面 30 天</td></tr>
+      <tr><td>单次存证</td><td>¥9.9 / 件</td><td>按件</td><td>永久页面 + 正式证书</td></tr>
+      <tr><td>创作者（订阅）</td><td>¥99 / 年</td><td>无限件（公平使用：单月 ≤ 1000 件）</td><td>独立二级域名 + 作品集页 + 自定义 slug 一次 + 证书打包下载</td></tr>
+      <tr><td>机构</td><td>¥999 / 年起</td><td>团队 + 5000 件 / 年</td><td>子账号、API、Webhook、对公发票、专属客服</td></tr>
+    </table>
+
+    <h3>定价逻辑（为什么这么定）</h3>
+    <div class="cards">
+      <div class="card"><div class="ic">锚点 1</div><h4>¥0：先让他用一次</h4><p>革命先得让人试得起。第一次免费，换的是「他亲眼看见证书和链上记录」的体验。</p></div>
+      <div class="card"><div class="ic">锚点 2</div><h4>¥9.9：一杯奶茶的钱</h4><p>单次决策成本极低，对应「存完就发」的冲动场景；也把「随便传垃圾」的动机降下去。</p></div>
+      <div class="card"><div class="ic">锚点 3</div><h4>¥99/年：给经常写的人</h4><p>创作者一年存几十件就回本，还多一个独立域名当作品门面——这是订阅的主引擎。</p></div>
+      <div class="card"><div class="ic">锚点 4</div><h4>¥999：B 端预算</h4><p>机构要的是 API、批量、发票和对接责任，价格锚在「一次法务咨询的费用」量级。</p></div>
+    </div>
+
+    <h3>规则细节</h3>
+    <table>
+      <tr><th>项</th><th>规则</th></tr>
+      <tr><td>扣费时机</td><td>提交审核通过后、进入上链队列前扣额度；审核拒绝不扣</td></tr>
+      <tr><td>到期</td><td>订阅到期 → 降为免费档：已存证的页面与证书永久保留，可下载；新增存证需续费</td></tr>
+      <tr><td>退款</td><td>7 天内未使用可全额退；已上链不退（上链成本与流程已发生）</td></tr>
+      <tr><td>支付</td><td>微信支付 / 支付宝（P0）；对公转账与发票（机构，P1）</td></tr>
+      <tr><td>成本结构</td><td>上链：批量摊薄后接近 0；存储/带宽：静态资源；审核：机审为主、人工为辅</td></tr>
+    </table>
+
+    <div class="caveat">
+      <div class="ch">合规提示（别踩坑）</div>
+      <p>① 收费前须有合法经营主体与支付通道资质；② 页面须显著提示<b>「存证服务，不是版权登记/法律意见」</b>，避免被理解为「花钱买版权证」；③ 未成年人付费需走对应限制；④ 价格调整需提前公告，已购权益不受影响。</p>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section id="s10">
+    <div class="chap"><span class="idx">10</span><span class="dot"></span><span class="idx">接口</span></div>
+    <h2>接口清单（REST / JSON）</h2>
+    <p class="lead">Base URL：<code>https://api.ipr.red/v1</code>；除公开查询外均需 <code>Authorization: Bearer &lt;token&gt;</code>。所有时间 ISO 8601（带时区）。</p>
+
+    <div class="api-ch"><span class="m m-post">POST</span><span class="api-path">/uploads</span></div>
+    <div class="api-desc">申请文件直传凭证（客户端直接传对象存储，不经过业务服务器）。返回 <code>{file_id, upload_url, expires_at}</code>。</div>
+
+    <div class="api-ch"><span class="m m-post">POST</span><span class="api-path">/works</span></div>
+    <div class="api-desc">提交作品并进入审核。文本直接携带；文件先调 /uploads 拿 file_id。</div>
+    <pre>POST /v1/works
+{
+  <span class="k">"title"</span>: <span class="s">"论共识确权：从「盖章」到「见证」"</span>,
+  <span class="k">"author"</span>: <span class="s">"林远"</span>,
+  <span class="k">"type"</span>: <span class="s">"text"</span>,                <span class="c">// text | image | design | code | video | other</span>
+  <span class="k">"visibility"</span>: <span class="s">"public"</span>,        <span class="c">// public | private</span>
+  <span class="k">"content_text"</span>: <span class="s">"……正文……"</span>,
+  <span class="k">"file_id"</span>: <span class="k">null</span>,
+  <span class="k">"agree_terms"</span>: <span class="v">true</span>
+}
+<span class="c">// 201 Created</span>
+{
+  <span class="k">"id"</span>: <span class="s">"w_7f3a91c2"</span>,
+  <span class="k">"slug"</span>: <span class="s">"work-8f3a91"</span>,
+  <span class="k">"addr"</span>: <span class="s">"work-8f3a91.ipr.red"</span>,
+  <span class="k">"status"</span>: <span class="s">"reviewing"</span>,
+  <span class="k">"hash"</span>: <span class="s">"8f3a…c21e"</span>,
+  <span class="k">"created_at"</span>: <span class="s">"2026-12-19T18:20:31+08:00"</span>
+}</pre>
+
+    <div class="api-ch"><span class="m m-get">GET</span><span class="api-path">/works</span></div>
+    <div class="api-desc">我的作品列表。参数 <code>?status=&amp;page=&amp;page_size=</code>（默认 20，最大 100）。</div>
+
+    <div class="api-ch"><span class="m m-get">GET</span><span class="api-path">/works/{id}</span></div>
+    <div class="api-desc">作品详情（含正文、元数据、页面地址）。</div>
+
+    <div class="api-ch"><span class="m m-get">GET</span><span class="api-path">/works/{id}/status</span></div>
+    <div class="api-desc">轮询用轻量状态接口（前端每 30 秒一次）。</div>
+    <pre>{
+  <span class="k">"id"</span>: <span class="s">"w_7f3a91c2"</span>,
+  <span class="k">"status"</span>: <span class="s">"anchored"</span>,
+  <span class="k">"review"</span>: { <span class="k">"result"</span>: <span class="s">"passed"</span>, <span class="k">"at"</span>: <span class="s">"2026-12-19T18:21:05+08:00"</span> },
+  <span class="k">"anchor"</span>: { <span class="k">"batch_id"</span>: <span class="s">"b_20261219_1"</span>, <span class="k">"txid"</span>: <span class="s">"…"</span>, <span class="k">"block_height"</span>: <span class="n">871533</span>, <span class="k">"confirmed_at"</span>: <span class="s">"2026-12-19T18:31:02+08:00"</span> },
+  <span class="k">"page_url"</span>: <span class="s">"https://work-8f3a91.ipr.red"</span>
+}</pre>
+
+    <div class="api-ch"><span class="m m-get">GET</span><span class="api-path">/works/{id}/certificate</span></div>
+    <div class="api-desc">返回证书 JSON（机器可读版，字段见第 08 章）。</div>
+
+    <div class="api-ch"><span class="m m-get">GET</span><span class="api-path">/works/{id}/certificate.html</span></div>
+    <div class="api-desc">下载离线证书 HTML（<code>Content-Disposition: attachment</code>）；未锚定时返回回执版。</div>
+
+    <div class="api-ch"><span class="m m-post">POST</span><span class="api-path">/works/{id}/takedown</span></div>
+    <div class="api-desc">作者申请下架自己的作品。Body：<code>{"reason":"..."}</code>。下架后公开页 410，链上记录保留。</div>
+
+    <div class="api-ch"><span class="m m-get">GET</span><span class="api-path">/public/works/{slug}</span></div>
+    <div class="api-desc">公开页数据（免登录）：标题、作者、正文（公开）、指纹、锚定状态、存证时间。</div>
+
+    <div class="api-ch"><span class="m m-post">POST</span><span class="api-path">/verify</span></div>
+    <div class="api-desc">独立验证：传内容或指纹或证书号，返回链上核验结果。</div>
+    <pre>POST /v1/verify
+{ <span class="k">"content"</span>: <span class="s">"……或直接传原文……"</span> }   <span class="c">// 或 {"hash":"..."} 或 {"cert_no":"..."}</span>
+<span class="c">// 200</span>
+{
+  <span class="k">"found"</span>: <span class="v">true</span>,
+  <span class="k">"hash_matches"</span>: <span class="v">true</span>,
+  <span class="k">"anchored"</span>: <span class="v">true</span>,
+  <span class="k">"block_height"</span>: <span class="n">871533</span>,
+  <span class="k">"confirmed_at"</span>: <span class="s">"2026-12-19T18:31:02+08:00"</span>,
+  <span class="k">"page_url"</span>: <span class="s">"https://work-8f3a91.ipr.red"</span>
+}</pre>
+
+    <div class="api-ch"><span class="m m-post">POST</span><span class="api-path">/reports</span></div>
+    <div class="api-desc">举报内容：<code>{"work_id","reason":"copyright|illegal|other","detail"}</code>。</div>
+
+    <div class="api-ch"><span class="m m-post">POST</span><span class="api-path">/orders</span></div>
+    <div class="api-desc">创建订单：<code>{"plan":"single|creator|org","amount"}</code> → 返回支付参数；支付回调后额度到账。</div>
+
+    <div class="api-ch"><span class="m m-get">GET</span><span class="api-path">/anchor/batches/{id}</span></div>
+    <div class="api-desc">某批次的 Merkle 根、txid、区块高度、包含条目数（公开可查）。</div>
+
+    <h3>Webhook（机构档）</h3>
+    <pre><span class="c">// 事件：review.passed / review.rejected / anchor.broadcast / anchor.confirmed / work.takedown</span>
+POST https://your-app.example/hooks/ipr
+X-IPR-Signature: sha256=hmac(secret, raw_body)
+{ <span class="k">"event"</span>: <span class="s">"anchor.confirmed"</span>, <span class="k">"work_id"</span>: <span class="s">"w_7f3a91c2"</span>, <span class="k">"txid"</span>: <span class="s">"…"</span>, <span class="k">"block_height"</span>: <span class="n">871533</span> }</pre>
+
+    <h3>错误码</h3>
+    <table>
+      <tr><th>code</th><th>HTTP</th><th>含义</th><th>前端处理</th></tr>
+      <tr><td><code>INVALID_INPUT</code></td><td>400</td><td>字段缺失/格式错误</td><td>定位到具体字段提示</td></tr>
+      <tr><td><code>UNAUTHENTICATED</code></td><td>401</td><td>未登录 / token 失效</td><td>跳登录</td></tr>
+      <tr><td><code>FORBIDDEN</code></td><td>403</td><td>无权操作</td><td>提示</td></tr>
+      <tr><td><code>NOT_FOUND</code></td><td>404</td><td>资源不存在</td><td>404 页</td></tr>
+      <tr><td><code>REVIEW_REJECTED</code></td><td>422</td><td>审核不通过</td><td>展示拒绝原因 + 修改入口</td></tr>
+      <tr><td><code>HASH_MISMATCH</code></td><td>422</td><td>前后端指纹不一致</td><td>提示重试，记录告警</td></tr>
+      <tr><td><code>SLUG_TAKEN</code></td><td>409</td><td>二级域名已被占用</td><td>自动建议 <code>-2</code></td></tr>
+      <tr><td><code>QUOTA_EXCEEDED</code></td><td>402</td><td>额度用尽</td><td>引导付费</td></tr>
+      <tr><td><code>PAYMENT_REQUIRED</code></td><td>402</td><td>未支付</td><td>拉起支付</td></tr>
+      <tr><td><code>FILE_TOO_LARGE</code></td><td>413</td><td>文件超限</td><td>提示上限</td></tr>
+      <tr><td><code>UNSUPPORTED_TYPE</code></td><td>415</td><td>类型不支持</td><td>提示允许类型</td></tr>
+      <tr><td><code>RATE_LIMITED</code></td><td>429</td><td>操作过于频繁</td><td>倒计时</td></tr>
+      <tr><td><code>CHAIN_UNAVAILABLE</code></td><td>503</td><td>上链服务暂不可用</td><td>进队列，稍后自动重试</td></tr>
+    </table>
+  </section>
+
+  <!-- 11 -->
+  <section id="s11">
+    <div class="chap"><span class="idx">11</span><span class="dot"></span><span class="idx">数据</span></div>
+    <h2>数据模型</h2>
+    <p class="lead">六张核心表足够撑起 MVP。所有表主键用雪花 ID 或 <code>w_</code> 前缀短 ID。</p>
+    <table>
+      <tr><th>表</th><th>关键字段</th><th>说明</th></tr>
+      <tr><td><code>users</code></td><td>id, phone, realname_status, plan, plan_expire_at, quota_used, created_at</td><td>账号与套餐</td></tr>
+      <tr><td><code>works</code></td><td>id, user_id, title, author, type, visibility, slug, status, hash, size_bytes, file_key, body_text, created_at, published_at, takedown_at</td><td>作品主表；私密存证 <code>body_text</code> 置空</td></tr>
+      <tr><td><code>anchor_batches</code></td><td>id, merkle_root, txid, block_height, status, broadcast_at, confirmed_at</td><td>每批一次比特币交易</td></tr>
+      <tr><td><code>anchor_items</code></td><td>work_id, batch_id, leaf_hash, proof_path(jsonb)</td><td>每件作品的证明路径</td></tr>
+      <tr><td><code>certificates</code></td><td>id, work_id, cert_no, version, json</td><td>证书快照（可重新生成）</td></tr>
+      <tr><td><code>orders</code></td><td>id, user_id, plan, amount, status, paid_at</td><td>支付订单</td></tr>
+      <tr><td><code>reports</code> / <code>audit_logs</code></td><td>report_id, work_id, reason, status / actor, action, target, ip, ua, at</td><td>举报与审计；日志留存 ≥ 6 个月</td></tr>
+    </table>
+    <div class="caveat">
+      <div class="ch">数据边界（重要）</div>
+      <p>① <b>链上只存指纹</b>，不存原文、不存个人信息；② 私密存证正文<b>不落库</b>，只留 hash；③ 用户申请删除 → 删除正文与展示页，<b>hash 元数据与链上记录保留</b>（并在协议里写明）；④ 日志保留不少于 6 个月（《网络安全法》要求）。</p>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section id="s12">
+    <div class="chap"><span class="idx">12</span><span class="dot"></span><span class="idx">非功能</span></div>
+    <h2>非功能需求</h2>
+    <table>
+      <tr><th>维度</th><th>要求</th></tr>
+      <tr><td>性能</td><td>核对指纹 <code>&lt; 100ms</code> / 1MB；公开页 TTFB <code>&lt; 200ms</code>（CDN 静态化）；证书生成 <code>&lt; 1s</code></td></tr>
+      <tr><td>可用性</td><td>公开页 99.9%；上链队列至少一次投递、幂等去重；失败自动重试（退避 1m/5m/30m）</td></tr>
+      <tr><td>安全</td><td>上传文件隔离存储（随机 key、不执行、嗅探真实类型）；全站 CSP；正文输出转义；证书 HTML 不含脚本；限流（免费 20 件/日）</td></tr>
+      <tr><td>隐私</td><td>最小收集；私密正文不存；手机号脱敏展示；不在页面泄露用户 ID</td></tr>
+      <tr><td>兼容</td><td>移动端优先（>60% 流量）；证书文件在 Chrome/Safari/Edge/Firefox 双击可开</td></tr>
+      <tr><td>可访问性</td><td>键盘可操作、对比度达标、表单带 label</td></tr>
+      <tr><td>可维护</td><td>上链 worker 独立部署可重启续跑；批次与证明可重建</td></tr>
+    </table>
+  </section>
+
+  <!-- 13 -->
+  <section id="s13">
+    <div class="chap"><span class="idx">13</span><span class="dot"></span><span class="idx">埋点</span></div>
+    <h2>埋点与指标</h2>
+    <table>
+      <tr><th>事件</th><th>触发</th><th>关键属性</th></tr>
+      <tr><td><code>page_view</code></td><td>落地页访问</td><td>source, utm</td></tr>
+      <tr><td><code>seal_click</code></td><td>点「发布并上链」</td><td>type, visibility, has_file</td></tr>
+      <tr><td><code>seal_blocked</code></td><td>校验拦截</td><td>reason（缺标题/缺承诺/超限）</td></tr>
+      <tr><td><code>seal_submitted</code></td><td>提交成功</td><td>work_id, hash_prefix</td></tr>
+      <tr><td><code>review_result</code></td><td>审核结束</td><td>result, level, reason</td></tr>
+      <tr><td><code>anchor_broadcast</code></td><td>批次广播</td><td>batch_id, txid</td></tr>
+      <tr><td><code>anchor_confirmed</code></td><td>确认上链</td><td>work_id, block_height, latency_ms</td></tr>
+      <tr><td><code>cert_download</code></td><td>下载证书</td><td>work_id, version（回执/正式）, visibility</td></tr>
+      <tr><td><code>addr_copy</code> / <code>explorer_click</code></td><td>复制地址 / 点区块浏览器</td><td>work_id</td></tr>
+      <tr><td><code>plaza_view</code> / <code>pricing_view</code></td><td>看广场 / 看价格</td><td>—</td></tr>
+      <tr><td><code>checkout_start</code> / <code>pay_success</code></td><td>拉起支付 / 支付成功</td><td>plan, amount</td></tr>
+    </table>
+    <p>漏斗看三段：<strong>访问 → seal_click → seal_submitted → anchor_confirmed</strong>；<strong>seal_submitted → cert_download</strong>（价值感）；<strong>cert_download → pay_success</strong>（付费转化）。</p>
+  </section>
+
+  <!-- 14 -->
+  <section id="s14">
+    <div class="chap"><span class="idx">14</span><span class="dot"></span><span class="idx">风险</span></div>
+    <h2>风险与降级</h2>
+    <table>
+      <tr><th>风险</th><th>触发</th><th>应对</th></tr>
+      <tr><td>比特币网络拥堵/费率飙升</td><td>mempool 积压</td><td>批量 + 延长打包窗口；不阻塞发布（先给回执版证书）；必要时转 OTS 聚合</td></tr>
+      <tr><td>上链失败 / tx 丢失</td><td>广播未进块</td><td>自动重新广播或并入新批次；页面显示「重试中」；证明路径可替换</td></tr>
+      <tr><td>审核积压</td><td>流量高峰</td><td>机审先行放行低风险，人工只处理高风险；SLA 24h</td></tr>
+      <tr><td>违法/侵权内容</td><td>举报 / 巡查</td><td>先下架再核查；链上记录不删；账号分级处置</td></tr>
+      <tr><td>免费额度滥用</td><td>批量注册</td><td>手机号 + 实名 + 限频；机审拦截</td></tr>
+      <tr><td>证书被伪造</td><td>线下流传</td><td>证书本身只是展示，真相在链上：任何人可用 <code>/verify</code> 或区块浏览器核对 hash</td></tr>
+      <tr><td>字符/编码歧义导致指纹对不上</td><td>跨端</td><td>严格按第 06 章归一化规则；前后端哈希不一致直接拒收</td></tr>
+    </table>
+    <div class="ac">
+      <div class="ach">降级原则</div>
+      <ul>
+        <li>链不可用时：内容照收、页面照建、回执版证书照发，上链排队重试</li>
+        <li>审核系统不可用时：进入人工队列，不做「不审先上」</li>
+        <li>任何失败都给用户一句人话 + 一个下一步按钮</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 15 -->
+  <section id="s15">
+    <div class="chap"><span class="idx">15</span><span class="dot"></span><span class="idx">交付</span></div>
+    <h2>迭代路线与验收</h2>
+    <div class="road">
+      <div class="phase"><div class="ph">MVP · 约 3 周</div><h4>跑通闭环能收钱</h4><p>表单 + SHA-256（前后端双算）+ 自动建页 + 批量 Merkle 上链 + 回执/正式证书 + 机审+人工 + 免费1件 / 单次¥9.9。</p></div>
+      <div class="phase"><div class="ph">V1 · +4 周</div><h4>能持续赚钱</h4><p>实名、创作者/机构订阅、自定义 slug、举报与下架、/verify 验证页、证书打包、OTS 备选。</p></div>
+      <div class="phase"><div class="ph">V2 · 视需要</div><h4>变成基础设施</h4><p>开放 API + Webhook、作品集页、AI 双引擎一键存证、多链索引。</p></div>
+    </div>
+
+    <h3>MVP 验收（Given / When / Then）</h3>
+    <div class="ac">
+      <div class="ach">AC-01 发布与指纹</div>
+      <ul>
+        <li>Given 用户填好标题/署名/正文，When 点「发布并上链」，Then 浏览器算出 64 位 SHA-256 并展示，且与后端重算一致</li>
+        <li>Given 用户传文件，When 提交，Then 以文件原始字节计算指纹；纯文本标题无 ASCII 时 slug 自动为 <code>work-&lt;hash6&gt;</code></li>
+        <li>Given 缺标题/缺署名/缺承诺，When 点发布，Then 拦截并给出具体哪一项没填</li>
+      </ul>
+    </div>
+    <div class="ac">
+      <div class="ach">AC-02 审核与状态</div>
+      <ul>
+        <li>Given 内容命中敏感词，When 提交，Then 不进入上链队列，状态为 reviewing/rejected 并给出原因</li>
+        <li>Given 审核通过，When 进入队列，Then 页面显示「待上链」，状态机按 §04 单向推进</li>
+      </ul>
+    </div>
+    <div class="ac">
+      <div class="ach">AC-03 上链与证书</div>
+      <ul>
+        <li>Given 一批达到 100 件或已过 10 分钟，When worker 触发，Then 生成 Merkle 根并广播一笔 OP_RETURN 交易（payload = IPR1 + 32 字节 root）</li>
+        <li>Given 交易确认，When 状态变 anchored，Then 该批所有作品的 proof 可重算回 root 并与链上 payload 一致</li>
+        <li>Given 作品已 anchored，When 下载证书，Then 得到自包含 HTML，断网双击能打开，且不含任何脚本与外链资源</li>
+      </ul>
+    </div>
+    <div class="ac">
+      <div class="ach">AC-04 商业与治理</div>
+      <ul>
+        <li>Given 新用户，When 首次发布，Then 可免费 1 件；第二件起要求付费或订阅</li>
+        <li>Given 作者，When 申请下架，Then 公开页返回 410 下架页，链上记录与证书仍可验证</li>
+        <li>Given 第三方，When 调 <code>POST /verify</code> 传原文，Then 返回 found / anchored / block_height；篡改一个字后 hash_matches=false</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 附 -->
+  <section id="s16">
+    <div class="chap"><span class="idx">附</span><span class="dot"></span><span class="idx">词典</span></div>
+    <h2>术语词典</h2>
+    <div class="dict">
+      <div><b>发布即存证</b> <span>本产品名；点「发布」的同时完成建页、算指纹、锚定、发证书。</span></div>
+      <div><b>指纹</b> <span>内容算 SHA-256 得到的 64 位十六进制串；内容改一个字节，指纹全变。</span></div>
+      <div><b>锚定 / anchor</b> <span>把指纹（或 Merkle 根）写进比特币交易，获得公开可查的时间证明。</span></div>
+      <div><b>OP_RETURN</b> <span>比特币交易里用来存少量数据的输出脚本；本产品只用 36 字节（IPR1 + root）。</span></div>
+      <div><b>Merkle 根 / 证明路径</b> <span>批量的哈希汇总值；路径让每件作品都能独立算回根，无需披露其他作品。</span></div>
+      <div><b>回执版 / 正式版证书</b> <span>前者在排链/待确认时下载（有指纹无 txid）；后者在 anchored 后下载（含 txid/块高）。</span></div>
+      <div><b>公开 / 私密存证</b> <span>公开＝页面展示正文；私密＝正文不落库，只公开指纹与存在性。</span></div>
+      <div><b>下架（takedown）</b> <span>撤掉公开页展示；链上指纹与已发证书不受影响。</span></div>
+      <div><b>存证 ≠ 确权</b> <span>证明「何时已有此内容」，不认定版权归属，不替代登记/授权。</span></div>
+      <div><b>保留字</b> <span>禁止注册为二级域名的词（api/admin/www/verify…）。</span></div>
+    </div>
+
+    <div class="manifesto">
+      <h3>给开发的一句话</h3>
+      <p>你写的不是又一个发帖系统，是别人在纠纷时能拿出来的那块底牌。所以有三件事一毫米都不能让：<b>指纹算准了</b>、<b>链上真的写进去了</b>、<b>证书离了平台也验得了</b>。剩下都好商量。</p>
+      <p>还有一句：任何对外文案，都不许出现「确权」「官方认证」「包胜诉」这类词——我们卖的是「存在过」的证据，不是结果保证。</p>
+      <span class="sig">发布即存证 PRD v1.0 · ipr.red 商业化落地层 · 可直接开工</span>
+    </div>
+  </section>
+
+  <div class="end">
+    <p>革命不喊口号。<br>先把作品钉在人类的账本上。</p>
+    <div class="sub">ipr.red（运动）× 发布即存证（产品）× 共识存证协议 CEP（L1 底座）× 比特币（锚定层）</div>
+  </div>
+  <div class="foot">
+    发布即存证 PRD v1.0 · 上游依据：《共识存证协议 开源章程与标准框架》L1 存在性证明<br>
+    原型页：IPR.RED_发布即存证.html（可交互演示：真实 SHA-256、证书离线下载）
+  </div>
+</main>
+</div>
+</body>
+</html>
