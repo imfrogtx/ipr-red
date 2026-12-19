@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识产权革命 · 组织与分工规划</title>
+<style>
+  :root{
+    --red:#C0392B; --red-deep:#922B21; --red-soft:#FBE9E7; --red-line:#F5C6C0;
+    --blue:#1F5FA8; --blue-deep:#154678; --blue-soft:#E9F1FA; --blue-line:#BFD6EE;
+    --gray:#5F6368; --gray-soft:#F1EFE8; --gray-line:#D3D1C7;
+    --ink:#1C1C1C; --ink-2:#4A4A4A; --ink-3:#7B7B7B;
+    --paper:#FBFAF8; --card:#FFFFFF; --line:#E8E4DE; --gold:#B8860B;
+    --shadow:0 1px 3px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:230px 1fr;gap:56px}
+  nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:48px 0 40px;align-self:start}
+  nav .brand{font-size:13px;letter-spacing:.14em;color:var(--red);font-weight:700;margin-bottom:6px}
+  nav .brandsub{font-size:11px;color:var(--ink-3);margin-bottom:26px;letter-spacing:.05em}
+  nav a{display:block;font-size:13px;color:var(--ink-2);text-decoration:none;padding:6px 0 6px 12px;border-left:2px solid transparent;transition:.18s}
+  nav a:hover{color:var(--red);border-left-color:var(--red-line)}
+  nav a .n{color:var(--ink-3);font-size:11px;margin-right:8px;font-variant-numeric:tabular-nums}
+  nav .divider{height:1px;background:var(--line);margin:16px 0}
+  main{padding:56px 0 120px;min-width:0}
+  .cover{padding:36px 0 60px;border-bottom:3px solid var(--red);margin-bottom:20px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--red);border:1px solid var(--red-line);border-radius:20px;padding:5px 14px;margin-bottom:26px}
+  .cover h1{font-size:50px;line-height:1.2;letter-spacing:-.02em;font-weight:800;margin-bottom:8px}
+  .cover h1 em{font-style:normal;color:var(--red)}
+  .cover .en{font-size:14px;letter-spacing:.14em;color:var(--ink-3);margin-bottom:32px}
+  .thesis{font-size:19px;line-height:1.75;color:var(--ink);border-left:4px solid var(--red);padding:4px 0 4px 22px;max-width:780px}
+  .thesis strong{color:var(--red-deep)}
+  .meta{margin-top:34px;display:flex;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+  .meta b{color:var(--ink-2);font-weight:600}
+  section{padding:54px 0 8px;scroll-margin-top:20px}
+  .chap{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .chap .idx{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.1em}
+  .chap .dot{width:22px;height:2px;background:var(--red-line)}
+  h2{font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.01em}
+  h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:var(--ink)}
+  h3 .tag{font-size:11px;color:var(--red);font-weight:600;letter-spacing:.08em;display:block;margin-bottom:2px}
+  p{margin:12px 0;color:var(--ink-2)}
+  .lead{font-size:17px;color:var(--ink);line-height:1.8}
+  strong{color:var(--ink);font-weight:700}
+  .red{color:var(--red);font-weight:700}
+  .blue{color:var(--blue);font-weight:700}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:22px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+  .card .ic{font-size:12px;letter-spacing:.1em;font-weight:700;margin-bottom:10px}
+  .card.r .ic{color:var(--red)} .card.b .ic{color:var(--blue)} .card.g .ic{color:var(--gray)}
+  .card h4{font-size:16px;margin-bottom:8px;font-weight:700}
+  .card p{font-size:14px;line-height:1.7;margin:0}
+  .card.accent{background:var(--red-soft);border-color:var(--red-line)}
+  blockquote{margin:24px 0;padding:22px 26px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:0 10px 10px 0;font-size:17px;line-height:1.8;color:var(--ink)}
+  blockquote .src{display:block;font-size:12px;color:var(--ink-3);margin-top:10px}
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+  th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--red-soft);color:var(--red-deep);font-weight:700;font-size:13px;letter-spacing:.03em}
+  tr:last-child td{border-bottom:none}
+  td:first-child{font-weight:600;color:var(--ink)}
+  .layers{margin:26px 0}
+  .layer{border-radius:12px;padding:20px 24px;margin-bottom:12px;border:1px solid}
+  .layer.l1{background:var(--red-soft);border-color:var(--red-line)}
+  .layer.l2{background:var(--gray-soft);border-color:var(--gray-line)}
+  .layer.l3{background:var(--blue-soft);border-color:var(--blue-line)}
+  .layer .lh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  .layer .lh b{font-size:17px}
+  .layer.l1 .lh b{color:var(--red-deep)} .layer.l2 .lh b{color:var(--gray)} .layer.l3 .lh b{color:var(--blue-deep)}
+  .layer .lh span{font-size:12px;color:var(--ink-3)}
+  .layer p{font-size:14px;margin:4px 0}
+  .layer .chips{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:12px;padding:4px 11px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink-2)}
+  .flow{text-align:center;color:var(--ink-3);font-size:13px;margin:2px 0 14px}
+  .steps{counter-reset:step;margin:24px 0}
+  .step{position:relative;padding:0 0 22px 62px;counter-increment:step}
+  .step::before{content:counter(step);position:absolute;left:0;top:0;width:38px;height:38px;background:var(--red);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .step::after{content:"";position:absolute;left:18.5px;top:42px;bottom:2px;width:1px;background:var(--red-line)}
+  .step:last-child::after{display:none}
+  .step h4{font-size:16px;margin:6px 0 4px;font-weight:700}
+  .step p{font-size:14px;margin:0}
+  .caveat{background:#FFF9E6;border:1px solid #F0E0A8;border-radius:10px;padding:20px 24px;margin:22px 0}
+  .caveat .ch{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.06em;margin-bottom:8px}
+  .caveat p{font-size:14px;margin:6px 0;color:#6B5B1E}
+  .verdict{background:var(--ink);color:#fff;border-radius:12px;padding:26px 30px;margin:22px 0}
+  .verdict h4{color:#fff;font-size:17px;margin-bottom:10px}
+  .verdict p{color:rgba(255,255,255,.92);font-size:15px;margin:8px 0}
+  .end{padding:60px 0 0;text-align:center;border-top:3px solid var(--red);margin-top:60px}
+  .end p{font-size:22px;font-weight:700;color:var(--ink);line-height:1.7}
+  .end .sub{font-size:14px;color:var(--ink-3);font-weight:400;margin-top:16px}
+  .foot{text-align:center;font-size:12px;color:var(--ink-3);padding:40px 0 0;line-height:1.9}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--red-soft);padding:1px 6px;border-radius:4px;font-size:.92em;color:var(--red-deep)}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr;gap:0}nav{position:static;height:auto;padding:24px 0;border-bottom:1px solid var(--line);margin-bottom:10px}nav a{display:inline-block;margin-right:14px;border-left:none;border-bottom:2px solid transparent}.cover h1{font-size:38px}}
+  @media print{nav{display:none}.wrap{display:block;max-width:100%}main{padding:0}body{background:#fff}.card,table{box-shadow:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <div class="brand">知识产权革命</div>
+  <div class="brandsub">组织与分工规划</div>
+  <a href="#cover"><span class="n">00</span>卷首 · 核心判断</a>
+  <div class="divider"></div>
+  <a href="#c1"><span class="n">01</span>三层架构总览</a>
+  <a href="#c2"><span class="n">02</span>第一层 · 运动层</a>
+  <a href="#c3"><span class="n">03</span>第二层 · 开源层</a>
+  <a href="#c4"><span class="n">04</span>第三层 · 商业引擎</a>
+  <a href="#c5"><span class="n">05</span>解决"多一道"顾虑</a>
+  <a href="#c6"><span class="n">06</span>ipr.red 该做什么</a>
+  <a href="#c7"><span class="n">07</span>开源项目怎么发起</a>
+  <a href="#c8"><span class="n">08</span>AI 过渡阶段战略</a>
+  <a href="#c9"><span class="n">09</span>终极愿景 · 消灭制度</a>
+  <div class="divider"></div>
+  <a href="#end"><span class="n">终</span>结语</a>
+</nav>
+
+<main>
+
+<div class="cover" id="cover">
+  <span class="kicker">组织纲领 · 执行规划</span>
+  <h1>知识产权革命<em>组织与分工</em></h1>
+  <div class="en">THE REVOLUTION · ORGANIZATION & DIVISION OF LABOR</div>
+  <p class="thesis">
+    核心判断：<strong>分开，但做成三层——前台运动、公共开源、商业引擎</strong>。
+    ipr.red 是运动的旗帜与公共广场，天下必治是技术引擎；中间用一层<strong>中立开源技术底座</strong>衔接。
+    公众只在第一层活动，全程感知不到"背后还有一家公司"——既保住运动的公信力，又不埋没顶尖技术。
+  </p>
+  <div class="meta">
+    <span><b>运动层</b> &nbsp;ipr.red</span>
+    <span><b>技术引擎</b> &nbsp;天下必治 / 天下链</span>
+    <span><b>理念</b> &nbsp;若天下念治，则天下必治</span>
+    <span><b>远景</b> &nbsp;从 AI 过渡到消灭制度</span>
+  </div>
+</div>
+
+<!-- 01 -->
+<section id="c1">
+  <div class="chap"><span class="idx">CHAPTER 01</span><span class="dot"></span></div>
+  <h2>三层架构总览</h2>
+  <p class="lead">你要解决的矛盾是：运动需要"公共、中立、开放"的公信力，技术服务天然是"公司、商业、收费"的。硬合为一，运动会被质疑是营销；简单导流，又让用户多一道。三层架构同时化解两端。</p>
+  <div class="layers">
+    <div class="layer l1">
+      <div class="lh"><b>第一层 · 前台运动层 &nbsp;ipr.red</b><span>公众唯一感知的一层</span></div>
+      <p>理念、宣言、活动、传播、标准制定、开源发起。它定义"为什么做"和"按什么规则做"，是公共广场，不谈商业。</p>
+      <div class="chips"><span class="chip">宣言与活动</span><span class="chip">标准与共识规则</span><span class="chip">发起开源项目</span></div>
+    </div>
+    <div class="flow">↓ 定义标准与需求 · 向下委托技术</div>
+    <div class="layer l2">
+      <div class="lh"><b>第二层 · 公共开源层 &nbsp;中立技术底座</b><span>"不只是喊口号"的证据</span></div>
+      <p>开源协议、通用 SDK/API、技术规范。它是公共技术资产，谁都能用、都能完善；由天下必治贡献核心代码，但不属于某家公司。</p>
+      <div class="chips"><span class="chip">共识存证协议</span><span class="chip">通用 SDK / API</span><span class="chip">技术规范文档</span></div>
+    </div>
+    <div class="flow">↓ 参考实现 · 托管承载</div>
+    <div class="layer l3">
+      <div class="lh"><b>第三层 · 商业引擎层 &nbsp;天下必治</b><span>技术顶尖 · 已就绪</span></div>
+      <p>存证、验证、智能合约、天下链（第三代以人为本区块链）。它是运动的技术后盾与开源项目的主力贡献者，通过企业级服务实现商业价值。</p>
+      <div class="chips"><span class="chip">存证 / 验证服务</span><span class="chip">智能合约</span><span class="chip">天下链（第三代）</span></div>
+    </div>
+  </div>
+  <div class="verdict">
+    <h4>为什么这样分是对的</h4>
+    <p>① <strong>公信力</strong>：运动层中立开放，不绑公司，号召力不被"这是某家的生意"稀释。</p>
+    <p>② <strong>技术可见</strong>：开源层让运动"自身也有技术实现"，用数学与代码确保公信力，而不只是喊。</p>
+    <p>③ <strong>商业可持续</strong>：天下必治保留商业服务与天下链，技术投入有回报，反哺运动。</p>
+    <p>④ <strong>用户无感</strong>：公众在运动层一键存证，无感调用底层，看不到"另一家公司"。</p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="c2">
+  <div class="chap"><span class="idx">CHAPTER 02</span><span class="dot"></span></div>
+  <h2>第一层 · 运动层 ipr.red 的职责</h2>
+  <p class="lead">它管"道"，不管"术"。凡是凝聚共识、传播理念、制定规则的事，都归它。</p>
+  <table>
+    <tr><th>职能</th><th>具体内容</th><th>不做什么</th></tr>
+    <tr><td>理念传播</td><td>宣言、科普、案例、媒体稿，把"共识确权"讲给普通人听</td><td>不谈商业报价、不卖服务</td></tr>
+    <tr><td>活动组织</td><td>发布会、研讨会、存证挑战赛、标准共建会</td><td>不做产品发布</td></tr>
+    <tr><td>标准制定</td><td>牵头"共识存证标准"，定义数据格式、时间戳、见证规则</td><td>不写死技术实现</td></tr>
+    <tr><td>开源发起</td><td>发起并运营开源项目，号召社区共建</td><td>不独占代码版权</td></tr>
+    <tr><td>公共入口</td><td>提供一键存证/验证入口，作为公众接触点</td><td>不暴露底层服务商</td></tr>
+  </table>
+  <p>一句话：<strong>ipr.red 负责让更多人相信并参与这场运动，并定义这场运动按什么规则运行。</strong>它是"立道"的地方。</p>
+</section>
+
+<!-- 03 -->
+<section id="c3">
+  <div class="chap"><span class="idx">CHAPTER 03</span><span class="dot"></span></div>
+  <h2>第二层 · 公共开源层的职责</h2>
+  <p class="lead">这一层是你回答"技术内容有没有"的关键——它让运动既有理论，也有可验证、可共建的技术实体。</p>
+  <h3><span class="tag">3.1 · 为什么必须有一个开源层</span>它解决三个问题</h3>
+  <div class="cards">
+    <div class="card accent"><div class="ic">公信力</div><h4>证明不是空喊</h4><p>开源代码是"数学信用"最直观的证据——把代码摆出来，让任何人验证，权威来自可审计而非宣称。</p></div>
+    <div class="card r"><div class="ic">中立性</div><h4>不属于单一公司</h4><p>开源协议是公共资产，社区共有。它让技术底座脱离"天下必治一家"的标签，运动才能保持中立。</p></div>
+    <div class="card b"><div class="ic">共建性</div><h4>众人拾柴</h4><p>开源让天下开发者完善标准与实现，天下必治贡献核心、但不必独自承担全部。</p></div>
+  </div>
+  <h3><span class="tag">3.2 · 开源层放什么</span>最小可行内容</h3>
+  <table>
+    <tr><th>组件</th><th>作用</th><th>由谁主导</th></tr>
+    <tr><td>共识存证协议规范</td><td>定义哈希、时间戳、见证、存证格式的标准</td><td>ipr.red 牵头，社区共建</td></tr>
+    <tr><td>通用 SDK（多语言）</td><td>让任何网站都能接入存证/验证能力</td><td>开源社区 + 天下必治</td></tr>
+    <tr><td>验证工具</td><td>输入哈希即可查真伪，给普通人用的轻量工具</td><td>开源社区</td></tr>
+    <tr><td>参考实现</td><td>一份可运行的标准实现，证明协议可行</td><td>天下必治贡献</td></tr>
+  </table>
+</section>
+
+<!-- 04 -->
+<section id="c4">
+  <div class="chap"><span class="idx">CHAPTER 04</span><span class="dot"></span></div>
+  <h2>第三层 · 商业引擎 天下必治的职责</h2>
+  <p class="lead">它管"术"，不管"道"。往台前站会影响运动的中立性，退到引擎位置反而让它更强大。</p>
+  <h3><span class="tag">4.1 · 它的定位</span>台后的技术后盾</h3>
+  <p>天下必治已有的能力——存证、验证、智能合约、为 shao.red / PINPAI.ME / 39272612 接好的 API、正在开发的天下链——都是运动的<strong>硬支撑</strong>。它的正确姿势是：</p>
+  <div class="cards">
+    <div class="card b"><div class="ic">能力供给</div><h4>做开源主力贡献者</h4><p>把成熟实现贡献给开源层，确立技术标准的话语权——谁写核心代码，谁定义事实标准。</p></div>
+    <div class="card b"><div class="ic">商业承接</div><h4>做企业级服务方</h4><p>开源协议免费，企业级托管、高可用、定制、天下链服务收费。运动带来流量，商业完成转化。</p></div>
+    <div class="card b"><div class="ic">隐形承载</div><h4>做无感后端</h4><p>ipr.red 入口的每次存证，背后调天下必治的 API，但对用户呈现的是运动的品牌。</p></div>
+  </div>
+  <h3><span class="tag">4.2 · 天下链的角色</span>第三代区块链的长期卡位</h3>
+  <p>天下链（以人为本的第三代区块链）是天下必治的护城河，也是整个体系未来从"存证"走向"共识确权 + 智能合约自动执行"的技术底座。它留在商业层持续开发，成熟度随运动推进而兑现——<strong>运动造势，技术收获</strong>。</p>
+</section>
+
+<!-- 05 -->
+<section id="c5">
+  <div class="chap"><span class="idx">CHAPTER 05</span><span class="dot"></span></div>
+  <h2>化解"多接受一道"的顾虑</h2>
+  <p class="lead">你最担心的这一点，恰恰是三层架构最擅长解决的。关键在于：技术调用链要长，但用户感知链要短。</p>
+  <div class="verdict">
+    <h4>原则：技术上是三层，用户眼里只有一层</h4>
+    <p><strong>① 品牌统一</strong>：存证入口、验证结果、回执，全部打 ipr.red 的标识，不出现"天下必治"字样。用户以为这就是 ipr.red 自己的功能。</p>
+    <p><strong>② 白标 API</strong>：天下必治对运动层提供白标接口（white-label），接口层对用户隐藏。</p>
+    <p><strong>③ 一次点击</strong>：用户点"存证"，后台完成"运动层→开源协议→天下必治"的调用，前台只看到成功回执，步骤为零感知。</p>
+    <p><strong>④ 需要时再露面</strong>：只有用户主动追问"技术谁做的"、或需要企业级服务时，才自然引出天下必治与天下链——那时它是"运动的官方技术伙伴"，而非"藏在背后的另一家公司"。</p>
+  </div>
+  <div class="caveat">
+    <div class="ch">◆ 一个诚实提醒</div>
+    <p>完全隐藏技术来源有伦理边界。开源层的存在本身就是透明背书——代码开源、协议公开，任何人可查到实现方。所以正确做法是<strong>"品牌不喧宾夺主，但技术上经得起查"</strong>：既不把公司招牌怼到用户脸上，也不刻意隐瞒到让人觉得有猫腻。这种"透明但不张扬"，反而最可信。</p>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="c6">
+  <div class="chap"><span class="idx">CHAPTER 06</span><span class="dot"></span></div>
+  <h2>ipr.red 该做什么：技术与活动清单</h2>
+  <p class="lead">回答你"ipr.red 要不要技术内容"的直接问题：要，但只做"通用、公共、轻量"的部分，重技术留给下层。</p>
+  <h3><span class="tag">6.1 · ipr.red 站内该有的技术内容</span></h3>
+  <div class="cards">
+    <div class="card r"><div class="ic">必备</div><h4>一键存证入口</h4><p>公众可直接上传/输入内容完成存证，页面品牌是 ipr.red，后台无感调用底层。</p></div>
+    <div class="card r"><div class="ic">必备</div><h4>公开验证工具</h4><p>输入哈希或凭证即可查真伪、看时间戳。这是"数学信用"最直观的 Demonstration。</p></div>
+    <div class="card r"><div class="ic">必备</div><h4>技术白皮书（大众版）</h4><p>用普通人看得懂的话讲清"为什么链上存证不可抵赖"，附司法认可的案例锚点。</p></div>
+  </div>
+  <h3><span class="tag">6.2 · 活动与标准</span>让运动"动"起来</h3>
+  <table>
+    <tr><th>类别</th><th>具体动作</th><th>目的</th></tr>
+    <tr><td>发起活动</td><td>宣言发布、共识存证挑战赛、AI+IP 研讨会、标准共建会</td><td>制造声量、凝聚参与者</td></tr>
+    <tr><td>制定标准</td><td>《共识存证标准》：数据格式、时间戳规范、见证规则、验证协议</td><td>掌握规则定义权</td></tr>
+    <tr><td>开源运营</td><td>发起开源项目、维护社区、组织贡献者</td><td>让技术被共建、被看见</td></tr>
+    <tr><td>案例沉淀</td><td>收录成功存证/维权案例，形成可引用的实证</td><td>证明运动有实际产出</td></tr>
+  </table>
+</section>
+
+<!-- 07 -->
+<section id="c7">
+  <div class="chap"><span class="idx">CHAPTER 07</span><span class="dot"></span></div>
+  <h2>开源项目怎么发起</h2>
+  <p class="lead">开源是这套架构的枢纽——它既让运动显得"有技术",又不把商业公司绑上台前。四步发起：</p>
+  <div class="steps">
+    <div class="step"><h4>定名与定位</h4><p>给开源项目一个中立的名字（如"共识存证协议 / Consensus Attestation Protocol"），明确定位为公共技术底座，挂靠 ipr.red 运动，而非某公司产品。</p></div>
+    <div class="step"><h4>先开源协议规范</h4><p>第一批开源的是<strong>规范文档</strong>（规范先行），把数据格式、时间戳、见证、验证规则公开，邀请社区讨论共建——先立标准，再谈代码。</p></div>
+    <div class="step"><h4>天下必治贡献参考实现</h4><p>天下必治把已成熟的实现开源为"参考实现"，确立技术话语权。开源协议 + 参考实现，项目即可运行。</p></div>
+    <div class="step"><h4>社区化运营</h4><p>设治理规则、贡献指南、贡献者名录；用存证挑战赛等活动激励共建。让项目从"你发起"变成"大家拥有"。</p></div>
+  </div>
+  <blockquote>
+    开源项目的价值不只在于代码，更在于它让世界看到：<strong>这场运动不是空喊，它有自己的技术标准、自己的实现、自己的社区。</strong>这就是你要的"通过技术手段确保权威性"。
+  </blockquote>
+</section>
+
+<!-- 08 -->
+<section id="c8">
+  <div class="chap"><span class="idx">CHAPTER 08</span><span class="dot"></span></div>
+  <h2>AI 过渡阶段战略</h2>
+  <p class="lead">你新补充的这一层极其关键——它给运动装上了"现实的紧迫性"。AI 让现行制度显得原始，这是动员公众最有力的理由。</p>
+  <h3><span class="tag">8.1 · 过渡阶段的双重必要性</span></h3>
+  <div class="cards">
+    <div class="card accent"><div class="ic">必要性一 · 审查</div><h4>AI 审查远超人工</h4><p>AI 学过全人类的知识产权文献，判断更准、效率极高；现行审查人员与之相比效率低下。把审查交给 AI，是过渡阶段最迫切的诉求。</p></div>
+    <div class="card accent"><div class="ic">必要性二 · 创造</div><h4>AI 辅助创新</h4><p>AI 不仅会审查，还能帮实际做事的人创新、辅助生成专利方案。创造与确权的效率同步跃升，旧制度成为明显瓶颈。</p></div>
+  </div>
+  <h3><span class="tag">8.2 · 运动怎么利用这一点</span></h3>
+  <table>
+    <tr><th>动作</th><th>要点</th></tr>
+    <tr><td>叙事升级</td><td>把"制度太慢"升级为"AI 时代旧制度已原始到必须被替换"——用代际落差制造传播爆点</td></tr>
+    <tr><td>AI + 存证结合</td><td>运动主张：AI 辅助创造 + 链上即时存证，形成"创造即确权"的高效闭环，绕开旧审查</td></tr>
+    <tr><td>开放接口给 AI</td><td>开源 SDK 要让 AI Agent 能直接调用存证/验证——顺应"AI 代理自动注册、配置 DNS"的趋势</td></tr>
+    <tr><td>标准立 AI</td><td>在共识存证标准中，加入"AI 生成内容如何确权"的规则，抢占新议题定义权</td></tr>
+  </table>
+  <p>这一阶段，运动的口号是<strong>"让 AI 审查，让共识确权"</strong>——用 AI 的高效倒逼旧制度改革，用共识存证提供现实替代路径。</p>
+</section>
+
+<!-- 09 -->
+<section id="c9">
+  <div class="chap"><span class="idx">CHAPTER 09</span><span class="dot"></span></div>
+  <h2>终极愿景 · 消灭知识产权制度</h2>
+  <p class="lead">这是你理念里最激进、也最需要审慎表达的一层。它必须写进 ipr.red 的长期规划，但表达上有讲究。</p>
+  <h3><span class="tag">9.1 · 三步走的时间轴</span></h3>
+  <div class="steps">
+    <div class="step"><h4>当下 · 过渡阶段</h4><p>承认现行制度仍在，用 AI 提效 + 共识存证补位。运动诉求是"改革"：让审查交给 AI，让确权有共识通道。此阶段要务实，避免与现行法律正面冲突。</p></div>
+    <div class="step"><h4>中期 · 制度淡化</h4><p>当共识确权成为主流、AI 让创造极大丰裕，知识的"稀缺性"前提被削弱，专有权的必要性下降。运动推动知识产权从"强制专有"走向"共识共享"。</p></div>
+    <div class="step"><h4>远景 · 制度消亡</h4><p>连"知识产权"这四个字都成为历史——创造回归公共，贡献由共识记录，价值由数学信用与智能合约自动分配。这是"若天下念治，则天下必治"的终极图景：无需强制，自成秩序。</p></div>
+  </div>
+  <div class="caveat">
+    <div class="ch">◆ 表达策略：激进愿景，稳健措辞</div>
+    <p>"消灭知识产权制度"作为理念内核和长期方向写进宣言与长期规划，是完全可以的——它正是革命性的体现。但在<strong>对外传播和过渡阶段</strong>，措辞建议用"超越知识产权""让知识产权回归公共""从专有走向共识"这类递进表达，避免"消灭"二字被解读为煽动或直接对抗现行法律，给运动招来不必要的合规压力。</p>
+    <p>对内（共同体、开发者）讲终极愿景，对公众讲过渡诉求——<strong>两套话语，一个方向</strong>。</p>
+  </div>
+</section>
+
+<div class="end" id="end">
+  <p>运动在前，技术在后，开源居中。<br>各司其职，又一体向前。</p>
+  <div class="sub">若天下念治，则天下必治 · ipr.red × 天下必治 × 天下链</div>
+</div>
+
+<div class="foot">
+  知识产权革命 · 组织与分工规划<br>
+  配套文档：《知识产权革命体系》《域名革命体系》
+</div>
+
+</main>
+</div>
+</body>
+</html>

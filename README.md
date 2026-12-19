@@ -4,6 +4,8 @@
 >
 > 共识存证协议（CEP, Consensus Evidence Protocol）的开放参考实现、接口契约与公开文档。
 
+**在线站点**：[https://ipr.red](https://ipr.red) ｜ **开源仓库**：[github.com/imfrogtx/ipr-red](https://github.com/imfrogtx/ipr-red)
+
 **一句话**：作品提交 → 客户端/服务端双算 SHA-256 → 审核 → 批量 Merkle 根写入 Bitcoin（`OP_RETURN`）→ 生成可离线保存的证书 → 任何人可独立验证。**平台不在了，存证还在。**
 
 本仓库是 IPR.RED「发布即存证」的开源底座：一份可执行的 OpenAPI 3.0.3 契约、一个零依赖本地 mock、一套 29 份样例数据的 fixtures、Postman 集合与三语调用示例。上链网关、自动建页、支付等商业实现不在此仓库，但契约、样例与验算方式全部公开——**先有公共协议，后有商业实现**。
@@ -34,6 +36,10 @@
 | [`docs/cep-charter-and-standard-v0.1.html`](docs/cep-charter-and-standard-v0.1.html) | **共识存证协议 · 开源章程与标准框架（草案 v0.1）**：数据模型、关键过程、治理与确权语义 |
 | [`docs/manifesto-ipr-revolution.html`](docs/manifesto-ipr-revolution.html) | 背景思想：《知识产权革命 · 完整体系》——为什么要把「权威授予」改成「共识 + 数学信用」 |
 | [`docs/manifesto-domain-revolution.html`](docs/manifesto-domain-revolution.html) | 姊妹运动：《域名革命 · 完整体系》（`dnr.pub`）——多后缀平权 |
+| [`docs/org-and-division.html`](docs/org-and-division.html) | **组织与分工规划**：ipr.red（运动层）/ 共识存证协议（公共开源层）/ 天下必治 `tianxia.biz`（商业引擎）三层架构与角色分工 |
+| [`docs/prd-ai-dual-engine.html`](docs/prd-ai-dual-engine.html) | **AI 双引擎 PRD**：创作体检（自查 / 风险提示）+ 点子陪练（追问补全 / 方向启发），含 RAG、输出 schema、护栏与熔断 |
+| [`prompts.yaml`](prompts.yaml) | **AI 双引擎 System Prompt 配置**：两套 prompt、禁用词、注入规则、免责声明，可直接加载 |
+| [`docs/logo-proposals.html`](docs/logo-proposals.html) | **IPR.RED 标志设计稿（16 款）**：字母标 / 印章标 / 对称 R / 翻转 R 等方案与选型记录（图片在 `docs/generated-images/`） |
 
 > HTML 文档均可直接用浏览器打开、离线保存或打印为 PDF。
 
@@ -68,6 +74,7 @@ IPR_BASE_URL=https://api.ipr.red/v1 IPR_TOKEN=xxx node examples/quickstart.mjs
 ```text
 .
 ├── openapi.yaml                 OpenAPI 3.0.3 契约（12 paths / 13 operations / 28 schemas）
+├── prompts.yaml                 AI 双引擎 System Prompt 配置（创作体检 + 点子陪练）
 ├── mock-server.js               零依赖本地 Mock Server（仅监听 127.0.0.1）
 ├── fixtures/                    样例数据：18 份业务响应 + 11 份错误响应 + routes.json + certificate.html
 │   ├── routes.json              路由与场景清单（mock 的唯一配置来源）
@@ -80,6 +87,8 @@ IPR_BASE_URL=https://api.ipr.red/v1 IPR_TOKEN=xxx node examples/quickstart.mjs
 │   └── ipr-red-local-mock.postman_environment.json        配套环境
 ├── tools/build-postman.mjs      集合生成器（改完 fixtures 一键重生成）
 ├── docs/                        公开文档（见上方文档地图）
+│   ├── generated-images/        Logo 设计稿原图（16 张）
+│   └── ...
 ├── LICENSE                      Apache-2.0（代码与接口契约）
 └── LICENSE-DOCS                 CC BY-SA 4.0（文档与样例）
 ```
