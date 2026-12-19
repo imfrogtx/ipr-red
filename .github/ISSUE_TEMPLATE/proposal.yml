@@ -1,0 +1,25 @@
+name: 功能 / 契约变更建议
+description: 提议新增接口、字段、错误码或文档改进（涉及契约变更请先开 Issue）
+title: "[proposal] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: 动机与场景
+      description: 解决什么问题？谁受益？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 涉及哪些路径 / schema / 状态机变化？是否有兼容性影响？
+    validations:
+      required: true
+  - type: checkboxes
+    id: sync
+    attributes:
+      label: 同步清单
+      options:
+        - label: 我已了解接口改动需同步 openapi.yaml / fixtures / docs（见 CONTRIBUTING）

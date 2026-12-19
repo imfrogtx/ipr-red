@@ -57,13 +57,25 @@ try {
   const html = await client.getCertificateHtml(workId);
   log('07 离线证书', { filename: html.filename, contentType: html.contentType, bytes: Buffer.byteLength(html.html) });
 
-  // 08 下架（演示：真实环境会撤下公开页，请谨慎调用）
+  // 09 公开页（免登录；真实环境必须在下架前访问，下架后返回 410）
+  const pub = await client.getPublicWork(created.slug);
+  log('09 公开页（下架前）', { title: pub.title, anchored: pub.anchored, block_height: pub.anchor && pub.anchor.block_height });
+
+  // 08 下架（真实环境会撤下公开页，请谨慎调用）
   const taken = await client.takedownWork(workId, '演示：本人决定不再公开展示');
   log('08 已下架', taken);
 
-  // 09 公开页（免登录）
-  const pub = await client.getPublicWork(created.slug);
-  log('09 公开页', { title: pub.title, anchored: pub.anchored, block_height: pub.anchor && pub.anchor.block_height });
+  // 08→09 下架后再访问公开页：规格要求返回 410；无状态 mock 仍返回 200
+  try {
+    const stillThere = await client.getPublicWork(created.slug);
+    log('09 下架后再访问（无状态 mock 仍为 200，真实环境应为 410）', { title: stillThere.title });
+  } catch (err) {
+    if (err instanceof IprError && (err.status === 410 || err.code === 'NOT_FOUND')) {
+      log('09 下架后再访问', `已返回 ${err.status}（符合规格：公开页 410）`);
+    } else {
+      throw err;
+    }
+  }
 
   // 10 独立验证（传原文 / 指纹 / 证书号三选一）
   const verified = await client.verify({ content: '权利不是被授予的，而是被见证的。……' });

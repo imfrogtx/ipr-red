@@ -22,8 +22,12 @@ info:
 
     **配套文件**：`fixtures/` 为示例数据（与本文档示例一致），`mock-server.js` 可零依赖启动本地
     mock 服务（默认 `http://127.0.0.1:8787/v1`，用 `?scenario=` 或 `X-Mock-Scenario` 切换场景），
-    `IPR.RED_发布即存证.postman_collection.json` 为 Postman 调用集合，
-    `IPR.RED_API调用示例.html` 为 13 个接口的 cURL / JavaScript / Python 调用示例。
+    `postman/ipr-red-publish-to-prove.postman_collection.json` 为 Postman 调用集合，
+    `docs/api-examples.md` / `docs/api-examples.html` 为 13 个接口的 cURL / JavaScript / Python 调用示例。
+
+    **运行状态（2026-12-19）**：`api.ipr.red` 尚未公开上线；本契约与 `mock-server.js` 是公开的参考实现。
+    网站 `/publish` 与演示证书为前端原型（指纹为真实 SHA-256，上链数据为模拟）；
+    `https://ipr.red/verify` 为本地离线验算页，在线证书号查询待 API 上线后启用。
 servers:
   - url: https://api.ipr.red/v1
     description: 生产环境
@@ -137,6 +141,8 @@ paths:
           $ref: "#/components/responses/Unprocessable"
         "429":
           $ref: "#/components/responses/RateLimited"
+        "503":
+          $ref: "#/components/responses/ChainUnavailable"
     get:
       tags: [作品]
       operationId: listWorks
@@ -343,7 +349,12 @@ paths:
       tags: [验证]
       operationId: verify
       summary: 独立验证
-      description: 传内容、指纹或证书号三者之一，返回链上核验结果。内部先对内容计算 SHA-256，再与存证记录比对。
+      description: |
+        传内容、指纹或证书号三者之一，返回链上核验结果。内部先对内容计算 SHA-256，再与存证记录比对。
+
+        **内容归一化规则（与 `POST /works` 计算指纹时必须完全一致）**：
+        文本按 UTF-8 编码，仅做 `\r\n` → `\n` 换行归一化；**不 trim、不增删空白、不改写标点**。
+        文件按原始字节计算。若客户端提交与校验使用了不同归一化规则，可能出现 `hash_matches=false` 的假阴性。
       security: []
       requestBody:
         required: true
@@ -554,6 +565,22 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
+    ChainUnavailable:
+      description: 上链通道暂不可用（CHAIN_UNAVAILABLE）；已受理内容保留在队列，客户端可稍后重试或继续轮询
+      headers:
+        Retry-After:
+          description: 建议重试等待秒数
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error:
+              code: "CHAIN_UNAVAILABLE"
+              message: "比特币广播通道暂不可用，已进入重试队列"
+              request_id: "req_chain_503"
   schemas:
     WorkType:
       type: string
@@ -790,6 +817,57 @@ components:
           type: string
           format: date-time
           nullable: true
+    WorkSummary:
+      type: object
+      description: 列表项精简视图：不含 content_text 正文，正文只在 GET /works/{id} 返回
+      required: [id, title, author, type, visibility, status, hash, created_at]
+      properties:
+        id:
+          type: string
+          example: "w_7f3a91c2"
+        title:
+          type: string
+        author:
+          type: string
+        type:
+          $ref: "#/components/schemas/WorkType"
+        visibility:
+          $ref: "#/components/schemas/Visibility"
+        status:
+          $ref: "#/components/schemas/WorkStatus"
+        slug:
+          type: string
+        addr:
+          type: string
+          example: "work-8f3a91.ipr.red"
+        page_url:
+          type: string
+          format: uri
+          example: "https://work-8f3a91.ipr.red"
+        hash:
+          type: string
+        size_bytes:
+          type: integer
+          nullable: true
+        cert_no:
+          type: string
+          nullable: true
+          example: "IPR-20261219-8F3A9C21"
+        review:
+          $ref: "#/components/schemas/ReviewInfo"
+        anchor:
+          $ref: "#/components/schemas/AnchorInfo"
+        created_at:
+          type: string
+          format: date-time
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+        takedown_at:
+          type: string
+          format: date-time
+          nullable: true
     WorkList:
       type: object
       required: [items, page, page_size, total]
@@ -797,7 +875,7 @@ components:
         items:
           type: array
           items:
-            $ref: "#/components/schemas/WorkDetail"
+            $ref: "#/components/schemas/WorkSummary"
         page:
           type: integer
           example: 1
@@ -979,7 +1057,7 @@ components:
       properties:
         content:
           type: string
-          description: 原文内容（服务端计算 UTF-8 字节的 SHA-256）
+          description: 原文内容（服务端按 UTF-8、仅 `\r\n`→`\n` 归一化后计算 SHA-256；不 trim、不改写）
         hash:
           type: string
           pattern: "^[0-9a-f]{64}$"

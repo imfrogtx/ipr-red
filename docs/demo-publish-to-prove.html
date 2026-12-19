@@ -641,7 +641,7 @@ function certHtml(d){
     ? '<div class="lockbox">此作品为私密存证：仅指纹已上链，正文不公开。</div>'
     : '<div class="bodybox">'+esc(d.publicText).replace(/\n/g,'<br>')+'</div>';
   const e=esc;
-  return '<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="UTF-8"><title>IPR.RED 存证证书 · '+e(d.title)+'</title>'
+  return '<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="UTF-8"><title>IPR.RED 存证证书（演示样本）· '+e(d.title)+'</title>'
   +'<style>'
   +'*{box-sizing:border-box;margin:0;padding:0}'
   +'body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#FBFAF8;color:#1C1C1C;line-height:1.7;padding:40px 16px}'
@@ -661,12 +661,14 @@ function certHtml(d){
   +'.verify{background:#FFF9E6;border:1px solid #F0E0A8;border-radius:10px;padding:16px 18px;font-size:13px;color:#6B5B1E;margin-bottom:14px}'
   +'.verify h3{font-size:14px;margin-bottom:6px;color:#6B5B1E}'
   +'.verify ol{padding-left:20px}.verify li{margin:4px 0}'
+  +'.demo{background:#FFF4E5;border:2px dashed #D9822B;color:#8A4B00;border-radius:10px;padding:10px 14px;font-size:12.5px;font-weight:700;line-height:1.6;margin-bottom:14px;text-align:center}'
   +'.foot{font-size:12px;color:#7B7B7B;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}'
   +'a{color:#C0392B;word-break:break-all}'
   +'@media print{body{background:#fff;padding:0}.cert{box-shadow:none}}'
   +'</style></head><body><div class="cert">'
+  +'<div class="demo">原型演示样本 · 上链数据为模拟 · 交易号与区块高度为随机生成，非真实比特币交易，不可在区块浏览器查询</div>'
   +'<div class="top"><div class="seal"><b>IP<span class="flip">R</span></b><span>· 存 证 ·</span></div><div>'
-  +'<div class="tag">IPR.RED · 存证证书 · CERTIFICATE OF EXISTENCE</div>'
+  +'<div class="tag">IPR.RED · 存证证书（演示样本）· CERTIFICATE OF EXISTENCE</div>'
   +'<h1>'+e(d.title)+'</h1>'
   +'<div class="meta">署名 '+e(d.author)+' · '+e(d.type)+' · '+e(d.time)+'</div></div></div>'
   +'<dl>'
@@ -681,10 +683,10 @@ function certHtml(d){
   +'<div class="verify"><h3>这枚证书怎么验（离线也行）</h3><ol>'
   +'<li>用任意 SHA-256 工具对上面的正文重新计算，得到 64 位十六进制指纹。</li>'
   +'<li>与证书里的「内容指纹」逐字比对：一致 → 内容没有被改动过。</li>'
-  +'<li>打开区块浏览器搜索「比特币交易」号：链上出现且时间吻合 → 证明那一刻内容已存在。</li>'
+  +'<li>打开区块浏览器搜索「比特币交易」号：链上出现且时间吻合 → 证明那一刻内容已存在（演示样本的交易号为随机生成，查不到；以真实服务签发的证书为准）。</li>'
   +'<li>本文件是自包含的：断网、换电脑、换十年，双击就能打开；不需要登录任何平台。</li>'
   +'</ol></div>'
-  +'<div class="foot"><span>IPR.RED · 发布即存证 · 知识产权革命</span><span>区块浏览器：<a href="https://mempool.space/">mempool.space</a></span></div>'
+  +'<div class="foot"><span>IPR.RED · 发布即存证 · 知识产权革命</span><span>演示样本 · 非真实链上交易</span></div>'
   +'</div></body></html>';
 }
 
@@ -699,7 +701,7 @@ function downloadCert(){
   a.click();
   a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
-  toast('证书已下载：双击即可打开，离线也能验');
+  toast('演示证书已下载（样本：上链数据为模拟，指纹为真实 SHA-256）');
 }
 
 function resetForm(){

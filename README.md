@@ -10,6 +10,8 @@
 
 本仓库是 IPR.RED「发布即存证」的开源底座：一份可执行的 OpenAPI 3.0.3 契约、一个零依赖本地 mock、一套 29 份样例数据的 fixtures、Postman 集合与三语调用示例。上链网关、自动建页、支付等商业实现不在此仓库，但契约、样例与验算方式全部公开——**先有公共协议，后有商业实现**。
 
+> **当前状态（2026-12-19）**：`api.ipr.red` 与 `*.ipr.red` 二级域名尚未公开上线；网站 `/publish` 与演示证书为**前端原型**（指纹为真实 SHA-256，上链数据为模拟），已加「演示样本」标识。本仓库的 mock + fixtures 是当前可运行的参考实现。`https://ipr.red/verify` 提供本地离线 SHA-256 验算（在线查询待后端上线）。
+
 ---
 
 ## 它做什么 / 不做什么
@@ -21,7 +23,7 @@
 | 撤回 | 作者可下架公开页（`410`） | ❌ 链上指纹不可删除——「撤回的是展示，撤不回的是存在过」 |
 | 平台 | 离线证书自包含，断网/换电脑可双击打开 | ❌ 不依赖本仓库任何服务存活才能验证 |
 
-> 完整立法/合规边界见 [`docs/prd-publish-to-proof.html`](docs/prd-publish-to-proof.html) 第 07 章与 [`docs/cep-charter-and-standard-v0.1.html`](docs/cep-charter-and-standard-v0.1.html) 第 11 章。
+> 完整立法/合规边界见 [`docs/prd-publish-to-prove.html`](docs/prd-publish-to-prove.html) 第 07 章与 [`docs/cep-charter-and-standard-v0.1.html`](docs/cep-charter-and-standard-v0.1.html) 第 11 章。
 
 ---
 
@@ -31,9 +33,9 @@
 |---|---|
 | [`docs/api-examples.md`](docs/api-examples.md) | **13 个接口调用示例**（cURL / JavaScript / Python + 错误码 + 端到端链路） |
 | [`docs/api-examples.html`](docs/api-examples.html) | 同上 HTML 版（三语切换、一键复制） |
-| [`docs/prd-publish-to-proof.html`](docs/prd-publish-to-proof.html) | **产品需求文档（PRD）**：状态机、上链流程、审核与合规、离线证书、定价逻辑、数据模型、接口清单、验收标准 |
+| [`docs/prd-publish-to-prove.html`](docs/prd-publish-to-prove.html) | **产品需求文档（PRD）**：状态机、上链流程、审核与合规、离线证书、定价逻辑、数据模型、接口清单、验收标准 |
 | [`docs/prd-pricing.html`](docs/prd-pricing.html) | **收费方案 PRD**：四档套餐（¥0 / ¥9.9 / ¥99 / ¥999）、额度扣减、订单支付状态机、订阅生命周期、合规文案红线、埋点指标与验收标准 |
-| [`docs/demo-publish-to-proof.html`](docs/demo-publish-to-proof.html) | **功能原型（Demo）**：浏览器内真实计算 SHA-256、生成证书卡、下载离线证书（上链为演示） |
+| [`docs/demo-publish-to-prove.html`](docs/demo-publish-to-prove.html) | **功能原型（Demo）**：浏览器内真实计算 SHA-256、生成证书卡、下载离线证书（上链为演示） |
 | [`docs/cep-charter-and-standard-v0.1.html`](docs/cep-charter-and-standard-v0.1.html) | **共识存证协议 · 开源章程与标准框架（草案 v0.1）**：数据模型、关键过程、治理与确权语义 |
 | [`docs/manifesto-ipr-revolution.html`](docs/manifesto-ipr-revolution.html) | 背景思想：《知识产权革命 · 完整体系》——为什么要把「权威授予」改成「共识 + 数学信用」 |
 | [`docs/manifesto-domain-revolution.html`](docs/manifesto-domain-revolution.html) | 姊妹运动：《域名革命 · 完整体系》（`dnr.pub`）——多后缀平权 |
@@ -74,7 +76,7 @@ IPR_BASE_URL=https://api.ipr.red/v1 IPR_TOKEN=xxx node examples/quickstart.mjs
 
 ```text
 .
-├── openapi.yaml                 OpenAPI 3.0.3 契约（12 paths / 13 operations / 28 schemas）
+├── openapi.yaml                 OpenAPI 3.0.3 契约（12 paths / 13 operations / 29 schemas）
 ├── prompts.yaml                 AI 双引擎 System Prompt 配置（创作体检 + 点子陪练）
 ├── mock-server.js               零依赖本地 Mock Server（仅监听 127.0.0.1）
 ├── fixtures/                    样例数据：18 份业务响应 + 11 份错误响应 + routes.json + certificate.html
@@ -87,6 +89,12 @@ IPR_BASE_URL=https://api.ipr.red/v1 IPR_TOKEN=xxx node examples/quickstart.mjs
 │   ├── ipr-red-publish-to-prove.postman_collection.json   Collection v2.1
 │   └── ipr-red-local-mock.postman_environment.json        配套环境
 ├── tools/build-postman.mjs      集合生成器（改完 fixtures 一键重生成）
+├── tools/check-links.mjs        文档坏链检查（零依赖）
+├── tools/validate_openapi.py    OpenAPI / fixtures 校验（CI 用）
+├── test/smoke.test.mjs          冒烟测试（node:test，零依赖）
+├── package.json                 npm scripts（mock / test / check / check:links）
+├── .github/workflows/ci.yml     CI：语法检查 + 测试 + 坏链 + OpenAPI + newman
+├── CODE_OF_CONDUCT.md / SECURITY.md / CONTRIBUTING.md
 ├── docs/                        公开文档（见上方文档地图）
 │   ├── generated-images/        Logo 设计稿原图（16 张）
 │   └── ...
@@ -227,23 +235,21 @@ node tools/build-postman.mjs
 ## 自检清单
 
 ```bash
-# ① JS 语法
-node --check mock-server.js && node --check examples/ipr-client.mjs && node --check examples/quickstart.mjs
+# ① 语法检查 + 冒烟测试 + 文档坏链（零依赖，需 Node 18+）
+npm run check
+npm test                # mock 畸形 URL 400 不崩溃 / quickstart 端到端 / fixtures 完整性
+npm run check:links
 
-# ② 端到端（mock 在跑的前提下）→ 期望最后一行：全部 13 个接口调用完成 ✅
-node examples/quickstart.mjs
+# ② OpenAPI 与 fixtures 校验（需 pip install pyyaml openapi-spec-validator jsonschema）
+python3 tools/validate_openapi.py
 
 # ③ Postman 集合（mock 在跑）→ 期望：18 requests / 37 assertions / 0 failures
+node mock-server.js &
 newman run postman/ipr-red-publish-to-prove.postman_collection.json \
   -e postman/ipr-red-local-mock.postman_environment.json
-
-# ④ OpenAPI 规范校验（需 pip install openapi-spec-validator pyyaml）
-python3 -c "
-import yaml
-from openapi_spec_validator import validate_spec
-validate_spec(yaml.safe_load(open('openapi.yaml', encoding='utf-8')))
-print('openapi OK')"
 ```
+
+CI（`.github/workflows/ci.yml`）在每次 push / PR 时自动执行以上全部检查。
 
 ---
 
@@ -252,6 +258,8 @@ print('openapi OK')"
 | 现象 | 原因 / 处理 |
 |---|---|
 | `certificate.html` 用 JSON 封装调用报解析错 | 该接口返回 `text/html`；用 `fetch`/`requests` 取原始文本或字节，`ipr-client.mjs` 的 `getCertificateHtml()` 已单独处理 |
+| 打真实环境时 `quickstart.mjs` 第 08/09 步失败 | 真实环境下架后公开页应返回 410；脚本已改为先访问公开页（200）再下架，并对下架后的 410 做显式兼容 |
+| 畸形路径（如 `%E0%A4%A`）导致 mock 崩溃 | v1.0.1 已修复：返回 `400 INVALID_INPUT`，进程不退出 |
 | `Content-Disposition` 中文文件名乱码 | 必须按 RFC 5987 写成 `filename="ascii"; filename*=UTF-8''…`（mock 已是此写法） |
 | 请求返回 `404` 且提示使用 `/v1` 前缀 | `IPR_BASE_URL` 漏了 `/v1` |
 | `?scenario=xxx` 返回 `400` | 场景名写错，看响应里列出的可选场景或 `fixtures/routes.json` |
@@ -276,6 +284,7 @@ print('openapi OK')"
 ## 参与贡献
 
 - **规范 / 接口变更**：先开 Issue 说清楚问题，再提 PR；接口字段改动必须同步 `openapi.yaml`、`fixtures/` 与 `docs/api-examples.md`。
+- **行为准则**：参与即表示同意 [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)；安全问题请按 [`SECURITY.md`](SECURITY.md) 私密报告。
 - **不要提交**：真实用户数据、token / 密钥、真实个人信息（fixtures 一律用虚构示例）。
 - **安全披露**：请走 GitHub 仓库 Security → Report a vulnerability 私密报告，不要公开贴细节。
 - 更多见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。

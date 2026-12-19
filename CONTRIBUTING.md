@@ -30,7 +30,7 @@ python3 -c "import yaml; from openapi_spec_validator import validate_spec; valid
 | 接口字段 / 状态 / 错误码 | `openapi.yaml`、`fixtures/`、`docs/api-examples.md`、`docs/api-examples.html` |
 | fixtures 数据 | 运行 `node tools/build-postman.mjs` 重新生成集合 |
 | mock 路由 / 场景 | `fixtures/routes.json`、README 场景表、`docs/api-examples.md` 附录 |
-| 文档结论 / 口径 | `docs/prd-publish-to-proof.html` 与 `docs/cep-charter-and-standard-v0.1.html` 保持一致 |
+| 文档结论 / 口径 | `docs/prd-publish-to-prove.html` 与 `docs/cep-charter-and-standard-v0.1.html` 保持一致 |
 
 ## 提交规范
 

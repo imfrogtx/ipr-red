@@ -136,7 +136,7 @@
 <div class="wrap">
 <nav>
   <div class="brand">发布即存证 · PRD</div>
-  <div class="brandsub">Publish-to-Anchor · v1.0</div>
+  <div class="brandsub">Publish to Prove · v1.0</div>
   <a href="#s0"><span class="n">00</span>文档信息 · 速览</a>
   <a href="#s1"><span class="n">01</span>定位与成功指标</a>
   <a href="#s2"><span class="n">02</span>用户与场景</a>
@@ -164,7 +164,7 @@
   <div class="cover" id="s0">
     <span class="kicker">ipr.red · 商业化落地层</span>
     <h1>发布即存证<br><em>产品需求文档</em></h1>
-    <div class="en">Publish-to-Anchor — Product Requirements Document (PRD)</div>
+    <div class="en">Publish to Prove — Product Requirements Document (PRD)</div>
     <div class="subt">发布即建页 · 发布即指纹 · 发布即锚定比特币 · v1.0 · 可交付开发</div>
     <p class="thesis">这份文档是<strong>施工图</strong>，不是宣传稿。它把「发布即存证」拆到页面、字段、状态机、上链协议、审核规则、定价额度、接口报文——开发拿到能直接写，测试拿到能直接验。</p>
     <div class="meta">
@@ -803,6 +803,36 @@ X-IPR-Signature: sha256=hmac(secret, raw_body)
         <li>Given 作者，When 申请下架，Then 公开页返回 410 下架页，链上记录与证书仍可验证</li>
         <li>Given 第三方，When 调 <code>POST /verify</code> 传原文，Then 返回 found / anchored / block_height；篡改一个字后 hash_matches=false</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- 评审注记 -->
+  <section id="s17">
+    <div class="chap"><span class="idx">注</span><span class="dot"></span><span class="idx">边界</span></div>
+    <h2>评审补充：口径、确认策略与后续演进（v1.0 注记）</h2>
+    <div class="caveat">
+      <div class="ch">◆ 当前状态：原型与演示</div>
+      <p>截至 2026-12-19，<code>api.ipr.red</code>、<code>*.ipr.red</code> 二级域名的真实解析、真实支付与真实比特币广播尚未上线；网站演示页与由其下载的证书均为<strong>演示样本</strong>（指纹为真实 SHA-256，交易号/区块高度为随机生成），证书内已加显著「演示样本 · 非真实链上交易」标识。正式版证书仅在真实锚定后签发。</p>
+    </div>
+    <div class="caveat">
+      <div class="ch">◆ 验证页与 verify_url</div>
+      <p><code>https://ipr.red/verify</code> 已提供<strong>本地离线验算</strong>（浏览器内计算 SHA-256 与指纹比对，不上传内容）；按证书号/交易号的在线查询需真实后端与索引上线后启用。在此之前，证书中的 <code>verify_url</code> 指向该页，并明确区分「本地验算」与「在线查询」。</p>
+    </div>
+    <div class="caveat">
+      <div class="ch">◆ 确认策略</div>
+      <p>1 个确认即可让状态进入 <code>anchored</code> 并展示证书，但存在小额重组风险。对外文案需区分「已上链（1 确认）」与「最终确认（建议 ≥3 确认，争议场景 ≥6 确认）」；状态字段后续可增加 <code>confirmations</code>，不改变现有状态机。</p>
+    </div>
+    <div class="caveat">
+      <div class="ch">◆ 低熵内容与私密档</div>
+      <p>仅公开指纹对短文本、常见名称等低熵内容仍可能被字典枚举比对。v0.2 拟为每件作品引入随机盐（salted commitment，盐随证书保存、由作者持有）或仅公开 Merkle 根 + 受控披露；在此之前，私密档文案须如实说明「仅指纹公开，低熵内容仍可能被比对」。</p>
+    </div>
+    <div class="caveat">
+      <div class="ch">◆ 创作者签名与「不可抵赖」</div>
+      <p>v1.0 API 尚无 <code>creator_sig</code> 字段，当前的「不可抵赖」仅为平台账号级绑定，不是密码学级身份绑定。v0.2 引入创作者数字签名与身份绑定后，方可在产品文案中对外使用「双向不可抵赖」表述；运动宣言中的相关句子属于愿景表述，不构成服务承诺。</p>
+    </div>
+    <div class="caveat">
+      <div class="ch">◆ 口号与产品口径分层</div>
+      <p>「发布即确权」「共识即确权」「数学信用高于国家信用」等属于运动口号与思想文本；产品、证书、价格页、API 文档统一遵守《免责声明与合规边界》：只提供存在性存证服务，不提供确权、不构成法律意见、不替代版权登记。</p>
     </div>
   </section>
 

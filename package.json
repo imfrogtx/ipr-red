@@ -1,0 +1,19 @@
+{
+  "name": "ipr-red",
+  "version": "1.0.1",
+  "private": true,
+  "description": "IPR.RED 发布即存证 — 开放接口契约（OpenAPI 3.0.3）、本地零依赖 Mock、fixtures 与调用示例",
+  "license": "Apache-2.0",
+  "type": "commonjs",
+  "scripts": {
+    "mock": "node mock-server.js",
+    "quickstart": "node examples/quickstart.mjs",
+    "test": "node --test test/smoke.test.mjs",
+    "check": "node --check mock-server.js && node --check examples/ipr-client.mjs && node --check examples/quickstart.mjs && node --check tools/build-postman.mjs && node --check tools/check-links.mjs",
+    "check:links": "node tools/check-links.mjs",
+    "postman:build": "node tools/build-postman.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
