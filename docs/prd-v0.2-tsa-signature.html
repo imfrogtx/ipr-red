@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPR.RED · v0.2 授时源与创作者数字签名 · 方案（v1.0 已拍板）</title>
+<style>
+:root{--red:#C0392B;--ink:#1C1C1C;--muted:#6B6B6B;--line:#E8E4DE;--bg:#FBFAF8;--card:#fff;--amber:#8A4B00;--amber-bg:#FFF4E5;--amber-bd:#F0D9B5;--green:#1E7A3C;--green-bg:#F2FAF4;--green-bd:#BFE3CB}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:15px;line-height:1.82;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 26px 90px}
+header.doc{border-bottom:3px solid var(--ink);padding-bottom:22px;margin-bottom:8px}
+.kick{display:inline-block;font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--red);border:1px solid #F1C4BC;border-radius:20px;padding:3px 13px;margin-bottom:14px;background:#fff}
+h1{font-size:34px;line-height:1.25;letter-spacing:-.01em;margin:0 0 10px;font-weight:800}
+h1 em{font-style:normal;color:var(--red)}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 16px;max-width:880px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:var(--muted);margin-top:12px}
+.meta b{color:var(--ink);font-weight:600}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:22px 0 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 18px;font-size:13.5px}
+nav.toc a{color:#333;text-decoration:none;padding:3px 0;border-bottom:1px dashed transparent}
+nav.toc a:hover{color:var(--red);border-bottom-color:#F1C4BC}
+nav.toc a b{display:inline-block;width:26px;color:var(--red);font-weight:700}
+nav.toc a.sub2{padding-left:26px;color:#555;font-size:13px}
+h2{font-size:22px;margin:46px 0 14px;padding-top:16px;border-top:2px solid var(--ink);letter-spacing:-.005em;scroll-margin-top:16px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-size:13px;color:var(--red);font-weight:800;letter-spacing:.05em;flex:none}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--ink)}
+h3::before{content:"▍";color:var(--red);margin-right:2px}
+h4{font-size:14.5px;margin:16px 0 6px;color:#333}
+p{margin:8px 0}
+.lead{font-size:16.5px;line-height:1.9}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);margin:12px 0 18px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th{background:#262626;color:#fff;text-align:left;padding:9px 11px;font-weight:600;font-size:13px;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:8px 11px;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:#FCFBF9}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;background:#F1EDE7;padding:1px 5px;border-radius:4px;font-size:12.5px;color:#2A2A2A}
+td code.tw{white-space:nowrap}
+pre{background:#1F1F1F;color:#E6E6E6;padding:15px 17px;border-radius:10px;overflow-x:auto;font-size:12.5px;line-height:1.75;margin:12px 0 18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre code{background:none;padding:0;color:inherit;font-size:inherit;white-space:pre}
+pre .c{color:#8FBE8F}
+pre .k{color:#F0A6A0}
+pre .s{color:#E8C98A}
+.b{display:inline-block;font-size:11.5px;font-weight:800;line-height:1.6;border-radius:4px;padding:0 6px;letter-spacing:.02em;white-space:nowrap}
+.p0{background:#FBE7E4;color:#A93226}
+.p1{background:#FFF3D6;color:#8A5B00}
+.p2{background:#EEF2F7;color:#3B536E}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 19px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.note{background:var(--amber-bg);border:1px solid var(--amber-bd);color:var(--amber);border-radius:10px;padding:11px 16px;font-size:13.5px;line-height:1.8;margin:12px 0}
+.ok{background:var(--green-bg);border:1px solid var(--green-bd);color:var(--green);border-radius:10px;padding:11px 16px;font-size:13.5px;line-height:1.8;margin:12px 0}
+.warn{background:#FDF2F0;border:1px solid #F5C6C0;color:#922B21;border-radius:10px;padding:11px 16px;font-size:13.5px;line-height:1.8;margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .t{font-size:12px;color:var(--muted);letter-spacing:.06em;font-weight:700;margin-bottom:4px}
+.kpi .v{font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.5}
+.kpi .d{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:4px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:20px;padding:1px 9px;border:1px solid var(--line);background:#fff;color:#555;white-space:nowrap}
+.tag.r{border-color:#F1C4BC;color:var(--red)}
+.tag.g{border-color:var(--green-bd);color:var(--green)}
+ul.tight{margin:6px 0 12px;padding-left:21px}
+ul.tight li{margin:3px 0}
+ol.q{margin:8px 0 14px;padding-left:22px}
+ol.q li{margin:6px 0}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
+.stage{background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.65}
+.stage b{display:block;font-size:13.5px;margin-bottom:3px}
+.stage .lay{font-size:11px;color:var(--red);font-weight:800;letter-spacing:.08em}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.flowline{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0 18px;font-size:13px;line-height:1.9;overflow-x:auto;white-space:nowrap;font-family:ui-monospace,Menlo,monospace}
+.flowline b{color:var(--red);font-family:inherit}
+footer.doc{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.8}
+@media(max-width:860px){nav.toc{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}.stages{grid-template-columns:1fr 1fr}.wrap{padding:26px 16px 70px}h1{font-size:27px}}
+@media print{body{background:#fff}nav.toc{display:none}.wrap{padding:0}h2{page-break-after:avoid}table,.card,.note{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <span class="kick">IPR.RED · PROTOCOL v0.2 · DESIGN v1.0</span>
+  <h1>v0.2 方案：<em>授时源</em> 与 <em>创作者数字签名</em></h1>
+  <p class="sub">补齐 v1.0 的两个结构性缺口——「存证时间由谁证明」与「是谁按的手印」。目标是让「不可抵赖」从平台账号级记录，升级为可被第三方独立验证的密码学声明；同时诚实标出每一项增强的信任假设与法律边界。</p>
+  <div class="meta">
+    <span>版本 <b>v1.0 已拍板</b></span>
+    <span>日期 <b>2026-12-20</b></span>
+    <span>关联 <b>CEP 章程与标准框架 · 发布即存证 PRD s17 · GB/T 43580-2023 逐条对照</b></span>
+    <span>契约口径 <b>openapi 1.1.0（仅新增可选字段）</b></span>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s0"><b>00</b>一页速览</a>
+  <a href="#s1"><b>01</b>现状缺口</a>
+  <a href="#s2"><b>02</b>授时源方案</a>
+  <a href="#s2-2" class="sub2">候选对比与推荐架构</a>
+  <a href="#s2-4" class="sub2">时间语义与数据结构</a>
+  <a href="#s2-8" class="sub2">验证、降级、风险</a>
+  <a href="#s3"><b>03</b>创作者数字签名</a>
+  <a href="#s3-3" class="sub2">签名对象与流程</a>
+  <a href="#s3-5" class="sub2">数据结构与身份等级</a>
+  <a href="#s3-7" class="sub2">密钥管理与平台签名</a>
+  <a href="#s3-11" class="sub2">口径、向量、风险</a>
+  <a href="#s4"><b>04</b>兼容性与发布</a>
+  <a href="#s5"><b>05</b>拍板记录</a>
+</nav>
+
+<!-- ============================================================ 00 -->
+<h2 id="s0"><span class="n">00</span>一页速览</h2>
+<div class="grid2">
+  <div class="kpi">
+    <div class="t">轨道 A · 授时源（时间由谁证明）</div>
+    <div class="v">三层时间 + 交叉校验</div>
+    <div class="d"><b>L0 服务器时钟</b>（NTP/NTS 监测，偏移超阈值停发证书）+<br><b>L1 批次级 RFC 3161 可信时间戳</b>（主 TSA 境内商业，备 TSA 次之，时间戳对象 = 批次 Merkle 根）+<br><b>L2 比特币区块时间</b>（block height / hash / time / confirmations）。<br>证书三个时间并列展示；偏差超阈值标 <code>time_conflict</code> 并人工复核。</div>
+  </div>
+  <div class="kpi">
+    <div class="t">轨道 B · 数字签名（是谁按的手印）</div>
+    <div class="v">双向签名 + 身份分级</div>
+    <div class="d"><b>作者侧</b>：浏览器内生成 Ed25519 密钥（降级 ES256），私钥不出设备，对「指纹 + 不可变元数据」签名 → <code>creator_sig</code>。<br><b>平台侧</b>：锚定完成后用平台 Ed25519 密钥对整张证书签名 → <code>platform_sig</code>。<br><b>身份绑定分级</b>：L1 邮箱 / L2 手机或 Passkey / L3 实名（后置）。</div>
+  </div>
+</div>
+
+<div class="ok" style="margin-top:12px"><b>三条原则（贯穿全文）：</b>① <b>只增不改</b>——v0.2 的全部变更都是新增可选字段与新增端点，v1.0 客户端不受影响；② <b>信任假设要写明</b>——TSA 是可信第三方、平台密钥是平台信任锚、作者签名只证明「私钥控制者认可」；③ <b>技术上做到了才改口径</b>——「双向不可抵赖」等表述在对应字段真实签发并验证通过前，继续标注为「v0.2 拟引入」。</div>
+
+<!-- ============================================================ 01 -->
+<h2 id="s1"><span class="n">01</span>现状缺口</h2>
+<table>
+  <thead><tr><th style="width:180px">维度</th><th style="width:300px">v1.0 / 当前原型</th><th>缺口与风险</th><th style="width:200px">v0.2 目标</th></tr></thead>
+  <tbody>
+    <tr><td>存证时间</td><td>服务端时钟（演示页取浏览器本机时钟），无独立证明；证书只有一个 <code>issued_at</code></td><td>平台可事后改时间；争议时只能「自证」；浏览器时钟不可信；没有可交给第三方的独立时间证据</td><td>三时间并列 + TSA 令牌 + 区块时间，各标「证明什么」</td></tr>
+    <tr><td>作者身份绑定</td><td>仅平台账号级（登录态即视为作者），无 <code>creator_sig</code></td><td>平台数据库里的「作者」字段可由平台改；「不可抵赖」只是合同与日志层面的说法，非密码学绑定</td><td>作者私钥签名，平台无法替作者签、无法伪造作者同意</td></tr>
+    <tr><td>证书完整性</td><td>证书 JSON / HTML 无平台签名，靠 HTTPS 与站点信任</td><td>离线证书被改动无法被第三方察觉（只能靠指纹比对内容，元数据如区块高度可被改）</td><td>平台对证书核心字段签名，离线可验</td></tr>
+    <tr><td>确认度表达</td><td><code>anchored</code> 即终态，无 <code>confirmations</code></td><td>1 确认与 6 确认在数据上无区别，存在小额重组风险</td><td>新增 <code>confirmations</code>、<code>finalized</code> 字段（不加状态）</td></tr>
+    <tr><td>公开锚定凭据</td><td>批次记录无 <code>block_hash</code> / <code>block_time</code></td><td>无法做交叉时间校验；重组检测缺依据</td><td>批次与证书增加区块哈希与区块时间</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 02 -->
+<h2 id="s2"><span class="n">02</span>轨道 A · 授时源方案</h2>
+
+<h3>2.1 需求</h3>
+<ul class="tight">
+  <li><b>独立</b>：时间不由本平台单方决定，至少有一方本平台无法单方面伪造。</li>
+  <li><b>可验证</b>：第三方拿到证书就能验证时间来源，最好能离线验证。</li>
+  <li><b>一致</b>：时间要能同时锚定到「谁在何时收到内容」与「何时上了比特币」，两者可交叉核对。</li>
+  <li><b>成本与合规</b>：批次级而非件级计费；境内可用、境内语境下可被理解。</li>
+  <li><b>诚实降级</b>：任一外部依赖不可用时，系统要知道自己「缺了什么」，并在证书上如实标注，而不是假装完整。</li>
+</ul>
+
+<h3 id="s2-2">2.2 候选方案对比</h3>
+<table>
+  <thead><tr><th style="width:150px">方案</th><th>独立性 / 证明形态</th><th style="width:80px">可离线验证</th><th style="width:160px">局限</th><th style="width:94px">结论</th></tr></thead>
+  <tbody>
+    <tr><td><b>NTP</b>（RFC 5905）</td><td>把服务器时钟对齐到外部时间源；<b>不产生证据</b>，只是运维手段</td><td>—</td><td>明文、可被路径劫持；无签名；只能保证「我们的钟大致准」</td><td><span class="tag">L0 使用</span></td></tr>
+    <tr><td><b>NTS</b>（RFC 8915）</td><td>带认证的 NTP：客户端校验服务器身份与报文完整性</td><td>—</td><td>仍是「服务器告诉平台」，不构成对用户的证据</td><td><span class="tag">L0 优先</span></td></tr>
+    <tr><td><b>RFC 3161 TSA</b><br>（可信时间戳）</td><td>TSA 用其私钥对「哈希 + 时间」签名，返回 CMS 签名令牌（<code>TimeStampToken</code>）；<b>独立第三方证据</b></td><td>✓ 可（<code>openssl ts -verify</code> 或内置根证书）</td><td>信任 TSA（单点可信假设）；需固定根证书；境内商业 TSA 需采购</td><td><span class="tag r">L1 主用</span></td></tr>
+    <tr><td><b>Roughtime</b></td><td>多服务器联合、签名的时间 + 不确定度；偏向「抗回拨的粗时间」</td><td>需在线多服务器</td><td>生态小、司法语境认知低；不确定度毫秒级以上</td><td><span class="tag">可选监测</span></td></tr>
+    <tr><td><b>比特币区块时间</b></td><td>矿工写入区块头的时间，受规则约束（大于前 11 块中位时间、小于节点时间 +2 小时）；<b>公开不可篡改</b></td><td>✓ 可（区块头自带）</td><td>精度粗（±分钟到 2 小时）；是矿工声明时间而非精确时刻；单看不能证明「收到内容那一刻」</td><td><span class="tag r">L2 交叉</span></td></tr>
+    <tr><td><b>OpenTimestamps</b></td><td>把哈希聚合进比特币交易，生成 <code>.ots</code> 证明文件</td><td>✓ 可（<code>ots verify</code>）</td><td>时间由 OTS 日历与聚合树决定，与现有自建批次 Merkle 模型重复；增加一套外部依赖</td><td><span class="tag">v0.3 备选</span></td></tr>
+    <tr><td>公证 / 司法鉴定</td><td>人工出证，最强但最贵最慢</td><td>—</td><td>不适合批量与自助</td><td><span class="tag">不做</span></td></tr>
+  </tbody>
+</table>
+<div class="note"><b>关于「TSA 是不是又回到了国家信用 / 权威背书」：</b>是——TSA 是可信第三方，不是数学信用本身。所以正确说法是：<b>比特币锚定负责「不可篡改、公开可查」；TSA 负责给「上链前的受理时刻」补一个独立见证；两者互不替代，互相校验。</b>若只做比特币锚定，时间只有区块时间（粗）；若只做 TSA，时间可被 TSA 单方伪造。二者交叉，任何一方作恶都需要另一方配合。</div>
+
+<h3>2.3 推荐架构：三层时间 + 交叉校验</h3>
+<div class="stages">
+  <div class="stage"><span class="lay">L0 · 运维层</span><b>服务器时钟</b>chrony / NTS 同步（国家授时中心 NTP 源与 Cloudflare 时间源各一）；每 5 分钟记录偏移，偏移 &gt; 500 ms 暂停签发正式证书并告警；<b>不作为对外证据</b>。</div>
+  <div class="stage"><span class="lay">L1 · 独立时间证据</span><b>RFC 3161 时间戳</b>每批次 1 枚，对象 = <code>SHA-256(merkle_root_bytes)</code>（或直接 <code>merkle_root</code>，详见 2.4）；主 TSA 境内商业、备 TSA 第二家；令牌嵌入证书与批次记录。<b>它证明：在 genTime 时刻，该 Merkle 根已存在。</b></div>
+  <div class="stage"><span class="lay">L2 · 公开不可篡改</span><b>比特币区块时间</b>记录 <code>block_height / block_hash / block_time / confirmations</code>；<b>它证明：该根在某个区块被矿工接受，且此后链上一直存在。</b></div>
+  <div class="stage"><span class="lay">L3 · 校验层</span><b>交叉校验</b>比较 <code>t_server ≈ t_tsa ≤ t_block</code>；<code>t_block − t_tsa &gt; 2 小时</code>标 <code>time_conflict</code>；TSA 缺失标 <code>tsa_missing</code>；任一异常都进告警与人工复核。</div>
+</div>
+
+<h4>批次与时间的先后关系（必须成立）</h4>
+<div class="flowline">受理（server time）→ 审核通过 → 入批 → 构建 Merkle 根 → <b>取 TSA 时间戳（t_tsa，对根）</b> → 广播交易（OP_RETURN 含根）→ 入块（t_block）→ 1 确认签发正式证书</div>
+<p class="small muted">时序上的硬约束：<code>t_tsa</code> 必须早于或等于广播时刻，<code>t_block</code> 晚于广播；若 TSA 在广播之后才取到，则该令牌对「广播前已存在」无证明力，必须作废重取（或标注 <code>tsa_after_broadcast</code>）。实现上：<b>先取 TSA 令牌，再广播</b>；TSA 失败则批次暂缓广播（最多等 10 分钟，之后带 <code>tsa:null</code> 继续广播，证书如实标注）。</p>
+
+<h3 id="s2-4">2.4 时间语义：每个时间点各自证明什么</h3>
+<table>
+  <thead><tr><th style="width:150px">时间字段</th><th style="width:170px">来源</th><th>证明什么</th><th>不证明什么</th></tr></thead>
+  <tbody>
+    <tr><td><code>created_at</code></td><td>服务端受理时刻（L0）。<b>仅记录</b></td><td>平台何时收到提交</td><td>不能作为对外时间证据（平台可改）</td></tr>
+    <tr><td><code>client_claimed_at</code></td><td>用户设备声明（可选，仅记录）</td><td>作者自称的创作时间</td><td>不可信，不用于任何结论；证书上标注「作者自述」</td></tr>
+    <tr><td><code>time.tsa.gen_time</code></td><td>TSA 签发（L1），令牌签名覆盖</td><td><b>在 t_tsa 时刻，包含该作品指纹的 Merkle 根已经存在</b>（独立第三方见证）</td><td>不证明作品由谁创作、不证明 t_tsa 之前不存在（只能证存在）</td></tr>
+    <tr><td><code>anchor.block_time</code> / <code>block_height</code></td><td>比特币区块头（L2）</td><td>该根已写入某个区块、公开可查、不可篡改；提供 <b>t_tsa ≤ t_block</b> 的一致性校验</td><td>精度粗（矿工声明时间）；不证明精确的创作时刻</td></tr>
+    <tr><td><code>issued_at</code></td><td>平台签发证书时刻</td><td>证书生成时间（产品语义）</td><td>不是独立证据</td></tr>
+  </tbody>
+</table>
+<div class="ok"><b>对用户的一句话（证书文案）：</b>「这份内容在 <b>TSA 时间 T₁</b> 之前已经存在（可信时间戳对包含其指纹的批次根签发），并在 <b>区块 #H</b>（区块时间 T₂）被比特币网络确认。以上只证明<b>存在与时间</b>，不证明权属，不构成法律意见。」</div>
+
+<h3>2.5 数据结构（全部为新增可选字段）</h3>
+<pre><code><span class="c"># openapi.yaml · components.schemas（v1.1 增量）</span>
+CertTime:
+  type: object
+  properties:
+    server_received_at: {type: string, format: date-time}
+    tsa:
+      type: object
+      nullable: true
+      properties:
+        provider:        {type: string, example: "TSA 名称（以采购/备案为准）"}
+        gen_time:        {type: string, format: date-time}
+        serial:          {type: string, description: "令牌序列号（十六进制）"}
+        policy_oid:      {type: string}
+        hash_alg:        {type: string, enum: [sha256]}
+        message_imprint: {type: string, description: "被时间戳的哈希（hex）"}
+        token_der_b64:   {type: string, description: "RFC 3161 TimeStampToken 的 DER，base64"}
+        root_cert_sha256:{type: string, description: "对应 TSA 根证书指纹，便于离线取信"}
+        status:          {type: string, enum: [ok, missing, conflict]}
+    anchor_time:
+      type: object
+      properties:
+        block_height:  {type: integer, nullable: true}
+        block_hash:    {type: string,  nullable: true}
+        block_time:    {type: string, format: date-time, nullable: true}
+        confirmations: {type: integer, example: 1}
+        finalized:     {type: boolean, example: false}
+    conflict:        {type: boolean, default: false}
+    conflict_reason: {type: string, nullable: true}
+</code></pre>
+<table>
+  <thead><tr><th style="width:190px">位置</th><th>增量</th></tr></thead>
+  <tbody>
+    <tr><td><code>Certificate</code></td><td>新增可选 <code>time: CertTime</code>；<code>anchor</code> 增加 <code>confirmations / block_hash / block_time / finalized</code></td></tr>
+    <tr><td><code>AnchorInfo</code> / <code>AnchorBatch</code></td><td>增加 <code>block_hash / block_time / confirmations / finalized</code>；<code>AnchorBatch</code> 增加 <code>tsa: {provider, gen_time, serial, token_der_b64, status}</code>（公开可查）</td></tr>
+    <tr><td><code>POST /works</code> 请求</td><td>新增可选 <code>client_claimed_at</code>（仅记录，不参与验证）</td></tr>
+    <tr><td>新增端点</td><td><code>GET /works/{id}/tsa.tsr</code> 返回原始 <code>.tsr</code> 二进制（<code>application/timestamp-reply</code>），便于用户拿令牌去任何 TSA 验证工具验证</td></tr>
+    <tr><td><code>GET /anchor/batches/{id}</code></td><td>返回 <code>tsa_token_url</code>（指向上述令牌），供任何人独立验证批次时间</td></tr>
+  </tbody>
+</table>
+<p class="small muted">TSA 令牌对象的选择：RFC 3161 的 <code>messageImprint</code> 取 <code>SHA-256(32 字节 merkle_root)</code>——即对「根的哈希」取时间戳。这样令牌字节短、与比特币交易里的根一致，验证时只需先复算 <code>SHA-256(root)</code>。</p>
+
+<h3>2.6 验证方式</h3>
+<div class="grid2">
+  <div class="card"><h4>在线（本站 /verify + API）</h4><ul class="tight"><li><code>POST /verify</code> 返回 <code>tsa_valid</code>、<code>gen_time</code>、<code>anchor_valid</code>、<code>confirmations</code>；</li><li>服务端按 TSA 根证书验签并校 <code>messageImprint</code> 与批次根一致；</li><li><code>/verify</code> 页面展示「TSA 时间 / 区块时间 / 两者差值」。</li></ul></div>
+  <div class="card"><h4>离线（不依赖本站）</h4><ul class="tight"><li>证书 HTML 内嵌令牌 base64 与 TSA 根证书指纹；</li><li>命令：<code>openssl ts -verify -token_in -in tsa.tsr -data root.bin -CAfile tsa-root.pem</code>；</li><li>仓库 <code>trust/tsa-roots/</code> 存放公开根证书与 SHA-256 指纹，更新走 PR 留痕。</li></ul></div>
+</div>
+
+<h3>2.7 失败降级与告警</h3>
+<table>
+  <thead><tr><th style="width:270px">情形</th><th style="width:150px">批次处理</th><th>证书标注</th></tr></thead>
+  <tbody>
+    <tr><td>主 TSA 超时 / 5xx</td><td>重试 3 次（1/3/9 秒）→ 切备 TSA</td><td>正常，<code>tsa.provider</code> 记备用方</td></tr>
+    <tr><td>两家 TSA 都失败</td><td>等 10 分钟；仍失败则带 <code>tsa:null</code> 广播（不阻塞上链）</td><td><code>time.tsa=null</code>，<code>time.tsa.status=missing</code>，页面提示「本次仅区块链时间，未取到独立时间戳」；告警</td></tr>
+    <tr><td>TSA 时间与区块时间差 &gt; 2 小时或 TSA 时间晚于广播时间</td><td>不改交易，标异常</td><td><code>conflict=true</code>、<code>conflict_reason</code>；进入人工复核队列，不出「最终确认」标识</td></tr>
+    <tr><td>服务器时钟偏移 &gt; 500 ms（L0）</td><td>暂停构建新批次</td><td>不签发新证书；告警；恢复后继续</td></tr>
+    <tr><td>TSA 根证书轮换</td><td>旧根保留在 <code>trust/tsa-roots</code> 标注 <code>retired</code></td><td>历史证书仍可验证</td></tr>
+  </tbody>
+</table>
+
+<h3 id="s2-8">2.8 成本、依赖与风险</h3>
+<table>
+  <thead><tr><th style="width:200px">项</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>调用量</td><td>批次级：每日 1 枚（加批另计），年约 365–500 枚；<b>与作品件数无关</b>。这是把 TSA 成本压到可忽略的关键设计。</td></tr>
+    <tr><td>费用</td><td>境内商业 TSA 通常按枚计费（需商务询价，预计单枚在元级以内或按年套餐）；境外 FreeTSA 等公共 TSA 可作试点但不作为境内正式采信的主渠道——<b>具体价格、SLA、是否可用于司法场景，需采购与法务确认（待核）</b>。</td></tr>
+    <tr><td>新增依赖</td><td>TSA 服务可用性、根证书、TSA 策略 OID；纳入告警与季度演练（模拟 TSA 不可用走降级路径）。</td></tr>
+    <tr><td>风险 1：TSA 单点作恶</td><td>与比特币时间交叉校验；两家 TSA 互备；证书并列展示两者，用户与法院可自行判断。</td></tr>
+    <tr><td>风险 2：被误读为「官方认证」</td><td>文案明确：时间戳只证明「某时刻该根已存在」，不证明权属、不是行政机关背书；TSA 名称只写技术提供方，不写「国家认证」。</td></tr>
+    <tr><td>风险 3：TSA 令牌体积</td><td>单枚约 1–3 KB（DER），证书 HTML 嵌入 base64 后增约 2–4 KB，可接受；<code>/works</code> 列表不返回令牌。</td></tr>
+  </tbody>
+</table>
+
+<h3>2.9 实施步骤（轨道 A）</h3>
+<table>
+  <thead><tr><th style="width:64px">步骤</th><th style="width:240px">内容</th><th style="width:80px">工作量</th><th>出口</th></tr></thead>
+  <tbody>
+    <tr><td>T1</td><td>L0 服务器时钟监测（NTS/NTP、偏移日志与告警阈值）</td><td>0.5 天</td><td>偏移超过 500 ms 能告警并阻断发证</td></tr>
+    <tr><td>T2</td><td>TSA 接入试签：请求构造（<code>TimeStampReq</code>）、响应解析、令牌落库；主备两家；根证书入库</td><td>1.5 天</td><td>拿到真实令牌并用 <code>openssl ts -verify</code> 离线验过</td></tr>
+    <tr><td>T3</td><td>批次流程接入：取令牌 → 广播 → 确认；异常与降级路径</td><td>1.5 天</td><td>TSA 故障演练能走通降级并正确标注</td></tr>
+    <tr><td>T4</td><td>证书 JSON / HTML / 批次接口新增字段；<code>tsa.tsr</code> 端点</td><td>1 天</td><td>证书含令牌、三时间并列、离线可验</td></tr>
+    <tr><td>T5</td><td><code>/verify</code> 在线校验与展示；协议文档与测试向量</td><td>1.5 天</td><td>在线 / 离线两条验证路径通过；文档更新</td></tr>
+  </tbody>
+</table>
+<p class="small muted">合计约 <b>6 人日</b>；依赖：TSA 采购 / 测试账号（可与开发并行）。</p>
+
+<!-- ============================================================ 03 -->
+<h2 id="s3"><span class="n">03</span>轨道 B · 创作者数字签名方案</h2>
+
+<h3>3.1 目标与边界</h3>
+<div class="grid2">
+  <div class="card"><h4>要证明的</h4><ul class="tight"><li><b>作者签名</b>：持有某私钥的主体，对「指纹 + 提交时的不可变元数据」进行了签名；平台无法伪造，也无法在作者不知情时替作者签。</li><li><b>平台签名</b>：整张证书（含指纹、时间戳、锚定数据、作者签名）由平台密钥签发，离线被改动可察觉。</li><li><b>身份绑定等级</b>：这把公钥属于一个通过了哪一级验证的账号（邮箱 / 手机或 Passkey / 实名）。</li></ul></div>
+  <div class="card"><h4>不证明的（必须写明）</h4><ul class="tight"><li>不证明作品由谁「创作」、不证明版权归属——签名只证明<b>私钥控制者认可这份指纹</b>。</li><li>不等同于《电子签名法》第 13 条意义上的「可靠电子签名」：未经依法设立的电子认证服务提供者认证；只有满足「专有控制 + 签署后改动可发现」的部分技术条件。<b>是否构成可靠电子签名、举证效力如何，需法务确认（待核）。</b></li><li>身份等级 L1 只是「邮箱可用」，不是实名，更不是法律身份证明。</li></ul></div>
+</div>
+
+<h3>3.2 两把钥匙</h3>
+<table>
+  <thead><tr><th style="width:130px">密钥</th><th style="width:170px">持有者 / 位置</th><th style="width:300px">用途</th><th>丢失 / 轮换</th></tr></thead>
+  <tbody>
+    <tr><td><b>作者密钥</b><br><code>creator key</code></td><td>用户浏览器生成；私钥以不可导出 CryptoKey 存 IndexedDB（或加密备份文件）</td><td>对每次提交的签名载荷签名（<code>creator_sig</code>）</td><td>私钥不可恢复；可登记新密钥；旧签名继续有效，标注 <code>key rotated</code></td></tr>
+    <tr><td><b>平台密钥</b><br><code>platform key</code></td><td>服务端（Ed25519）；私钥存 Worker Secret / 离线备份</td><td>对锚定后的证书核心字段签名（<code>platform_sig</code>）</td><td>按年轮换；公钥永久公布；旧公钥保留在公钥清单</td></tr>
+  </tbody>
+</table>
+
+<h3 id="s3-3">3.3 签名对象与规范（v1）</h3>
+<p>采用<b>规范化 JSON（RFC 8785 JCS）+ 域分离前缀</b>，避免不同语言序列化差异与跨协议重放：</p>
+<pre><code><span class="c"># 被签名的字节 = 前缀（ASCII）‖ canonical_json_utf8</span>
+<span class="k">IPR.RED-CREATOR-SIG-V1\n</span>
+{"account":"u_8c1f2a3b","author":"林远","created_at":"2026-12-20T09:30:12+08:00","hash":"8f3a9c21...c21e","hash_algo":"sha256","nonce":"5b1e0c9a7d2f4e6b8a0c1d2e3f4a5b6c","title":"论共识确证","type":"text"}
+
+<span class="c"># 说明：
+#  - 键按 Unicode 码点升序，无多余空白，UTF-8 无 BOM（JCS）
+#  - 只签「提交时不可变」字段：hash/hash_algo/title/author/type/account/created_at/nonce
+#  - 不签 visibility / slug / page_url 等可变或平台生成的字段（改可见性不会弄坏签名）
+#  - nonce：客户端 16 字节随机 hex，防重放与跨作品拼接；服务端拒绝重复 nonce
+#  - created_at 为客户端声明时间，仅作为签名覆盖的上下文，不作事实时间（见轨道 A）</span></code></pre>
+<table>
+  <thead><tr><th style="width:180px">决策</th><th>取值与理由</th></tr></thead>
+  <tbody>
+    <tr><td>算法</td><td><b>Ed25519（RFC 8032）优先</b>：签名 64 字节、公钥 32 字节、实现成熟；浏览器 WebCrypto 不支持的旧环境<b>降级 ES256（P-256）</b>，<code>alg</code> 字段区分。验签端两种都支持。</td></tr>
+    <tr><td>签名位置</td><td>提交前在浏览器完成；服务端收到后<b>先验签再入库</b>，验签失败 400 <code>SIG_INVALID</code>（新增错误码）。</td></tr>
+    <tr><td>不可变约束</td><td>带签名的作品提交后标题 / 作者 / 正文 / 类型均不可修改（与 P0-1 B-08 一致）；要改只能下架重提。</td></tr>
+    <tr><td>多签 / 协作作品</td><td>v0.2 不做多作者签名（对应国标「多签」要素仍未对齐）；P1 可扩展 <code>creator_sigs: []</code> 数组，当前字段设计为单对象但预留数组迭代空间。</td></tr>
+  </tbody>
+</table>
+
+<h3>3.4 流程（时序）</h3>
+<div class="flowline">注册/登录 → <b>浏览器生成密钥</b>（首次提交时）→ 登记公钥（<code>POST /keys</code>）→ 提交作品（载荷 + <code>creator_sig</code>）→ 服务端验签、复算 hash、入审核 → 审核 → 批次（TSA → Bitcoin）→ 平台对证书签名 → 证书 / 公开页 / /verify</div>
+<table>
+  <thead><tr><th style="width:120px">步骤</th><th>要点</th></tr></thead>
+  <tbody>
+    <tr><td>登记公钥</td><td><code>POST /keys</code>（Bearer）<code>{alg, public_key, attestation}</code> → 返回 <code>key_id</code>；一个账号同一时间只有 1 把 <code>active</code> 密钥；登记需邮箱验证态（L1）或更高。</td></tr>
+    <tr><td>提交签名</td><td><code>POST /works</code> 带 <code>creator_sig: {scheme, alg, key_id, signature, payload}</code>；服务端按 3.3 重建字节、用登记公钥验签、核对 <code>payload.hash</code> 与服务端复算一致、<code>payload.account</code> 等于当前用户、<code>nonce</code> 未用过。</td></tr>
+    <tr><td>平台签名</td><td>锚定确认后，平台对证书（不含 <code>platform_sig</code> 本身）的 JCS 字节签名：<code>IPR.RED-PLATFORM-CERT-SIG-V1\n</code> ‖ JCS(cert)。证书此后不可变；若需重签（如确认数更新），生成新证书版本号，旧版本保留。</td></tr>
+    <tr><td>失败处理</td><td>验签失败：不建作品、不扣额度；签名缺失：允许（v0.2 为可选），证书标注「无作者签名（仅账号绑定）」。</td></tr>
+  </tbody>
+</table>
+
+<h3 id="s3-5">3.5 数据结构</h3>
+<pre><code>CreatorSig:
+  type: object
+  required: [scheme, alg, key_id, public_key, signature, payload, verified_at]
+  properties:
+    scheme:     {type: string, enum: [ipr-creator-sig-v1]}
+    alg:        {type: string, enum: [Ed25519, ES256]}
+    key_id:     {type: string, example: "ck_3f9a2c7d"}
+    public_key: {type: string, description: "Ed25519: 32 字节原始公钥 base64url；ES256: SPKI DER base64url"}
+    signature:  {type: string, description: "Ed25519: 64 字节；ES256: 64 字节 r||s，均 base64url"}
+    payload:    {type: object, description: "被签名的原始 JSON（见 3.3），服务端原样回显"}
+    nonce:      {type: string}
+    verified_at:{type: string, format: date-time}
+    identity:   {type: object, properties: {level: {enum: [L1_email, L2_phone, L2_passkey, L3_realname]}, bound_at: {format: date-time}}}
+    key_status: {type: string, enum: [active, rotated, revoked]}
+
+PlatformSig:
+  type: object
+  required: [scheme, alg, key_id, signature, signed_at]
+  properties:
+    scheme:    {type: string, enum: [ipr-platform-cert-sig-v1]}
+    alg:       {type: string, enum: [Ed25519]}
+    key_id:    {type: string, example: "pk_2026"}
+    signature: {type: string, base64url}
+    signed_at: {type: string, format: date-time}
+
+<span class="c"># 公钥清单（静态文件 + 仓库镜像）</span>
+GET https://ipr.red/.well-known/ipr-keys.json
+{
+  "issuer": "ipr.red",
+  "keys": [
+    {"key_id":"pk_2026","alg":"Ed25519","public_key":"...","use":"cert-signing","not_before":"2026-01-01","not_after":"2027-01-01","status":"active"},
+    {"key_id":"pk_2025","alg":"Ed25519","public_key":"...","use":"cert-signing","status":"retired"}
+  ]
+}
+<span class="c"># 同时以 DNS TXT 发布指纹：_ipr-keys.ipr.red TXT "v=ipr1 k=..."（防站点被篡改）</span></code></pre>
+
+<h3>3.6 身份绑定分级</h3>
+<table>
+  <thead><tr><th style="width:70px">等级</th><th style="width:170px">绑定方式</th><th>证书上的表述</th><th style="width:90px">阶段</th></tr></thead>
+  <tbody>
+    <tr><td><b>L1</b></td><td>邮箱验证码（P0-1 已有）</td><td>「签名者：邮箱已验证账号（L1）—— 未做实名核验」</td><td>v0.2</td></tr>
+    <tr><td><b>L2-a</b></td><td>手机号短信验证（同一账号）</td><td>「签名者：邮箱 + 手机号已验证账号（L2）」</td><td>v0.2 / P1</td></tr>
+    <tr><td><b>L2-b</b></td><td>Passkey / WebAuthn（设备生物识别）</td><td>「签名者：Passkey 绑定账号（L2）」</td><td>P1</td></tr>
+    <tr><td><b>L3</b></td><td>第三方实名核验（身份证 + 人脸等）</td><td>「签名者：已实名核验账号（L3），核验方：XXX，时间：…」</td><td>P2</td></tr>
+  </tbody>
+</table>
+<div class="note"><b>为什么不做「L2 = 手机验证 = 实名」：</b>手机号实名是运营商侧的事，平台只验证「这个号码现在能收短信」，不能对外称实名。L3 涉及敏感个人信息与第三方核验合规，单独立项。</div>
+
+<h3 id="s3-7">3.7 密钥管理（作者侧）</h3>
+<table>
+  <thead><tr><th style="width:140px">场景</th><th>设计</th></tr></thead>
+  <tbody>
+    <tr><td>生成</td><td>首次提交时在浏览器生成密钥对（<code>Ed25519</code>，特性检测失败降级 <code>ES256</code>）；<b>私钥默认 extractable:false</b>，存入 IndexedDB 供本设备复用。</td></tr>
+    <tr><td>备份</td><td>生成后可选择「导出加密备份」：私钥 PKCS#8 用口令加密——<code>PBKDF2-SHA256（≥ 600,000 轮，随机盐）→ AES-256-GCM</code>，保存为 <code>.iprkey</code> JSON 文件；口令不保存、不可找回。若不备份：清缓存/换设备即丢私钥。</td></tr>
+    <tr><td>换设备</td><td>导入 <code>.iprkey</code> + 口令 → 恢复密钥并登记；或直接「登记新密钥」（旧签名仍有效，证书显示 <code>key rotated</code>）。</td></tr>
+    <tr><td>丢失</td><td><b>不可恢复</b>；已签名的历史证书仍可用旧公钥验证（<b>平台不能、也不应替用户重签</b>）；未来作品用新密钥签。</td></tr>
+    <tr><td>吊销</td><td>用户登录后在「我的密钥」点吊销：需重新验证邮箱/手机 + 输入确认；<code>key_status=revoked</code>、记录 <code>revoked_at</code>；已签历史仍展示「签名时有效，现已吊销」。</td></tr>
+    <tr><td>XSS 防护</td><td>私钥不可导出（默认），页面 CSP 禁第三方脚本，无用户 HTML 渲染；备份文件导出需用户主动点击；文档提醒用户勿在陌生设备导入备份。</td></tr>
+  </tbody>
+</table>
+
+<h3>3.8 平台签名与公钥发布</h3>
+<ul class="tight">
+  <li>平台密钥为 <b>Ed25519</b>，按年轮换（<code>key_id = pk_{year}</code>），旧公钥永久列在清单中（<code>retired</code>）。</li>
+  <li>公钥清单三处发布：<code>https://ipr.red/.well-known/ipr-keys.json</code>、仓库 <code>trust/ipr-keys.json</code>（git 记录首次发布时间，可作时间辅证）、DNS TXT 指纹。</li>
+  <li>签名范围：证书 JSON 去掉 <code>platform_sig</code> 字段后的 JCS 字节（含 <code>creator_sig</code>、<code>time.tsa</code>、<code>anchor</code>）——即平台为「作者签名 + 时间 + 锚定」三者背书其<b>收录与完整性</b>，不为内容合法性或权属背书。</li>
+  <li>私钥保管：生产 Worker Secret + 离线加密备份（两份异地）；避免与数据库同账号可读；轮换前先用新钥试签。</li>
+</ul>
+
+<h3>3.9 验证路径</h3>
+<table>
+  <thead><tr><th style="width:190px">路径</th><th>做什么</th></tr></thead>
+  <tbody>
+    <tr><td>浏览器 <code>/verify</code></td><td>新增「验作者签名 / 验平台签名」：粘贴或读入证书 HTML → 用 WebCrypto 验 Ed25519/ES256 签名 → 显示「签名有效 / 无效」及身份等级。私钥永不离开用户设备。</td></tr>
+    <tr><td>API <code>POST /verify</code></td><td>按证书号 / txid 返回 <code>creator_sig_valid</code>、<code>platform_sig_valid</code>、<code>key_status</code>、<code>identity_level</code>。</td></tr>
+    <tr><td>CLI / 离线</td><td>仓库 <code>tools/verify-sig.mjs</code>（Node 18+，仅用 <code>node:crypto</code>）；证书内附命令；测试向量随仓库发布。</td></tr>
+  </tbody>
+</table>
+
+<h3>3.10 接口与 schema 变更（轨道 B）</h3>
+<table>
+  <thead><tr><th style="width:240px">位置</th><th>变更</th><th style="width:74px">兼容性</th></tr></thead>
+  <tbody>
+    <tr><td><code>POST /keys</code>（新增）</td><td>登记作者公钥，返回 <code>key_id</code></td><td><span class="tag g">新增</span></td></tr>
+    <tr><td><code>GET /keys</code> / <code>POST /keys/{id}/revoke</code>（新增）</td><td>查看 / 吊销自己的密钥</td><td><span class="tag g">新增</span></td></tr>
+    <tr><td><code>POST /works</code></td><td>新增可选 <code>creator_sig</code> 对象</td><td><span class="tag g">只增</span></td></tr>
+    <tr><td><code>WorkDetail</code> / <code>Certificate</code></td><td>新增可选 <code>creator_sig</code>、<code>platform_sig</code>、<code>time</code></td><td><span class="tag g">只增</span></td></tr>
+    <tr><td><code>POST /verify</code> 响应</td><td>新增签名与时间校验字段</td><td><span class="tag g">只增</span></td></tr>
+    <tr><td><code>ErrorCode</code></td><td>新增 <code>SIG_INVALID</code>、<code>KEY_NOT_FOUND</code>、<code>NONCE_REUSED</code></td><td><span class="tag g">只增</span></td></tr>
+    <tr><td><code>openapi.yaml</code></td><td><code>info.version</code> 1.0.0 → <b>1.1.0</b>；变更日志记录</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<h3 id="s3-11">3.11 表述口径变更（上线后才有资格说）</h3>
+<table>
+  <thead><tr><th style="width:180px">表述</th><th style="width:140px">当前（v1.0）</th><th>v0.2 签发并验证通过后</th></tr></thead>
+  <tbody>
+    <tr><td>「作者签名 / 双向签名」</td><td>不可用</td><td>可用，须注明算法（Ed25519 / ES256）与身份等级</td></tr>
+    <tr><td>「双向不可抵赖」</td><td>仅愿景表述，产品页禁用</td><td>可用，但必须同时出现三要素：作者签名有效 + 平台签名有效 + 身份等级；并注明「技术性签名，不等同于可靠电子签名/确权」</td></tr>
+    <tr><td>「已实名」</td><td>禁用</td><td>仅 L3 可用，且写清核验方与时间</td></tr>
+    <tr><td>「防篡改证书」</td><td>可用（指指纹）</td><td>可增强为「离线证书含平台签名，改动可验」</td></tr>
+  </tbody>
+</table>
+
+<h3>3.12 测试向量与互操作</h3>
+<ul class="tight">
+  <li><code>fixtures/sig/vector-ed25519-01.json</code>：用 RFC 8032 官方测试向量之一，固定私钥 / 载荷 / 期望签名；<code>vector-es256-01.json</code> 同构。</li>
+  <li>Node（<code>node:crypto</code>）、浏览器（WebCrypto）、Python（cryptography）三方各写一段验证脚本，结果一致才允许合并。</li>
+  <li>JCS 序列化：引入经过测试的 JCS 实现或自写并按 RFC 8785 用例表验证（数字、Unicode 排序、转义）。</li>
+</ul>
+
+<h3>3.13 实施步骤（轨道 B）</h3>
+<table>
+  <thead><tr><th style="width:64px">步骤</th><th style="width:260px">内容</th><th style="width:80px">工作量</th><th>出口</th></tr></thead>
+  <tbody>
+    <tr><td>W1</td><td>规范与向量：3.3 载荷、JCS、测试向量、三方验证脚本</td><td>1 天</td><td>三端验签结果一致</td></tr>
+    <tr><td>W2</td><td>浏览器端：密钥生成、IndexedDB、加密备份导出 / 导入、签名调用；<code>/publish</code> 接入</td><td>2 天</td><td>Chrome / Safari 最新版可完成签名提交；降级 ES256 可用</td></tr>
+    <tr><td>W3</td><td>服务端：<code>/keys</code>、验签、nonce、错误码、<code>creator_sig</code> 入库与回显</td><td>1.5 天</td><td>伪造签名 / 改标题 / 重放 nonce 均被拒</td></tr>
+    <tr><td>W4</td><td>平台签名、公钥清单（<code>/.well-known</code> + DNS TXT + 仓库）、证书 JSON / HTML 嵌入</td><td>1.5 天</td><td>离线证书可验签；篡改任一字段验签失败</td></tr>
+    <tr><td>W5</td><td><code>/verify</code> 签名验证 UI、<code>verify-sig.mjs</code>、文档与口径更新</td><td>1.5 天</td><td>两条验证路径通过；README / PRD / 对照表同步</td></tr>
+  </tbody>
+</table>
+<p class="small muted">合计约 <b>7.5 人日</b>（不含 L2/L3 身份绑定）；与轨道 A 并行约 2 周完成，合计约 14 人日。可与 P0-1 M4 并行或之后进行。</p>
+
+<h3>3.14 风险</h3>
+<table>
+  <thead><tr><th style="width:220px">风险</th><th>对策</th></tr></thead>
+  <tbody>
+    <tr><td>用户丢私钥 → 以为「证书作废」</td><td>界面与协议明确：丢钥不使已签发证书失效，只影响未来签名；提供加密备份引导；换钥即 <code>rotated</code>。</td></tr>
+    <tr><td>浏览器兼容（WebCrypto Ed25519 支持度不一）</td><td>特性检测 + 自动降级 ES256；双算法服务端都验；<code>/verify</code> 同样双算法。</td></tr>
+    <tr><td>私钥被 XSS / 恶意脚本窃取</td><td>私钥 <code>extractable:false</code>、CSP 无第三方脚本、无用户 HTML 注入、备份导出需显式点击。</td></tr>
+    <tr><td>被误读为「法律认证 / 实名确权」</td><td>证书固定文案写明技术性签名与身份等级；口径变更走 3.11 的三要素门槛；对外材料法务过一遍。</td></tr>
+    <tr><td>平台密钥泄漏</td><td>轮换 + 公钥清单带 <code>not_after</code>；离线备份；泄漏时公告吊销并在清单标 <code>compromised</code>，历史证书标注「该时段平台密钥已吊销」。</td></tr>
+    <tr><td>签名载荷与实际存储不一致（改标题等）</td><td>P0-1 已定提交后不可编辑；服务端验签时核对 <code>payload</code> 与入库字段逐项相等。</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 04 -->
+<h2 id="s4"><span class="n">04</span>兼容性与发布计划</h2>
+<table>
+  <thead><tr><th style="width:120px">阶段</th><th style="width:200px">内容</th><th>兼容性要求 / 出口</th></tr></thead>
+  <tbody>
+    <tr><td><b>1.1.0-alpha</b></td><td>字段与端点先落契约与 mock（<code>fixtures</code> 增补带 <code>time</code> / <code>creator_sig</code> / <code>platform_sig</code> 的样例），不动生产</td><td>旧客户端忽略新字段仍能跑通 quickstart 与 newman；CI 通过</td></tr>
+    <tr><td><b>1.1.0</b></td><td>轨道 A 上线（TSA + 区块时间 + 确认数）→ 轨道 B 上线（作者签名可选 + 平台签名）</td><td>v1.0 客户端不受影响；证书 <code>version</code> 对带签名 / 带 TSA 的证书写 <code>1.2</code>，旧证书仍为 <code>1.0</code> / <code>1.1</code> 且可验证</td></tr>
+    <tr><td><b>文档同步</b></td><td>CEP 逐条对照表更新（数字签名从「未实现」改为「已实现（单方，非多签）」；可信授时从「未实现」改为「部分实现：TSA + 区块时间」）；PRD s17 注记、README、<code>/disclaimer#d8</code> 状态表同步</td><td>对外口径与字段齐步走，不提前宣称</td></tr>
+    <tr><td><b>回滚</b></td><td>新增字段可空，回滚只影响新证书的 <code>tsa</code> / 签名展示；已签发数据不删</td><td>回滚后 <code>/verify</code> 对缺失字段显示「未包含」而不是「无效」</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 05 -->
+<h2 id="s5"><span class="n">05</span>拍板记录（2026-12-20）</h2>
+<table>
+  <thead><tr><th style="width:56px">#</th><th style="width:190px">决策点</th><th>拍板结论</th><th style="width:200px">对方案的影响</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>TSA 供应商</td><td><b>开发期先用公共测试 TSA（FreeTSA 等），备选只用境外免费 TSA；暂不采购境内商业 TSA</b>，正式对外前再评估境内商业 TSA 与 SLA。<code>tsa.provider</code> 必须如实写测试 TSA 名称；开发期证书须标「测试 TSA」，不得标「可信时间戳服务（正式）」。</td><td>零采购成本；证书如实披露；境内商业 TSA 留作上线前评估项</td></tr>
+    <tr><td>2</td><td>TSA 失败时是否放行广播</td><td>沿用建议：<b>等 10 分钟，仍失败则放行广播并标 <code>tsa_missing</code></b>；令牌稍后到达可补写（只增字段，不改已签发事实）。</td><td>可用性与证据完整性的折中；状态可补</td></tr>
+    <tr><td>3</td><td>作者签名是否强制</td><td><b>可选；新注册用户默认开启</b>，老用户手动开启；关闭签名的证书如实标 <code>creator_sig=null</code>。</td><td>不卡住低端浏览器与老用户</td></tr>
+    <tr><td>4</td><td>签名算法</td><td><b>Ed25519 优先、ES256 降级</b>；签名载荷 = JCS 规范化 + 域分离前缀 <code>IPR.RED-CREATOR-SIG-V1</code>。</td><td>前端两套实现；证书标 <code>alg</code></td></tr>
+    <tr><td>5</td><td>身份绑定级别</td><td><b>v0.2 只做 L1（邮箱）</b>；L2 手机 / Passkey 放 P1；L3 实名（含证件核验）单独立项。证书写清 <code>identity_level</code>，不把邮箱当实名。</td><td>合规与开发量可控</td></tr>
+    <tr><td>6</td><td>与 P0-1 的先后</td><td><b>P0-1a 存证闭环先上线（M3）；v0.2 在 M3 后启动，与 P0-1b 支付并行开发。</b></td><td>方案定稿冻结为 v1.0，开发启动待 M3</td></tr>
+  </tbody>
+</table>
+
+<div class="ok" style="margin-top:22px"><b>定稿口径：</b>本方案自 2026-12-20 起冻结为 v1.0，作为 v0.2 开发依据。对外口径不变：仅在双向签名真实上线且验证通过后，才允许使用「双向不可抵赖」类表述，并须同时写明身份等级与「技术性签名，不等同可靠电子签名」限定（见 3.11）。</div>
+
+<footer class="doc">
+  <span>IPR.RED · 共识存证协议 v0.2 · 授时源与创作者数字签名方案 v1.0（已拍板）· 2026-12-20</span><br>
+  待核事项（需法务确认）：《电子签名法》第 13、14 条适用口径；个人信息保护影响评估；公开契约 1.1.0 的字段命名与错误码复核。境内商业 TSA 价格与 SLA 不在开发期，正式对外前再评估。
+</footer>
+
+</div>
+</body>
+</html>

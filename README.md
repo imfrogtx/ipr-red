@@ -10,7 +10,7 @@
 
 本仓库是 IPR.RED「发布即存证」的开源底座：一份可执行的 OpenAPI 3.0.3 契约、一个零依赖本地 mock、一套 29 份样例数据的 fixtures、Postman 集合与三语调用示例。上链网关、自动建页、支付等商业实现不在此仓库，但契约、样例与验算方式全部公开——**先有公共协议，后有商业实现**。
 
-> **当前状态（2026-12-20）**：`api.ipr.red` 与 `*.ipr.red` 二级域名尚未公开上线；网站 `/publish` 与演示证书为**前端原型**（指纹为真实 SHA-256，上链数据为模拟，存证时间取浏览器本机时钟），已加「演示样本」标识。本仓库的 mock + fixtures 是当前可运行的参考实现。`https://ipr.red/verify` 提供本地离线 SHA-256 验算、离线证书 HTML 读取（自动提取指纹）与真实交易号的区块浏览器链接（在线查询待后端上线）。`/terms`、`/privacy` 为原型阶段的用户协议与隐私政策。
+> **当前状态（2026-12-20 更新）**：P0-1a 真实最小闭环后端已上线——`https://api.ipr.red`（邮箱验证码 + 邀请码内测注册、作品提交与人工审核、额度账本、每日 00:30 批次与 Merkle 根、阶段 A 离线签名 PSBT、证书 JSON/HTML、`/v1/verify` 四选一验证）与 `*.ipr.red` 泛解析公开页已部署。**仍处于内部试运行**：钱包地址尚未配置，真实比特币批次尚未跑过；作者签名（v0.2）与授时源按 v0.2 方案在 M3 后排期；`https://ipr.red/publish` 演示页仍为前端原型（上链数据为模拟）。 `https://ipr.red/5min` 为 5 分钟版摘要（只写已核内部机制，外部事实待核）；`/terms`、`/privacy` 为原型阶段用户协议与隐私政策。 协议规则、Merkle 测试向量与证书字段见 [`docs/protocol-publish-to-prove-v0.1.html`](docs/protocol-publish-to-prove-v0.1.html)，零依赖验算工具 `node tools/verify-proof.mjs --test`。
 
 ---
 
@@ -40,6 +40,10 @@
 | [`docs/manifesto-ipr-revolution.html`](docs/manifesto-ipr-revolution.html) | 背景思想：《知识产权革命 · 完整体系》——为什么要把「权威授予」改成「共识 + 数学信用」 |
 | [`docs/manifesto-domain-revolution.html`](docs/manifesto-domain-revolution.html) | 姊妹运动：《域名革命 · 完整体系》（`dnr.pub`）——多后缀平权 |
 | [`docs/org-and-division.html`](docs/org-and-division.html) | **组织与分工规划**：ipr.red（运动层）/ 共识存证协议（公共开源层）/ 天下必治 `tianxia.biz`（商业引擎）三层架构与角色分工 |
+| [`docs/protocol-publish-to-prove-v0.1.html`](docs/protocol-publish-to-prove-v0.1.html) | **发布即存证协议附录 v0.1（P0-1a 定稿）**：指纹归一化、Merkle 规则与测试向量、OP_RETURN 载荷、批次交易与阶段 A/B、证书字段 v1.1、口径红线 |
+| [`docs/prd-p0-1-minimal-loop.html`](docs/prd-p0-1-minimal-loop.html) | **P0-1 真实最小闭环需求清单（v1.0 已拍板）**：范围与原则、需求条目、验收口径、2026-12-20 拍板记录与开工状态 |
+| [`docs/prd-v0.2-tsa-signature.html`](docs/prd-v0.2-tsa-signature.html) | **v0.2 授时源与数字签名方案（v1.0 已拍板）**：TSA 策略（开发期公共测试 TSA / 境外免费）、失败放行口径、作者签名（Ed25519 优先 + JCS + 域分离）、L1 邮箱身份与排期 |
+| [`docs/five-min-summary-framework.html`](docs/five-min-summary-framework.html) | **5 分钟版摘要与事实出处框架（v1.0 已拍板）**：独立页 `/5min`、已核内部机制 R-1/2/3/4/5/11/12、事实清单编号与状态口径 |
 | [`docs/prd-ai-dual-engine.html`](docs/prd-ai-dual-engine.html) | **AI 双引擎 PRD**：创作体检（自查 / 风险提示）+ 点子陪练（追问补全 / 方向启发），含 RAG、输出 schema、护栏与熔断 |
 | [`prompts.yaml`](prompts.yaml) | **AI 双引擎 System Prompt 配置**：两套 prompt、禁用词、注入规则、免责声明，可直接加载 |
 | [`docs/logo-proposals.html`](docs/logo-proposals.html) | **IPR.RED 标志设计稿（16 款）**：字母标 / 印章标 / 对称 R / 翻转 R 等方案与选型记录（图片在 `docs/generated-images/`） |
@@ -59,7 +63,10 @@ node mock-server.js
 # 2) 新开一个终端，跑端到端脚本：13 个接口一条龙（约 1 秒）
 node examples/quickstart.mjs
 
-# 3) Postman：导入集合 + 环境文件，选「IPR.RED · 本地 Mock」，按 01 → 13 顺序 Send
+# 3) 独立验算协议测试向量（Merkle 根 / 证明 / OP_RETURN 载荷）
+node tools/verify-proof.mjs --test
+
+# 4) Postman：导入集合 + 环境文件，选「IPR.RED · 本地 Mock」，按 01 → 13 顺序 Send
 #    postman/ipr-red-publish-to-prove.postman_collection.json
 #    postman/ipr-red-local-mock.postman_environment.json
 ```
@@ -90,8 +97,10 @@ IPR_BASE_URL=https://api.ipr.red/v1 IPR_TOKEN=xxx node examples/quickstart.mjs
 │   └── ipr-red-local-mock.postman_environment.json        配套环境
 ├── tools/build-postman.mjs      集合生成器（改完 fixtures 一键重生成）
 ├── tools/check-links.mjs        文档坏链检查（零依赖）
+├── tools/verify-proof.mjs       协议 v0.1 独立验算工具（Merkle 证明 / 证书 / txid，零依赖）
 ├── tools/validate_openapi.py    OpenAPI / fixtures 校验（CI 用）
 ├── test/smoke.test.mjs          冒烟测试（node:test，零依赖）
+├── test/merkle.test.mjs         Merkle / OP_RETURN 协议测试（含文档测试向量）
 ├── package.json                 npm scripts（mock / test / check / check:links）
 ├── .github/workflows/ci.yml     CI：语法检查 + 测试 + 坏链 + OpenAPI + newman
 ├── CODE_OF_CONDUCT.md / SECURITY.md / CONTRIBUTING.md

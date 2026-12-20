@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPR.RED · P0-1 真实最小闭环 · 需求清单（v1.0 已拍板）</title>
+<style>
+:root{--red:#C0392B;--red-d:#9E2B20;--ink:#1C1C1C;--muted:#6B6B6B;--line:#E8E4DE;--bg:#FBFAF8;--card:#fff;--amber:#8A4B00;--amber-bg:#FFF4E5;--amber-bd:#F0D9B5;--green:#1E7A3C;--green-bg:#F2FAF4;--green-bd:#BFE3CB}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:15px;line-height:1.82;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 26px 90px}
+header.doc{border-bottom:3px solid var(--ink);padding-bottom:22px;margin-bottom:8px}
+.kick{display:inline-block;font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--red);border:1px solid #F1C4BC;border-radius:20px;padding:3px 13px;margin-bottom:14px;background:#fff}
+h1{font-size:34px;line-height:1.25;letter-spacing:-.01em;margin:0 0 10px;font-weight:800}
+h1 em{font-style:normal;color:var(--red)}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 16px;max-width:860px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:var(--muted);margin-top:12px}
+.meta b{color:var(--ink);font-weight:600}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:22px 0 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px 18px;font-size:13.5px}
+nav.toc a{color:#333;text-decoration:none;padding:3px 0;border-bottom:1px dashed transparent}
+nav.toc a:hover{color:var(--red);border-bottom-color:#F1C4BC}
+nav.toc a b{display:inline-block;width:24px;color:var(--red);font-weight:700}
+h2{font-size:22px;margin:46px 0 14px;padding-top:16px;border-top:2px solid var(--ink);letter-spacing:-.005em;scroll-margin-top:16px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-size:13px;color:var(--red);font-weight:800;letter-spacing:.05em;flex:none}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--ink)}
+h3::before{content:"▍";color:var(--red);margin-right:2px}
+p{margin:8px 0}
+.lead{font-size:16.5px;line-height:1.9}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);margin:12px 0 18px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th{background:#262626;color:#fff;text-align:left;padding:9px 11px;font-weight:600;font-size:13px;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:8px 11px;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:#FCFBF9}
+td code,li code,p code{white-space:nowrap}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;background:#F1EDE7;padding:1px 5px;border-radius:4px;font-size:12.5px;color:#2A2A2A}
+pre{background:#1F1F1F;color:#E6E6E6;padding:15px 17px;border-radius:10px;overflow-x:auto;font-size:12.5px;line-height:1.75;margin:12px 0 18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre code{background:none;padding:0;color:inherit;font-size:inherit;white-space:pre}
+.b{display:inline-block;font-size:11.5px;font-weight:800;line-height:1.6;border-radius:4px;padding:0 6px;letter-spacing:.02em;white-space:nowrap}
+.p0{background:#FBE7E4;color:#A93226}
+.p1{background:#FFF3D6;color:#8A5B00}
+.p2{background:#EEF2F7;color:#3B536E}
+.blk{background:#1C1C1C;color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 19px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.note{background:var(--amber-bg);border:1px solid var(--amber-bd);color:var(--amber);border-radius:10px;padding:11px 16px;font-size:13.5px;line-height:1.8;margin:12px 0}
+.ok{background:var(--green-bg);border:1px solid var(--green-bd);color:var(--green);border-radius:10px;padding:11px 16px;font-size:13.5px;line-height:1.8;margin:12px 0}
+.warn{background:#FDF2F0;border:1px solid #F5C6C0;color:#922B21;border-radius:10px;padding:11px 16px;font-size:13.5px;line-height:1.8;margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .t{font-size:12px;color:var(--muted);letter-spacing:.06em;font-weight:700;margin-bottom:4px}
+.kpi .v{font-size:21px;font-weight:800;letter-spacing:-.01em}
+.kpi .d{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:2px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:20px;padding:1px 9px;border:1px solid var(--line);background:#fff;color:#555;white-space:nowrap}
+.tag.r{border-color:#F1C4BC;color:var(--red)}
+.tag.g{border-color:var(--green-bd);color:var(--green)}
+ul.tight{margin:6px 0 12px;padding-left:21px}
+ul.tight li{margin:3px 0}
+ol.q{margin:8px 0 14px;padding-left:22px}
+ol.q li{margin:6px 0}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:14px 0 20px}
+.flow .st{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:118px;flex:1;font-size:12.5px;line-height:1.6}
+.flow .st b{display:block;font-size:13px;margin-bottom:2px}
+.flow .st i{font-style:normal;color:var(--muted);font-size:11.5px;font-family:ui-monospace,Menlo,monospace}
+.flow .ar{display:flex;align-items:center;padding:0 6px;color:var(--red);font-weight:800;font-size:15px}
+.flow .st.hl{border-color:#F1C4BC;background:#FFF8F6}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+footer.doc{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.8}
+@media(max-width:860px){nav.toc{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.wrap{padding:26px 16px 70px}h1{font-size:27px}.flow .ar{display:none}.flow .st{min-width:calc(50% - 8px);margin:4px}}
+@media print{body{background:#fff}nav.toc{display:none}.wrap{padding:0}h2{page-break-after:avoid}table,.card,.note{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <span class="kick">IPR.RED · P0-1 · REAL MINIMAL LOOP · v1.0</span>
+  <h1>P0-1 <em>真实最小闭环</em> · 需求清单</h1>
+  <p class="sub">把 ipr.red 从「前端原型」推进到「一个真实用户提交一件真实作品，拿到一个真实比特币交易号，任何人可在公开区块链与独立脚本上验证」的最小可运行系统；并把收款作为可并行准备的条件工作项。</p>
+  <div class="meta">
+    <span>版本 <b>v1.0 已拍板</b></span>
+    <span>日期 <b>2026-12-20</b></span>
+    <span>上游 <b>发布即存证 PRD · 收费方案 PRD · openapi.yaml 1.0.0</b></span>
+    <span>下游 <b>v0.2 授时与签名方案（另行）</b></span>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s0"><b>00</b>一页速览</a>
+  <a href="#s1"><b>01</b>闭环定义与范围</a>
+  <a href="#s2"><b>02</b>角色与状态机</a>
+  <a href="#s3"><b>03</b>需求清单</a>
+  <a href="#s4"><b>04</b>接口清单</a>
+  <a href="#s5"><b>05</b>最小数据模型</a>
+  <a href="#s6"><b>06</b>非功能需求</a>
+  <a href="#s7"><b>07</b>成本估算</a>
+  <a href="#s8"><b>08</b>里程碑与人力</a>
+  <a href="#s9"><b>09</b>验收标准</a>
+  <a href="#s10"><b>10</b>风险与对策</a>
+  <a href="#s11"><b>11</b>拍板记录</a>
+</nav>
+
+<!-- ============================================================ 00 -->
+<h2 id="s0"><span class="n">00</span>一页速览</h2>
+<p class="lead"><b>目标一句话：</b>让「发布即存证」第一次真的发生——不是演示样本，而是<b>一笔能在 mempool.space 上查到的比特币交易</b>，其 <code>OP_RETURN</code> 解码后等于批次 Merkle 根，该根包含用户作品的 SHA-256，任何人都能独立复算。</p>
+
+<div class="grid3" style="margin-top:14px">
+  <div class="kpi"><div class="t">闭环定义（7 步）</div><div class="v" style="font-size:14px;line-height:1.75;font-weight:700">登录 → 提交 → 审核 → 扣额度 → 批次上链 → 正式证书 → 公开页 + 可验证</div><div class="d">任一步缺失都不算闭环；全链路可被第三方独立验证。</div></div>
+  <div class="kpi"><div class="t">范围红线（本轮不做）</div><div class="v" style="font-size:14px;line-height:1.75;font-weight:700">订阅 / 团队 / Webhook / 发票 / 第三方 TSA 授时 / 创作者签名 / 加盐承诺 / AI 双引擎</div><div class="d">均已在 PRD 或 v0.2 方案中登记，不挤进 P0-1。</div></div>
+  <div class="kpi"><div class="t">预计工期</div><div class="v">3 周 <span style="font-size:13px;font-weight:600;color:var(--muted)">（不含支付）</span></div><div class="d">存证闭环 M0–M3；支付闭环 M4 另加 1.5–2 周，依赖商户号。</div></div>
+</div>
+
+<div class="ok"><b>本清单的使用方式：</b>每一条需求都有编号（<code>FR-模块-序号</code>），可直接拆成 Issue / 任务卡；<b>P0</b> 为上线阻断项，<b>P1</b> 为上线后两周内补齐项，<b>P2</b> 为明确不做（登记以防蔓延）。第 09 节的验收标准与需求编号一一对应。</div>
+
+<!-- ============================================================ 01 -->
+<h2 id="s1"><span class="n">01</span>闭环定义与范围</h2>
+
+<h3>1.1 九步主链路（目标态）</h3>
+<div class="flow">
+  <div class="st"><b>① 进入</b><i>/publish</i>打开即用，说明文字去掉「原型演示中」</div><div class="ar">→</div>
+  <div class="st"><b>② 登录</b><i>AUTH</i>邮箱验证码 + 内测邀请码</div><div class="ar">→</div>
+  <div class="st"><b>③ 提交</b><i>SUB</i>浏览器算 SHA-256，服务端复算</div><div class="ar">→</div>
+  <div class="st"><b>④ 审核</b><i>REV</i>机审 + 人工工作台</div><div class="ar">→</div>
+  <div class="st"><b>⑤ 扣额度</b><i>QUO</i>审核通过才冻结 1 件</div><div class="ar">→</div>
+  <div class="st hl"><b>⑥ 批次上链</b><i>ANC</i>每日批次，Merkle 根写入 OP_RETURN</div><div class="ar">→</div>
+  <div class="st hl"><b>⑦ 签发证书</b><i>CERT</i>1 确认即签发正式版（真实 txid）</div><div class="ar">→</div>
+  <div class="st"><b>⑧ 公开页</b><i>slug.ipr.red</i>自动生成，下架 410</div><div class="ar">→</div>
+  <div class="st"><b>⑨ 验证</b><i>/verify</i>本地离线 + 在线按证书号/txid 查询</div>
+</div>
+
+<h3>1.2 范围切分：两个闭环，分开验收</h3>
+<table>
+  <thead><tr><th style="width:150px">工作流</th><th>包含</th><th style="width:150px">上线前置条件</th><th style="width:120px">建议节奏</th></tr></thead>
+  <tbody>
+    <tr><td><b>P0-1a 存证闭环</b><br><span class="tag g">先上线</span></td><td>账号、提交、审核、额度（仅免费首件 + 邀请码赠送次数）、真实上链、证书、公开页、验证、管理后台、告警备份。等价于「真实后端最小闭环（免费限量）」，用内测邀请制控制审核与风险。</td><td>Cloudflare Workers Paid、邮件发送渠道、一个小额比特币钱包（阶段 A 可人工离线签名）</td><td>3 周</td></tr>
+    <tr><td><b>P0-1b 收款闭环</b><br><span class="tag r">条件项</span></td><td>订单、微信 / 支付宝拉起支付、回调验签幂等、主动查单、关单、退款、对账、单次 ¥9.9 与免费首件联动。订阅（创作者 / 机构）不在本轮。</td><td><b>经营主体 + 微信支付 / 支付宝商户号</b>（依赖外部审批，不可由开发压缩）</td><td>材料第 1 周启动；开发 1.5–2 周，可与 a 并行</td></tr>
+  </tbody>
+</table>
+<div class="note"><b>为什么这样切：</b>收费 PRD 第 05 章已写明「未具备经营主体与商户号前只展示价格、不拉起真实支付」。把收款从存证闭环里拆出来，可以让真实上链提前 2 周上线并获得第一批真实数据；支付一旦就绪，按 J 模块清单直接接上，不改动已上线部分。</div>
+
+<h3>1.3 架构建议（最小可实现）</h3>
+<table>
+  <thead><tr><th style="width:170px">组件</th><th style="width:250px">选型建议</th><th>职责与理由</th></tr></thead>
+  <tbody>
+    <tr><td>计算 / API</td><td>Cloudflare Workers（付费版，$5/月）</td><td>与现有 Pages 同账号同区域，零服务器运维；承载 <code>api.ipr.red/*</code>、管理后台接口与公开页渲染。</td></tr>
+    <tr><td>数据库</td><td>Cloudflare D1（SQLite）</td><td>作品、额度账本、批次、订单；单库 <code>works</code> 行数在 P0 量级（内测 &lt; 1 万件）完全够用；每日导出备份。</td></tr>
+    <tr><td>文件存储</td><td>Cloudflare R2</td><td>公开档原文件、证书归档、数据库备份；预签名直传，服务端不中转大文件。</td></tr>
+    <tr><td>异步与定时</td><td>Cron Triggers + Queues</td><td>每日批次构建（00:30）、tx 确认轮询（每 2 分钟）、额度月度重置、30 天到期下架、告警检查。</td></tr>
+    <tr><td>工作台前端</td><td>Workers 静态资源（同一 Worker）</td><td><code>api.ipr.red/admin</code> 审核台 / 批次台 / 钱包台；仅管理员邮箱 + 独立口令（2FA 可后置），不暴露到主站导航。</td></tr>
+    <tr><td>公开页路由</td><td>Worker Route <code>*.ipr.red/*</code> + 泛解析 DNS（代理开启）</td><td>点前缀 <code>slug.ipr.red</code> 渲染该作品公开页；<code>ipr.red</code> 与 <code>www.ipr.red</code> 仍走现有 Pages 静态站（路由优先级低于精确域名规则）。</td></tr>
+    <tr><td>比特币</td><td>广播 / 查询走 Esplora API（mempool.space 或 blockstream.info）；签名在 Worker 内完成（<code>@scure/btc-signer</code> 或 <code>bitcoinjs-lib</code>）</td><td>P0 不自建全节点；API 失败时可切换备用 Esplora，两个都不可用则告警暂停广播。阶段 A 可在运营机离线签名。</td></tr>
+    <tr><td>邮件</td><td>境内可送达的事务邮件服务（阿里云邮件推送 / 腾讯云 SES 等）或 Resend（海外）</td><td>仅用于登录验证码与状态通知；日量小。国内邮箱（QQ / 163）送达率是选型关键。</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 02 -->
+<h2 id="s2"><span class="n">02</span>角色与状态机</h2>
+
+<h3>2.1 角色</h3>
+<table>
+  <thead><tr><th style="width:130px">角色</th><th>能做什么</th><th style="width:220px">权限边界</th></tr></thead>
+  <tbody>
+    <tr><td>访客</td><td>浏览公开页、调用公开查询与 <code>/verify</code>、看价格页</td><td>不能提交、不能看他人私密作品</td></tr>
+    <tr><td>注册用户</td><td>提交、查询自己的作品与证书、下载证书、下架自己的作品、举报、创建订单（P0-1b）</td><td>仅本人数据；免费首件终身 1 件（邀请码可赠额外次数）</td></tr>
+    <tr><td>审核员</td><td>看审核队列、通过 / 拒绝并填原因、处理举报</td><td>看不到正文以外的用户隐私数据；操作全部写审计日志</td></tr>
+    <tr><td>上链运营</td><td>看批次与钱包余额、手动加批、重试失败批次、查看签名队列</td><td>不能改作品内容与审核结论；资金动作双人确认（P0 可邮件确认）</td></tr>
+    <tr><td>系统</td><td>Cron 构建批次、轮询确认、到期下架、告警</td><td>只走内部任务接口，不暴露公网</td></tr>
+  </tbody>
+</table>
+
+<h3>2.2 作品状态机（沿用接口契约，唯一事实来源）</h3>
+<pre><code>draft ──提交──▶ reviewing ──通过──▶ queued ──纳入批次──▶ broadcasting ──1 确认──▶ anchored ──下架──▶ takedown
+                    │                                      │
+                    └──拒绝──▶ rejected（不扣额度、不留正文）  └──广播失败且重试超限──▶ failed（返还额度）
+                                                                      failed ──重新排队──▶ queued</code></pre>
+<table>
+  <thead><tr><th style="width:150px">状态</th><th>含义</th><th style="width:250px">进入条件 / 下一步</th></tr></thead>
+  <tbody>
+    <tr><td><code>reviewing</code></td><td>已受理，等待审核</td><td>提交成功；→ <code>queued</code>（通过）/ <code>rejected</code>（拒绝）</td></tr>
+    <tr><td><code>queued</code></td><td>已通过审核并冻结额度，等待打包</td><td>进入批次时 → <code>broadcasting</code></td></tr>
+    <tr><td><code>broadcasting</code></td><td>批次已构建并广播（或待广播），txid 可能已有、区块高度未定</td><td>1 确认 → <code>anchored</code>；多次重试失败 → <code>failed</code></td></tr>
+    <tr><td><code>anchored</code></td><td>已确认，签发正式证书；记录 <code>confirmations</code> 与 <code>block_hash</code></td><td>终态；6 确认后标 <code>finalized=true</code>（只加字段，不加状态）</td></tr>
+    <tr><td><code>rejected</code></td><td>审核未通过</td><td>原因可见；不改扣费；可复制修改后作为新作品重提</td></tr>
+    <tr><td><code>failed</code></td><td>上链失败（重试超限）</td><td>自动返还额度；运营可「重试」重新入队</td></tr>
+    <tr><td><code>takedown</code></td><td>已下架（作者主动 / 违规 / 到期）</td><td>公开页 410；链上记录不可撤</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 03 -->
+<h2 id="s3"><span class="n">03</span>需求清单</h2>
+<p class="small muted">优先级：<span class="b p0">P0</span> 上线阻断 ｜ <span class="b p1">P1</span> 上线后两周内 ｜ <span class="b p2">P2</span> 本轮明确不做。每条需求描述本身即验收口径，第 09 节给出端到端验收。</p>
+
+<h3>A · 账号与鉴权（AUTH）</h3>
+<table>
+  <thead><tr><th style="width:72px">编号</th><th>需求</th><th style="width:56px">优先级</th></tr></thead>
+  <tbody>
+    <tr><td><code>A-01</code></td><td>邮箱验证码注册 / 登录：6 位数字码，10 分钟有效，一次性使用；内测期注册需填邀请码（邀请码由后台生成，可设使用次数与有效期）。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>A-02</code></td><td>令牌：JWT access token 15 分钟（<code>sub=user_id, scope</code>）+ refresh token 30 天（存 DB 可吊销；放 <code>api.ipr.red</code> 域下 httpOnly、Secure、SameSite=Lax Cookie）。前端内存持有 access token。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>A-03</code></td><td>账号状态：<code>normal / suspended / closed</code>；<code>suspended</code> 账号所有写接口返回 403。记录邮箱验证时间、注册 IP（脱敏后 /24）与 UA。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>A-04</code></td><td>限流：同邮箱验证码 60 秒 1 次、每日 10 次；同 IP 每日 50 次；同邮箱连续输错 5 次锁 15 分钟；触发返回 429 并带 <code>Retry-After</code>。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>A-05</code></td><td>管理员认证独立于用户体系：管理员邮箱 + 强口令 + 独立会话（8 小时）；管理接口仅接受管理员会话，用户 JWT 一律 403；管理员操作全部写审计日志。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>A-06</code></td><td>账号停用 / 注销：停用后登录被拒、公开页按规则保留；注销后邮箱不可复用，作品按《隐私政策》处理（下架公开页，保留指纹与链上记录）。</td><td><span class="b p1">P1</span></td></tr>
+  </tbody>
+</table>
+
+<h3>B · 提交、指纹与上传（SUB）</h3>
+<table>
+  <thead><tr><th style="width:72px">编号</th><th>需求</th><th style="width:56px">优先级</th></tr></thead>
+  <tbody>
+    <tr><td><code>B-01</code></td><td>文本提交：浏览器用 Web Crypto 计算 SHA-256 并随请求提交；服务端按<b>同一归一化规则</b>（UTF-8，仅 <code>\r\n</code> → <code>\n</code>，不 trim、不改标点）复算，不一致返回 <code>422 HASH_MISMATCH</code>；服务端计算结果为唯一准绳。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>B-02</code></td><td>文件上传：<code>POST /uploads</code> 返回 R2 预签名 URL 与 <code>file_id</code>；单文件 ≤ 20 MB；白名单 <code>text/plain, text/markdown, application/pdf, image/png, image/jpeg, image/webp</code>；上传完成后服务端流式复算 SHA-256 与声明值比对。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>B-03</code></td><td>私密档（<code>visibility=private</code>）：正文 / 原文件校验后<b>不持久化</b>（对象即删、正文不写入 D1），仅保存指纹与元数据；界面明确提示「正文不保存，请自行留底；公开的只是指纹」。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>B-04</code></td><td>公开档：正文（≤ 200 KB 文本）存 D1；文件对象存 R2；公开页读取展示。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>B-05</code></td><td>幂等去重：同一用户 24 小时内提交相同 <code>hash</code> → 返回已有作品与状态（200），不新建、不重复扣额度。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>B-06</code></td><td>slug / 地址：默认 <code>work-{8 位 hex}</code>；可选自定义 slug（正则 <code>^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$</code>），保留词黑名单（<code>www api admin verify mail status</code> 等）返回 409 <code>SLUG_TAKEN</code>；<code>addr = {slug}.ipr.red</code>。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>B-07</code></td><td>提交即校验：<code>title</code>（≤ 200）、<code>author</code>（≤ 100）、<code>type</code> 枚举、<code>agree_terms</code> 必须为 <code>true</code> 且记录同意的协议版本号与时间；不满足 400。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>B-08</code></td><td>提交后不可编辑（标题、作者、正文均不可改），只能下架后重新提交；保证证书指纹与内容始终一致。</td><td><span class="b p0">P0</span></td></tr>
+  </tbody>
+</table>
+
+<h3>C · 审核（REV）</h3>
+<table>
+  <thead><tr><th style="width:72px">编号</th><th>需求</th><th style="width:56px">优先级</th></tr></thead>
+  <tbody>
+    <tr><td><code>C-01</code></td><td>机审：提交时同步执行——类型 / 大小 / 空内容校验，敏感词与黑名单（可配置表）命中 → 直接拒绝并给出原因；含大量 URL / 疑似垃圾 → 转人工并标记。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>C-02</code></td><td>人工审核工作台：队列（先到先审）、展示标题 / 作者 / 正文预览 / 指纹、通过 / 拒绝（必填原因）、按 ID 搜索；内测期承诺 24 小时内处理，超时告警。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>C-03</code></td><td>审核拒绝：<code>status=rejected</code>、记录原因、<b>不扣额度、不留存正文</b>（公开档正文一并删除）、不入链；用户端可看到原因并一键复制原文重提。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>C-04</code></td><td>举报：<code>POST /reports</code> 开放（限流），生成工单；管理后台处理（下架 / 驳回 / 转审核），48 小时处理承诺；处理结果写入审计日志。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>C-05</code></td><td>抽检：对已通过作品按 5% 随机抽检（日任务生成抽检清单）；事后发现违规走下架流程，并在免责声明与协议中已有告知。</td><td><span class="b p1">P1</span></td></tr>
+  </tbody>
+</table>
+
+<h3>D · 额度（QUO）</h3>
+<table>
+  <thead><tr><th style="width:72px">编号</th><th>需求</th><th style="width:56px">优先级</th></tr></thead>
+  <tbody>
+    <tr><td><code>D-01</code></td><td>三类账本：<code>free_first</code>（免费首件，每账号终身 1 次）、<code>gift</code>（邀请码 / 活动赠送次数，带过期时间）、<code>single</code>（单次购买，P0-1b 启用，永久有效）。扣减顺序：<b>gift → single → free_first</b>（有期限的先消耗，终身一次的最后动用，见下方说明）。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>D-02</code></td><td>扣减时机：审核通过、进入 <code>queued</code> 时，在同一事务内冻结并扣减 1 件，写 <code>quota_ledger</code> 负向流水（<code>ref=work_id</code>）；无额度返回 <code>402 QUOTA_EXCEEDED</code>。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>D-03</code></td><td>返还：进入 <code>failed</code> 时自动返还 1 件（写正向流水，<code>reason=anchor_failed</code>，幂等由 <code>ref+reason</code> 唯一约束保证）；返还后运营重试成功，再次扣减。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>D-04</code></td><td>幂等：<code>quota_ledger</code> 对 <code>(user_id, ref, reason)</code> 唯一；同一作品不重复扣减或重复返还。余额字段冗余在 <code>users</code> 表并由流水校验，每日对账脚本核对。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>D-05</code></td><td>限流：单账号并发提交 ≤ 3；未付费账号 20 件/日；触发 429。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>D-06</code></td><td>订阅周期额度（创作者 ≤ 1000 件/月、机构 5000 件/年、月度重置、超额提示、加量包）——按收费 PRD 第 03 章，待 P1 用户端一起开。</td><td><span class="b p1">P1</span></td></tr>
+  </tbody>
+</table>
+<div class="note"><b>扣减顺序说明：</b>收费 PRD 规定的顺序是「套餐周期额度 → 单次次数 → 赠送额度」。P0-1a 只有 <code>gift</code> 与 <code>free_first</code> 两类：推荐<b>先用 gift（有期限）再动 free_first（终身一次、无期限）</b>，避免赠送次数过期浪费；这与「有期限的先消耗」的财务直觉一致，需在 PRD 第 03 章补一行说明而非改原则。</div>
+
+<h3>E · 真实上链（ANC）—— 本轮的核心</h3>
+<table>
+  <thead><tr><th style="width:72px">编号</th><th>需求</th><th style="width:56px">优先级</th></tr></thead>
+  <tbody>
+    <tr><td><code>E-01</code></td><td>批次构建：每日 00:30（北京时间）Cron 取所有 <code>queued</code> 作品成一个批次；当日累计 ≥ 50 件可由运营手动加批；单批上限 5000 件（理论容量，无实际压力）；空队列不发交易。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>E-02</code></td><td>Merkle 树规则（写入协议文档，v0.1 附录）：叶子 <code>leaf_i = SHA-256(0x00 ‖ hash_i_bytes)</code>；内部节点 <code>SHA-256(0x01 ‖ left ‖ right)</code>；奇数节点复制末尾；证明项 <code>{h, pos: L|R}</code> 与现有 <code>MerkleProofItem</code> 对齐；无作品不构建。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>E-03</code></td><td>OP_RETURN 载荷（协议文档定稿）：<code>OP_RETURN</code> 输出数据 = <code>"IPR\x01"</code>（4 字节魔数 + 版本）‖ 32 字节 <code>merkle_root</code>，共 36 字节；输出金额 0；交易另有一个找零输出回到钱包地址。<b>链上不写任何标题、作者、指纹原文。</b></td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>E-04</code></td><td>交易构造与费率：输入选择（最大 UTXO 优先，避免碎片）、<code>nSequence</code> 设 RBF、费率取 mempool.space <code>/v1/fees/recommended</code> 的 <code>halfHourFee</code>，下限 2 sat/vB、上限 20 sat/vB，且单批手续费硬上限 5000 sats；拿到费率失败用上次缓存值并告警。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>E-05</code></td><td>阶段 A（先跑通）：Worker 生成待签交易（PSBT），运营在离线机用钱包脚本签名并广播，回填 txid；阶段 B（自动化）：小额热钱包私钥放 Worker Secret（加密存储），Cron 自动签名广播；余额低于 0.002 BTC 或单日手续费超过 5000 sats 告警。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>E-06</code></td><td>确认跟踪：每 2 分钟轮询未决批次 tx 状态；<b>1 确认</b>即置作品 <code>anchored</code> 并签发正式证书（记录 <code>confirmations=1</code>）；继续跟踪至 6 确认置 <code>finalized=true</code>；界面文案区分「已上链（1 确认）」与「最终确认（≥6 确认）」。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>E-07</code></td><td>重组处理：记录 <code>block_hash</code>；若已确认批次的块在链上消失（同高度块哈希变化或 tx 回到 mempool），批次回 <code>broadcasting</code>、作品回退 <code>broadcasting</code> 重新等待确认，证书撤回重发并告警；若 tx 彻底丢失，重新广播或换新批次并更新证明。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>E-08</code></td><td>失败与重试：广播失败 3 次（间隔 1 / 5 / 15 分钟）→ 批次置 <code>failed</code>，作品 <code>failed</code> 并返还额度；未进 mempool 的 tx 视为「未广播」并检查；运营可在批次台一键重试（重新入队，消耗额度再扣）。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>E-09</code></td><td>测试网先行：先在 Bitcoin testnet4 完成至少 3 个批次、5 件作品的端到端，包括人为制造一次重试与一次下架；确认无误后切主网。<b>这是切主网的门禁。</b></td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>E-10</code></td><td>批次公开查询：<code>GET /anchor/batches/{id}</code> 返回 merkle_root、txid、block_height、block_hash、block_time、confirmations、status、item_count、explorer_url。不新增按作品查批次的公开端点：Merkle 证明由证书与作品详情返回，公开批次接口不暴露作品 ID 列表。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>E-11</code></td><td>独立验证脚本：仓库 <code>tools/verify-proof.mjs</code>，输入 <code>hash / merkle_proof / merkle_root / txid</code>，不依赖本平台任何服务：重算 leaf → 重算 root → 比对 → 调 Esplora 取 tx 的 <code>OP_RETURN</code> 数据 → 比对根与区块高度。写进 README 与证书说明。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>E-12</code></td><td>钱包与 UTXO 管理：<code>wallet_utxos</code> 表跟踪 utxo、状态、所属批次；每次广播前后更新；钱包余额 / 待确认找零可查；私钥/助记词<b>永不进仓库、永不进日志、永不回显</b>；阶段 A 离线机助记词纸质备份，阶段 B 热钱包仅存小额（≤ 0.01 BTC）。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>E-13</code></td><td>地址复用与隐私：每批找零回同一钱包地址（P0 接受，简化 UTXO）；后续可改每批新地址（P1）。</td><td><span class="b p1">P1</span></td></tr>
+  </tbody>
+</table>
+
+<h3>F · 证书与公开页（CERT）</h3>
+<table>
+  <thead><tr><th style="width:72px">编号</th><th>需求</th><th style="width:56px">优先级</th></tr></thead>
+  <tbody>
+    <tr><td><code>F-01</code></td><td>证书编号：<code>IPR-{YYYYMMDD}-{hash 前 8 位大写}</code>，唯一索引；提交成功即分配（回执版可见），锚定后不变。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>F-02</code></td><td>证书 JSON：在 v1.0 结构上<b>只增不改</b>——<code>anchor</code> 增加 <code>confirmations / block_hash / block_time / finalized</code>，顶层增加 <code>time_source</code>（见 v0.2 方案），<code>certificate.version</code> 写 <code>1.1</code>；保留所有旧字段。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>F-03</code></td><td>回执版 vs 正式版：未锚定时下载的是<b>回执版</b>（明确写「已受理，未上链」）；锚定后为<b>正式版</b>，含真实 txid、区块高度、区块哈希、Merkle 证明、浏览器链接；<b>去掉所有演示水印与随机数据</b>。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>F-04</code></td><td>离线 HTML 证书：单文件自包含（CSS / 图片 base64 内联、无任何外部请求、带 CSP meta），断网可打开；含「校验步骤」与独立脚本用法；页脚「存证服务 · 非法律意见 · 不替代版权登记」。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>F-05</code></td><td>公开页 <code>https://{slug}.ipr.red</code>：展示标题、作者、类型、正文（公开档）或「私密存证，正文不公开」、指纹、证书编号、存证时间、锚定状态（未上链 / 已上链 1 确认 / 最终确认）、区块浏览器链接、下载证书按钮、「非法律意见」标注、举报入口。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>F-06</code></td><td>页面语义：不存在 slug → 404；已下架 / 到期 → <b>410</b>（显示下架说明与「链上记录仍可验证」）；<code>private</code> 作品不生成公开页，直接 404。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>F-07</code></td><td>下架：作者在「我的作品」发起，填原因（≤ 500 字）；<code>status=takedown</code>、记录 <code>takedown_at</code>、公开页立即 410、证书仍可下载（标注「已下架」）；链上记录保留。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>F-08</code></td><td>免费档 30 天保留：Cron 每日扫描 <code>created_at + 30 天</code> 的免费档作品，自动转 <code>takedown</code>（<code>reason=expired</code>），提前 3 天站内提示；已付费 / 赠送档不适用。</td><td><span class="b p1">P1</span></td></tr>
+    <tr><td><code>F-09</code></td><td>页面性能与 SEO：公开页 SSR 输出（Worker 返回 HTML），含 <code>&lt;title&gt;</code>、description、OG 标签、<code>canonical</code>；<code>robots</code> 允许抓取公开作品页，<code>private</code> 不生成。</td><td><span class="b p1">P1</span></td></tr>
+  </tbody>
+</table>
+
+<h3>G · 验证（VER）</h3>
+<table>
+  <thead><tr><th style="width:72px">编号</th><th>需求</th><th style="width:56px">优先级</th></tr></thead>
+  <tbody>
+    <tr><td><code>G-01</code></td><td><code>POST /verify</code> 真实现：按 <code>content</code> / <code>hash</code> / <code>cert_no</code> / <code>txid</code> 任一查询，返回是否匹配、作品是否存在、锚定状态与时间；<code>content</code> 归一化与 B-01 完全一致。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>G-02</code></td><td><code>/verify</code> 页面接在线查询：保留现有本地离线验算与离线证书读取；新增「按证书号 / txid 在线查询」；CSP <code>connect-src</code> 增加 <code>https://api.ipr.red</code>。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>G-03</code></td><td>证书 <code>verify_url</code> 指向带参数的 <code>https://ipr.red/verify?cert_no=...</code>，页面自动查询并展示结果；演示证书的旧 <code>verify_url</code> 仍能落到验算页。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>G-04</code></td><td>第三方验证文档：文档给出 3 条不依赖本站的验证路径（① 区块浏览器看 OP_RETURN 十六进制 → ② 独立脚本重算 Merkle → ③ 对照证书指纹），并写明每条路径的局限（只证明存在与时间，不证明权属）。</td><td><span class="b p0">P0</span></td></tr>
+  </tbody>
+</table>
+
+<h3>H · 运营后台（ADM）</h3>
+<table>
+  <thead><tr><th style="width:72px">编号</th><th>需求</th><th style="width:56px">优先级</th></tr></thead>
+  <tbody>
+    <tr><td><code>H-01</code></td><td>审核台（见 C-02）与举报工单（见 C-04）同一后台。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>H-02</code></td><td>批次台：当日待打包数 / 批次列表（状态、txid、区块高度、确认数、手续费 sats、条目数）/ 手动加批按钮 / 失败重试按钮 / 钱包余额与最近 UTXO。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>H-03</code></td><td>用户与账本：按邮箱查用户、额度余额与流水；邀请码生成与管理（次数、有效期、已用数）。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>H-04</code></td><td>审计日志：<code>actor / action / target / before / after / ip / at</code>，覆盖审核、下架、加批、重试、额度调整、管理员登录、订单操作（P0-1b）。只读、不可改。</td><td><span class="b p0">P0</span></td></tr>
+  </tbody>
+</table>
+
+<h3>I · 可观测与运维（OPS）</h3>
+<table>
+  <thead><tr><th style="width:72px">编号</th><th>需求</th><th style="width:56px">优先级</th></tr></thead>
+  <tbody>
+    <tr><td><code>I-01</code></td><td>告警（邮件 / Webhook 到飞书群）：批次广播失败、连续 2 次重试失败、钱包余额 &lt; 0.002 BTC、单批手续费 &gt; 5000 sats、审核积压 &gt; 50 件或最久 &gt; 12h、5xx 率 &gt; 1%（5 分钟窗口）、证书生成失败、Cron 未按时执行（心跳）。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>I-02</code></td><td>备份：D1 每日导出 JSON / SQL 到 R2，保留 30 天；R2 关键数据（作品文件、证书归档）开启版本控制；每季度做一次恢复演练（恢复到一个临时库并校验作品数一致）。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>I-03</code></td><td>日志合规：应用日志不记录正文、验证码、token 全量、私钥、邮箱明文（可存哈希或脱敏 <code>a***@x.com</code>）；请求日志保留 30 天。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>I-04</code></td><td>每日对账脚本：批次条目数 = 已扣额度作品数；证书数 = anchored 作品数；钱包支出 sats = 批次手续费合计；差异 → 告警。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>I-05</code></td><td>状态页（P1）：<code>/status</code> 展示上链通道、API、最近批次时间；数据源为公开 JSON。</td><td><span class="b p1">P1</span></td></tr>
+  </tbody>
+</table>
+
+<h3>J · 收款闭环（PAY，P0-1b · 条件项）</h3>
+<table>
+  <thead><tr><th style="width:72px">编号</th><th>需求</th><th style="width:56px">优先级</th></tr></thead>
+  <tbody>
+    <tr><td><code>J-01</code></td><td><b>外部前置</b>：经营主体营业执照、微信支付（商户号 + 商户平台证书 / APIv3 密钥）与支付宝（开放平台应用 + 当面付或电脑网站支付）开通；配置存环境变量，不进仓库。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>J-02</code></td><td><code>POST /orders</code>：只接受 <code>plan</code>（P0 仅 <code>single</code>），<b>服务端按价格表定价</b>（990 分），请求里的 <code>amount</code> 仅用于核对，不一致 400；同用户同套餐 1 分钟内重复下单返回已有 <code>pending</code> 订单。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>J-03</code></td><td>渠道下单：微信 Native 支付（PC 扫码）或支付宝当面付 / 电脑网站支付；返回 <code>pay_params</code>（二维码内容 / 收银台链接），订单进入 <code>pending</code>，<code>out_trade_no = order_id</code>。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>J-04</code></td><td>异步回调 <code>POST /v1/payments/callback/{channel}</code>：按渠道规范验签（微信 v3 平台证书 / 支付宝 RSA2），核对商户号、appid、out_trade_no、金额、交易状态；以渠道 <code>transaction_id</code> 幂等；5 秒内应答；入账后 <b>事务内</b>写 <code>orders.paid</code> + <code>single_credits += 1</code> + 流水 + 审计。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>J-05</code></td><td>补偿：用户点「我已完成支付」触发主动查单；<code>pending</code> 15 分钟自动关单并通知渠道关单；回调丢失时后台每 5 分钟查单，持续 30 分钟。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>J-06</code></td><td>退款：支付成功 7 天内且额度未使用、作品未上链 → 后台发起原路全额退款，渠道退款成功后额度作废、订单 <code>refunded</code>；已消耗不退。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>J-07</code></td><td>对账：每日 T+1 拉渠道账单与 <code>orders</code> 比对（渠道交易号、金额、状态），差异生成清单并告警。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>J-08</code></td><td>合规：下单前须勾选「已阅读并同意用户协议、存证说明与免责声明」，记录版本与时间；价格、退款规则在支付前可见；全流程带「存证服务 · 非法律意见 · 不替代版权登记」；不承诺「付费确权」。电子发票（普票）可先人工开具。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>J-09</code></td><td>价格页与 /publish 打通：免费首件用完后提交 → 402 → 跳价格页 → 选单次 → 下单 → 支付 → 回 /publish 继续；<code>GET /me</code> 返回额度与订单列表（简单后台页）。</td><td><span class="b p0">P0</span></td></tr>
+    <tr><td><code>J-10</code></td><td>订阅（创作者 ¥99/年、机构 ¥999/年起）、优惠码、发票自动化、Webhook —— 不在 P0-1b。</td><td><span class="b p2">P2</span></td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 04 -->
+<h2 id="s4"><span class="n">04</span>接口清单</h2>
+
+<h3>4.1 沿用 v1.0 契约的 13 个接口（P0-1a 需全部真实现）</h3>
+<table>
+  <thead><tr><th style="width:250px">接口</th><th style="width:180px">上线阶段</th><th>说明 / 本轮注意点</th></tr></thead>
+  <tbody>
+    <tr><td><code>POST /uploads</code></td><td>P0-1a</td><td>R2 预签名直传；file_id 与声明 hash 绑定，24 小时未使用自动清理</td></tr>
+    <tr><td><code>POST /works</code></td><td>P0-1a</td><td>服务端复算 hash；事务内校验额度；幂等去重；返回回执版证书编号</td></tr>
+    <tr><td><code>GET /works</code></td><td>P0-1a</td><td>已改为 <code>WorkSummary</code> 列表，不含正文</td></tr>
+    <tr><td><code>GET /works/{id}</code></td><td>P0-1a</td><td>仅本人；公开档返回正文，私密档 <code>content_text=null</code></td></tr>
+    <tr><td><code>GET /works/{id}/status</code></td><td>P0-1a</td><td>轮询轻量状态；含 <code>anchor.confirmations</code></td></tr>
+    <tr><td><code>GET /works/{id}/certificate</code></td><td>P0-1a</td><td>证书 JSON；未锚定时为回执版</td></tr>
+    <tr><td><code>GET /works/{id}/certificate.html</code></td><td>P0-1a</td><td>回执版 / 正式版自包含 HTML；RFC 5987 文件名</td></tr>
+    <tr><td><code>POST /works/{id}/takedown</code></td><td>P0-1a</td><td>下架即 410；链上保留</td></tr>
+    <tr><td><code>GET /public/works/{slug}</code></td><td>P0-1a</td><td>公开页数据源；下架 / 私密返回 410 / 404</td></tr>
+    <tr><td><code>POST /verify</code></td><td>P0-1a</td><td>content / hash / cert_no / txid 四选一；归一化规则一致</td></tr>
+    <tr><td><code>POST /reports</code></td><td>P0-1a</td><td>免登录可举报（限流 + 简单校验）</td></tr>
+    <tr><td><code>POST /orders</code></td><td>P0-1b</td><td>服务端定价；真实渠道下单</td></tr>
+    <tr><td><code>GET /anchor/batches/{id}</code></td><td>P0-1a</td><td>公开；增加 block_hash / block_time / confirmations 字段</td></tr>
+  </tbody>
+</table>
+
+<h3>4.2 P0-1 新增接口</h3>
+<table>
+  <thead><tr><th style="width:270px">接口</th><th style="width:80px">阶段</th><th style="width:90px">是否进公开契约</th><th>用途</th></tr></thead>
+  <tbody>
+    <tr><td><code>POST /auth/request-code</code></td><td>P0-1a</td><td><span class="tag">是（v1.1）</span></td><td>发邮箱验证码（60s 限流）</td></tr>
+    <tr><td><code>POST /auth/verify</code></td><td>P0-1a</td><td><span class="tag">是</span></td><td>验证码换 token；邀请码注册</td></tr>
+    <tr><td><code>POST /auth/refresh</code> / <code>POST /auth/logout</code></td><td>P0-1a</td><td><span class="tag">是</span></td><td>刷新 / 吊销会话</td></tr>
+    <tr><td><code>GET /me</code></td><td>P0-1a</td><td><span class="tag">是</span></td><td>当前用户、额度、作品数、协议版本</td></tr>
+    <tr><td><code>POST /v1/payments/callback/{channel}</code></td><td>P0-1b</td><td><span class="tag r">内部</span></td><td>渠道回调，仅接受渠道签名报文，不对外文档化</td></tr>
+    <tr><td><code>/admin/*</code>（审核、批次、钱包、用户、邀请码、举报、审计）</td><td>P0-1a</td><td><span class="tag r">内部</span></td><td>运营后台，管理员会话 + 审计日志</td></tr>
+  </tbody>
+</table>
+<div class="note"><b>契约版本口径：</b>P0-1 对 v1.0 的改动全部是<b>新增可选字段</b>与<b>新增端点</b>，不删除、不改名、不改变已有字段语义；公开契约版本随 P0-1 升到 <code>1.1.0</code>（与 v0.2 协议方案的 <code>1.1.0</code> 合并为同一次发布，或按顺序 <code>1.0.1</code> → <code>1.1.0</code>，发布时在 openapi.yaml 变更记录写清）。</div>
+
+<!-- ============================================================ 05 -->
+<h2 id="s5"><span class="n">05</span>最小数据模型（D1 / SQLite）</h2>
+<p class="small muted">只列关键字段；时间一律 ISO 8601 带时区存 TEXT，金额分存 INTEGER，布尔存 INTEGER 0/1。所有表带 <code>created_at</code> / <code>updated_at</code>。</p>
+<table>
+  <thead><tr><th style="width:150px">表</th><th>关键字段</th><th style="width:210px">约束 / 说明</th></tr></thead>
+  <tbody>
+    <tr><td><code>users</code></td><td>id, email, email_verified_at, status, invite_code_used, plan, free_first_used, gift_balance, single_credits, terms_version, terms_agreed_at, last_login_at</td><td><code>email</code> 唯一；余额仅作展示冗余，以账本为准</td></tr>
+    <tr><td><code>login_codes</code></td><td>id, email, code_hash, expires_at, used_at, attempts, ip</td><td>只存哈希；一次性</td></tr>
+    <tr><td><code>sessions</code></td><td>id, user_id, refresh_token_hash, expires_at, revoked_at, ua_hash, ip_prefix</td><td>可吊销；刷新即轮换</td></tr>
+    <tr><td><code>invite_codes</code></td><td>code, max_uses, used, gift_count, expires_at, created_by</td><td>注册送 N 件 gift 额度</td></tr>
+    <tr><td><code>works</code></td><td>id, user_id, title, author, type, visibility, status, hash, size_bytes, content_text (nullable), r2_key (nullable), file_sha256, slug, addr, cert_no, cert_version, review_result, review_reason, reviewed_by, reviewed_at, quote_source, fail_reason, anchor_batch_id, queued_at, anchored_at, takedown_at, takedown_reason, created_at</td><td><code>hash</code>+<code>user_id</code>+24h 幂等由应用校验；<code>cert_no</code>、<code>slug</code> 唯一；<code>hash</code> 索引</td></tr>
+    <tr><td><code>uploads</code></td><td>id, user_id, r2_key, content_type, size_bytes, sha256_declared, sha256_actual, status, expires_at</td><td>24h 未使用清理</td></tr>
+    <tr><td><code>quota_ledger</code></td><td>id, user_id, kind (free_first|gift|single|plan), delta int, reason, ref, balance_after, expires_at, created_by</td><td><b>唯一</b>(user_id, ref, reason)；只增不改</td></tr>
+    <tr><td><code>reviews</code></td><td>id, work_id, stage (machine|human|report), result, reason, operator_id, at</td><td>每次动作一行</td></tr>
+    <tr><td><code>reports</code></td><td>id, work_id, reason_enum, detail, contact, status (received|processing|resolved|rejected), resolution, handled_by, handled_at</td><td>48h 承诺</td></tr>
+    <tr><td><code>anchor_batches</code></td><td>id, merkle_root, item_count, status, txid, vout, fee_sats, fee_rate, raw_tx_hex (nullable), block_height, block_hash, block_time, confirmations, finalized, broadcast_at, confirmed_at, failed_reason, tsa (nullable, v0.2)</td><td>txid 唯一；raw_tx_hex 用于重广播</td></tr>
+    <tr><td><code>anchor_items</code></td><td>batch_id, work_id, leaf_hash, leaf_index, proof_json, hash</td><td>主键 (batch_id, work_id)；证明可重建</td></tr>
+    <tr><td><code>wallet_utxos</code></td><td>txid, vout, value_sats, status (unspent|pending|spent), batch_id, address, created_at</td><td>主键 (txid, vout)</td></tr>
+    <tr><td><code>orders</code> (P0-1b)</td><td>id, user_id, plan, amount, status, channel, out_trade_no, channel_txn_id, pay_params_json, paid_at, closed_at, refunded_at, refund_no, created_at</td><td>状态机见收费 PRD；<code>channel_txn_id</code> 唯一</td></tr>
+    <tr><td><code>audit_logs</code></td><td>id, actor_type, actor_id, action, target_type, target_id, before_json, after_json, ip, at</td><td>只增不改；后台只读</td></tr>
+    <tr><td><code>settings</code></td><td>key, value_json, updated_by, updated_at</td><td>费率上限、批次时间、敏感词表版本等</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 06 -->
+<h2 id="s6"><span class="n">06</span>非功能需求</h2>
+<table>
+  <thead><tr><th style="width:130px">类别</th><th>要求（可验收）</th></tr></thead>
+  <tbody>
+    <tr><td>性能</td><td>提交 / 查询接口 P95 &lt; 500 ms（不含文件上传）；<code>public/works</code> 与公开页 P95 &lt; 300 ms（CF 边缘缓存）；<code>/verify</code> 本地计算无网络往返。</td></tr>
+    <tr><td>可用性</td><td>公开页与验证页依赖 Cloudflare 边缘，目标 99.9%；上链为异步，链上拥堵或 Esplora 故障不影响提交与审核（作品停在 <code>queued</code> 并显示预期批次时间）。</td></tr>
+    <tr><td>安全</td><td>管理后台与用户端完全隔离；CORS 仅放行 <code>https://ipr.red</code> 与 <code>https://*.ipr.red</code>（公开 GET 可 <code>*</code>）；所有写接口鉴权 + 限流；SQL 全部参数化；HTML 输出转义，公开页对正文做白名单净化（纯文本转 <code>&lt;p&gt;</code>，不渲染用户 HTML）；密钥只在 Worker Secret；上线前做一次自测清单（越权、IDOR、伪造回调、重放、验证码爆破）。</td></tr>
+    <tr><td>隐私</td><td>私密档正文不落库；日志不含正文 / 验证码 / 完整 token / 邮箱明文；隐私政策与用户协议已上线，协议版本随勾选落库；数据导出与删除路径按协议执行。</td></tr>
+    <tr><td>合规文案</td><td>所有入口（/publish、证书、公开页、价格页、证书下载页）带「存证服务 · 非法律意见 · 不替代版权登记」并链接 <code>/disclaimer</code>；界面区分「受理回执」「已上链（1 确认）」「最终确认（≥6 确认）」；不使用「确权」「已认证」「确保采信」。</td></tr>
+    <tr><td>可维护</td><td>上链 worker 失败可续跑；批次与证明可由 <code>anchor_items</code> 重建；部署走 wrangler 脚本 + 迁移 SQL 版本化；所有内部任务幂等。</td></tr>
+    <tr><td>外部合规（待核）</td><td>区块链信息服务备案、ICP 备案 / 经营许可适用性、电子签名法口径、个人信息保护（PIPL）影响评估——在 <b>P0-1a 内测前</b>由法务 / 顾问给结论；未出结论前保持邀请制、不公开推广、不收费。</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 07 -->
+<h2 id="s7"><span class="n">07</span>成本估算（P0-1a 内测量级）</h2>
+<table>
+  <thead><tr><th style="width:190px">项目</th><th style="width:220px">口径</th><th style="width:150px">估算</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>Cloudflare Workers Paid</td><td>$5 / 月</td><td>≈ ¥36 / 月，¥430 / 年</td><td>含 Queues、Cron、静态资源；D1 / R2 在免费额度内足够内测</td></tr>
+    <tr><td>域名与 DNS</td><td>已持有 <code>ipr.red</code></td><td>0（续费照旧）</td><td>泛解析 <code>*.ipr.red</code> 免费；Universal SSL 覆盖一级子域</td></tr>
+    <tr><td>事务邮件</td><td>验证码 + 通知，按条计</td><td>≈ ¥0–50 / 月</td><td>内测日量 &lt; 100 封；电商/云厂商邮件推送有免费额度</td></tr>
+    <tr><td>比特币手续费（主网）</td><td>约 150 vB / 批 × 费率，每日 1 批</td><td>450–1,500 sats / 批<br>≈ 0.0016–0.0055 BTC / 年</td><td>按 3–10 sat/vB 估算；<b>按 BTC ≈ ¥650,000 粗算约 ¥1,100–3,600 / 年</b>，以实时价与 mempool 费率为准；单批硬上限 5000 sats</td></tr>
+    <tr><td>资金准备</td><td>热钱包余额下限 0.002 BTC 告警 + 找零占用</td><td>0.01–0.02 BTC 周转</td><td>阶段 A 可更少；找零约退回，主要在途占用</td></tr>
+    <tr><td>支付通道费（P0-1b）</td><td>微信 / 支付宝签约费率约 0.6%</td><td>¥9.9 单次 ≈ ¥0.06</td><td>以实际签约费率为准</td></tr>
+    <tr><td><b>合计（P0-1a）</b></td><td></td><td><b>≈ ¥1,600–4,100 / 年</b></td><td>不含人力、法务与审计</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 08 -->
+<h2 id="s8"><span class="n">08</span>里程碑与人力</h2>
+<p class="small muted">假设：1 名全栈开发（主力）+ 0.2 名设计 / 测试 + 运营（审核、钱包、商务）若干；工作日计。支付依赖外部审批，不承诺日期。</p>
+<table>
+  <thead><tr><th style="width:100px">里程碑</th><th style="width:110px">时间</th><th>交付内容</th><th style="width:260px">出口条件（Exit Criteria）</th></tr></thead>
+  <tbody>
+    <tr><td><b>M0 准备</b></td><td>第 1 周前半</td><td>Cloudflare 账号升级、DNS 泛解析与 Worker 路由、R2 / D1 建库、邮件渠道、testnet4 水龙头领币、阶段 A 离线钱包（testnet 助记词）</td><td>testnet4 上手工广播一笔带 <code>IPR\x01</code> OP_RETURN 的交易</td></tr>
+    <tr><td><b>M1 骨架</b></td><td>第 1 周</td><td>AUTH / SUB / REV / QUO 全部 P0 项 + 管理后台（审核台、用户账本）+ 对 <code>/publish</code> 接真实接口</td><td>testnet 上 3 件作品走完 提交→审核→queued，扣额度正确；拒绝不扣额度</td></tr>
+    <tr><td><b>M2 上链与证书</b></td><td>第 2 周</td><td>ANC E-01–E-12（含批次构建、PSBT、阶段 A 签名广播、确认轮询、重组与重试）、CERT F-01–F-07、VER G-01–G-04、独立验证脚本</td><td>testnet 3 批 / 5 件端到端通过；独立脚本验证通过；下架 410；人为制造一次失败并返还额度成功</td></tr>
+    <tr><td><b>M3 主网内测</b></td><td>第 3 周</td><td>切主网首笔 → 内测邀请 20 人（约 100 件）→ 告警 / 备份 / 对账上线；运营手册（审核、加批、重试、退款口径）；/publish 去掉演示条，改为真实状态提示</td><td>主网 ≥ 2 批真实交易被无关第三方用区块浏览器 + 独立脚本验证通过；连续 7 天无 P0 事故</td></tr>
+    <tr><td><b>M4 收款</b></td><td>商户号就绪后 +1.5–2 周</td><td>J-01–J-09：订单、微信 / 支付宝、回调、查单关单、退款、对账；价格页与 402 联动</td><td>真实 ¥9.9 支付成功到账 ≤ 2s、重复回调不重复发、退款原路返回、对账无差异</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 09 -->
+<h2 id="s9"><span class="n">09</span>验收标准（Given / When / Then）</h2>
+<table>
+  <thead><tr><th style="width:70px">编号</th><th style="width:170px">场景</th><th>验收条件</th><th style="width:110px">关联需求</th></tr></thead>
+  <tbody>
+    <tr><td><code>AC-01</code></td><td>真实上链可查</td><td>给定一件审核通过的作品，当批次在主网确认 1 次后，<code>work.certificate.anchor.txid</code> 在 mempool.space 可查，交易的 <code>OP_RETURN</code> 数据解码为 36 字节且后 32 字节等于 <code>anchor_batches.merkle_root</code>。</td><td>E-01–E-06, F-03</td></tr>
+    <tr><td><code>AC-02</code></td><td>独立验证</td><td>给定证书上的 <code>hash / merkle_proof / merkle_root / txid</code>，一个不依赖本平台任何接口的脚本（Esplora 或本地节点）重算 leaf → root 一致、交易存在且区块高度与证书一致。</td><td>E-02, E-11, G-04</td></tr>
+    <tr><td><code>AC-03</code></td><td>指纹一致性</td><td>给定同一段文本，<code>/publish</code> 浏览器计算、服务端复算、<code>/verify</code> 计算三者一致；把 <code>\n</code> 改成 <code>\r\n</code> 仍一致；加一个空格后不一致。</td><td>B-01, G-01</td></tr>
+    <tr><td><code>AC-04</code></td><td>额度正确</td><td>新账号首件审核通过进入 <code>queued</code> 时额度扣 1；再提交返回 <code>402 QUOTA_EXCEEDED</code>；审核拒绝不扣；<code>failed</code> 自动返还且只返还一次。</td><td>D-01–D-04</td></tr>
+    <tr><td><code>AC-05</code></td><td>幂等去重</td><td>同账号 24 小时内两次提交相同内容：第二次返回同一 <code>work_id</code>，不新增作品、不重复扣额度；另一账号提交相同内容正常受理。</td><td>B-05</td></tr>
+    <tr><td><code>AC-06</code></td><td>私密档</td><td>提交 <code>visibility=private</code> 的作品：D1 中 <code>content_text</code> 为 <code>null</code>、R2 无正文对象；<code>/public/works/{slug}</code> 返回 404；证书可下载且显示「正文不公开」。</td><td>B-03, F-06</td></tr>
+    <tr><td><code>AC-07</code></td><td>公开页与下架</td><td>公开作品 <code>https://{slug}.ipr.red</code> 200 且展示指纹、证书号、区块浏览器链接；作者下架后 2 秒内同一 URL 返回 410；<code>/verify</code> 仍能查到链上记录。</td><td>F-05–F-07</td></tr>
+    <tr><td><code>AC-08</code></td><td>离线证书</td><td>断网打开证书 HTML：样式完整、无外部请求（DevTools 无网络请求、CSP 无报错）、指纹 / txid / 区块高度 / 证明 / 校验步骤齐全、含非法律意见行。</td><td>F-04</td></tr>
+    <tr><td><code>AC-09</code></td><td>越权</td><td>用户 A 用 B 的 <code>work_id</code> 调 <code>GET /works/{id}</code>、证书、下架 → 404/403；无管理员会话调 <code>/admin/*</code> → 401/403；用户 JWT 调管理接口 → 403。</td><td>A-05, 06 章安全</td></tr>
+    <tr><td><code>AC-10</code></td><td>故障返还</td><td>人为把 Esplora 地址指向不可用端点 → 批次重试 3 次后 <code>failed</code>、作品 <code>failed</code>、额度返还 1 件并出现告警；恢复后运营点重试 → 新批次成功、重新扣额度。</td><td>E-07, E-08, D-03</td></tr>
+    <tr><td><code>AC-11</code></td><td>在线验证</td><td>打开 <code>https://ipr.red/verify?cert_no=IPR-...</code> 自动查询并显示「一致 / 已上链 / 区块高度」；输入随机证书号显示「未找到」；<code>txid</code> 查询同样可用。</td><td>G-01–G-03</td></tr>
+    <tr><td><code>AC-12</code></td><td>日志与备份</td><td>抽查应用日志与审计日志：无正文、无验证码、无完整 token、无私钥；D1 导出文件能在临时库恢复且作品数一致。</td><td>I-02, I-03</td></tr>
+    <tr><td><code>AC-13</code></td><td>支付（P0-1b）</td><td>真实支付 ¥9.9：订单 <code>created→pending→paid</code>、额度 +1 且 ≤ 2 秒到账；重放同一回调不重复增加；金额被篡改为 1 分的请求被 400 拒绝；15 分钟未付自动关单；7 天内未使用退款成功且额度作废。</td><td>J-02–J-07</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 10 -->
+<h2 id="s10"><span class="n">10</span>风险与对策</h2>
+<table>
+  <thead><tr><th style="width:200px">风险</th><th style="width:70px">可能度</th><th style="width:70px">影响</th><th>对策</th></tr></thead>
+  <tbody>
+    <tr><td>钱包私钥泄漏 / 误签</td><td>中</td><td>高</td><td>阶段 A 离线签名；阶段 B 热钱包余额 ≤ 0.01 BTC + 余额告警；单批手续费硬上限；资金动作双人确认（P0 用邮件/群确认）；密钥不进代码库与日志，定期轮换地址（P1）。</td></tr>
+    <tr><td>主网费率飙升 / 交易卡在 mempool</td><td>中</td><td>中</td><td>费率上限 20 sat/vB + 单批上限 5000 sats；RBF 开启；卡住超过 2 小时按当前费率替换重发（或重开新批次）；证书显示「已上链（待确认）」与预计时间。</td></tr>
+    <tr><td>区块重组导致「已确认」回退</td><td>低</td><td>中</td><td>1 确认签发 + 6 确认 <code>finalized</code>；记录 <code>block_hash</code>，发现块消失回退重签证书并告警（E-07）；界面明确区分两种确认状态。</td></tr>
+    <tr><td>审核人力跟不上</td><td>中</td><td>中</td><td>内测邀请制限量；机审先挡明显违规；工作台一次通过 + 快捷键；积压告警；必要时暂停发码。</td></tr>
+    <tr><td>违规内容 / 侵权投诉</td><td>中</td><td>高</td><td>链上只写 Merkle 根、不写内容；下架 410 + 举报 48h；协议中已告知「上链不可撤」；审核留痕；对重复侵权账号停用。</td></tr>
+    <tr><td>支付资质 / 商户号卡住</td><td>中</td><td>中</td><td>P0-1a 不依赖支付先上线；材料第 1 周同步启动；未就绪期间只展示价格、不拉起支付（合规底线）。</td></tr>
+    <tr><td>合规口径（备案 / 许可 / 电子签名法）未定</td><td>中</td><td>高</td><td>内测前取得书面意见；内测期邀请制、不公开推广、不收费；对外文案沿用「存证服务 · 非法律意见 · 不替代版权登记」。</td></tr>
+    <tr><td>Cloudflare 单点 / 账号风险</td><td>低</td><td>中</td><td>域名独立注册商账户 + 双因子；D1 每日导出 R2 且 R2 可同步到第三方；离线证书本身不依赖平台存活（这是产品卖点，也是业务连续性方案）。</td></tr>
+    <tr><td>范围蔓延（把 v0.2 塞进来）</td><td>高</td><td>中</td><td>本清单 P2 行作为闸门：TSA、创作者签名、订阅、加盐承诺一律走 v0.2 与 P1，不在 P0-1 改接口语义。</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 11 -->
+<h2 id="s11"><span class="n">11</span>拍板记录（2026-12-20）</h2>
+<table>
+  <thead><tr><th style="width:56px">#</th><th style="width:190px">决策点</th><th>拍板结论</th><th style="width:190px">状态 / 下一步</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>主网 / 批次频率</td><td><b>每日 1 批</b>（北京时间 00:30），满 50 件由运营手动加批；直接主网，testnet4 仅作切主网门禁。</td><td><span class="tag g">已拍板</span> Cron + 手动加批接口</td></tr>
+    <tr><td>2</td><td>支付是否并入首版</td><td><b>拆成 P0-1b</b>：先上线 P0-1a 存证闭环；支付材料并行准备，商户号就绪后按 J 模块接入，不改已上线部分。</td><td><span class="tag g">已拍板</span> 本轮不写支付代码</td></tr>
+    <tr><td>3</td><td>TSA 供应商（v0.2 轨道 A）</td><td><b>开发期先用公共测试 TSA，备选只用境外免费 TSA</b>；暂不采购境内商业 TSA，正式对外前再评估（见 v0.2 方案 05 节）。</td><td><span class="tag g">已拍板</span> 证书如实标注测试 TSA</td></tr>
+    <tr><td>4</td><td>阶段 A 离线签名 / 登录 / 内测规模</td><td>沿用建议默认执行：阶段 A 离线签名先行 2 周 → 阶段 B 热钱包（≤ 0.01 BTC）；<b>邮箱验证码 + 内测邀请码</b>；首批 <b>20 人、每人 5 件赠送</b> + 免费首件终身 1 件。</td><td><span class="tag">沿用建议</span> 运营可随时调整</td></tr>
+    <tr><td>5</td><td>公开页地址</td><td><b>直接启用 <code>*.ipr.red</code> 泛解析</b>：公开页地址 <code>https://{slug}.ipr.red</code>，证书 <code>page_url</code> 同；由 Worker 路由承接，主站 Pages 不动。</td><td><span class="tag g">已拍板</span> DNS 泛解析 + Worker Route</td></tr>
+    <tr><td>6</td><td>v0.2 签名与身份范围</td><td>按建议：作者签名<b>可选、新用户默认开启</b>；Ed25519 优先、ES256 降级；身份绑定 v0.2 只做 <b>L1 邮箱</b>（L2 手机/Passkey 放 P1，L3 实名单独立项）；P0-1a 上线（M3）后启动 v0.2，与 P0-1b 并行。</td><td><span class="tag g">已拍板</span> 写入 v0.2 方案 v1.0</td></tr>
+  </tbody>
+</table>
+
+<div class="ok" style="margin-top:22px"><b>开工状态（2026-12-20 已拍板）：</b>① 六项已确认 → ② M0 准备（Workers、D1、泛解析、testnet4 水龙头、离线钱包）→ ③ 按 A→B→C→D 写后端并在 testnet 跑通 → ④ E 上链与 F/G 证书页验证 → ⑤ 主网首笔 + 内测 20 人。支付 J 模块材料同步办，不阻塞 ①–⑤。本清单自本日起作为开发依据，需求编号（<code>A-01</code>…<code>J-10</code>）与验收编号（<code>AC-01</code>…<code>AC-13</code>）不变。</div>
+
+<footer class="doc">
+  <span>IPR.RED · P0-1 真实最小闭环 · 需求清单 v1.0（已拍板）· 2026-12-20</span><br>
+  上游文档：发布即存证 PRD <code>docs/prd-publish-to-prove.html</code> ｜ 收费方案 PRD <code>docs/prd-pricing.html</code> ｜ 接口契约 <code>openapi.yaml</code> 1.0.0 ｜ 免责声明 <code>/disclaimer</code>
+</footer>
+
+</div>
+</body>
+</html>

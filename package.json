@@ -8,10 +8,11 @@
   "scripts": {
     "mock": "node mock-server.js",
     "quickstart": "node examples/quickstart.mjs",
-    "test": "node --test test/smoke.test.mjs",
-    "check": "node --check mock-server.js && node --check examples/ipr-client.mjs && node --check examples/quickstart.mjs && node --check tools/build-postman.mjs && node --check tools/check-links.mjs",
+    "test": "node --test test/smoke.test.mjs test/merkle.test.mjs",
+    "check": "node --check mock-server.js && node --check examples/ipr-client.mjs && node --check examples/quickstart.mjs && node --check tools/build-postman.mjs && node --check tools/check-links.mjs && node --check tools/verify-proof.mjs",
     "check:links": "node tools/check-links.mjs",
-    "postman:build": "node tools/build-postman.mjs"
+    "postman:build": "node tools/build-postman.mjs",
+    "verify:proof": "node tools/verify-proof.mjs --test"
   },
   "engines": {
     "node": ">=18"

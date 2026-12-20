@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPR.RED 发布即存证 · 协议附录 v0.1（P0-1a 定稿）</title>
+<style>
+:root{--red:#C0392B;--ink:#1C1C1C;--muted:#7B7B7B;--line:#E8E4DE;--paper:#FBFAF8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.85;font-size:15px}
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 72px}
+.kick{font-size:11.5px;letter-spacing:.16em;color:var(--red);font-weight:800}
+h1{font-size:31px;line-height:1.3;margin:10px 0 10px}
+.sub{color:#4A4A4A;margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 26px;font-size:12.5px;color:var(--muted)}
+.meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 12px}
+h2{font-size:20px;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:20px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px;padding-left:22px}
+li{margin:4px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#F3EFEA;padding:1px 6px;border-radius:4px;word-break:break-word}
+pre{background:#1E1E1E;color:#E8E4DE;padding:14px 16px;border-radius:10px;overflow:auto;font-size:12px;line-height:1.7}
+pre code{background:none;padding:0;color:inherit}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#F6F2EC;font-weight:700}
+.note{background:#FFF9E6;border:1px solid #F0E0A8;border-radius:10px;padding:11px 14px;font-size:13px;line-height:1.8;color:#6B5B1E;margin:14px 0}
+.ok{background:#F2FAF4;border:1px solid #BFE3CB;border-radius:10px;padding:11px 14px;font-size:13px;line-height:1.8;color:#1E5E36;margin:14px 0}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">IPR.RED · PUBLISH-TO-PROVE · PROTOCOL ANNEX v0.1</div>
+  <h1>发布即存证 · 协议附录 v0.1</h1>
+  <p class="sub">把「指纹、批次、Merkle 树、OP_RETURN 载荷、确认语义、证书字段」写到任何第三方可以独立复算的程度。本文件是 P0-1a 需求清单 E-02 / E-03 / F-02 / F-03 的定稿依据。</p>
+  <div class="meta">
+    <span>版本 <b>v0.1（P0-1a 定稿）</b></span>
+    <span>日期 <b>2026-12-20</b></span>
+    <span>关联 <b>openapi.yaml 1.1.0 · docs/prd-publish-to-prove.html · /5min</b></span>
+    <span>口径 <b>存在性证明 · 非法律意见 · 不替代版权登记</b></span>
+  </div>
+
+  <h2>01　范围与原则</h2>
+  <ul>
+    <li>只证明「某份内容在某个时刻已经存在、之后未被改动」；<b>不认定权属、不构成法律意见、不替代版权登记</b>。</li>
+    <li>链上只写 <b>36 字节</b>（4 字节魔数 + 32 字节批次根），<b>不写</b>标题、作者、正文、指纹原文。</li>
+    <li>证书是自包含 HTML，离线可开；验证不依赖本平台存活，只依赖 Bitcoin 区块数据与数学。</li>
+  </ul>
+
+  <h2>02　内容指纹与归一化</h2>
+  <table>
+    <thead><tr><th>对象</th><th>计算</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>文本</td><td>UTF-8 编码 → 仅把 <code>\r\n</code> 替换为 <code>\n</code> → SHA-256（64 位小写十六进制）</td><td><b>不 trim、不增删空白、不改写标点</b>；浏览器、服务端、<code>/verify</code> 三处必须逐字节一致</td></tr>
+      <tr><td>文件</td><td>文件原始字节 → SHA-256</td><td>不做任何解码或换行转换</td></tr>
+    </tbody>
+  </table>
+  <p><b>服务端为准：</b>浏览器提交的 <code>hash</code> 仅用于预检，服务端按同一规则复算；不一致返回 <code>422 HASH_MISMATCH</code>，不入队、不扣额度。</p>
+
+  <h2>03　批次与 Merkle 树规则</h2>
+  <ol>
+    <li><b>批次形成：</b>每日 00:30（北京时间）由 Cron 取全部 <code>queued</code> 作品组成 1 个批次；运营可对满 50 件的待打包队列手动加批；空队列不发交易。</li>
+    <li><b>排序（确定性）：</b>批次内作品按 <code>queued_at ASC, id ASC</code> 排序，<code>leaf_index</code> 从 0 开始。</li>
+    <li><b>哈希函数：</b><code>SHA-256</code>；节点哈希带域分离字节，避免第二原像/长度扩展混淆。</li>
+    <li><b>叶子：</b><code>leaf_i = SHA-256( 0x00 ‖ hash_i_bytes )</code>，其中 <code>hash_i_bytes</code> 为作品指纹的 32 字节（由 64 位 hex 解码）。</li>
+    <li><b>内部节点：</b><code>parent = SHA-256( 0x01 ‖ left ‖ right )</code>。</li>
+    <li><b>奇数节点：</b>该层末尾节点<b>复制自身</b>补到偶数（<code>right = left</code>）。</li>
+    <li><b>根：</b>逐层向上，直到只剩 1 个节点即 <code>merkle_root</code>（64 位小写 hex）。仅 1 件作品时，<code>merkle_root = leaf_0</code>。</li>
+    <li><b>证明：</b>对作品 <code>leaf_index</code>，每层记录兄弟节点：<code>{"h":"&lt;64 hex&gt;","pos":"L"|"R"}</code>，<code>pos</code> 表示兄弟在<b>左</b>还是<b>右</b>。末位复制时兄弟为自身、<code>pos="R"</code>。</li>
+  </ol>
+  <h3>3.1 独立验算算法（不依赖任何平台接口）</h3>
+  <pre><code>leaf = SHA256(0x00 || bytes.fromhex(hash))
+for item in merkle_proof:
+    sib = bytes.fromhex(item.h)
+    cur = SHA256(0x01 || sib || cur) if item.pos == "L" else SHA256(0x01 || cur || sib)
+assert cur.hex() == merkle_root</code></pre>
+
+  <h2>04　OP_RETURN 载荷</h2>
+  <table>
+    <thead><tr><th>字段</th><th>值</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>魔数 + 版本</td><td><code>0x49 0x50 0x52 0x01</code>（ASCII <code>IPR</code> + 版本 1）</td><td>4 字节</td></tr>
+      <tr><td>批次根</td><td><code>merkle_root</code> 32 字节（小写 hex 解码）</td><td>32 字节</td></tr>
+      <tr><td>总长度</td><td><b>36 字节</b></td><td>≤ 80 字节标准 OP_RETURN 上限</td></tr>
+      <tr><td>输出</td><td><code>OP_RETURN &lt;36 字节数据&gt;</code>，金额 0 sats</td><td>位于 vout=0；另有一笔找零输出回到钱包地址</td></tr>
+      <tr><td>网络</td><td><code>bitcoin</code>（主网）；testnet4 仅作门禁测试</td><td>testnet 交易不作为正式证书</td></tr>
+    </tbody>
+  </table>
+  <p><b>载荷 hex 示例（对应第 08 节测试向量）：</b><br><code>49505201 357c6528b013c0cac9c09f9f2fa0b5da5b0191baf5a0debb383206b9e9ef7cf0</code></p>
+
+  <h2>05　交易构造、费率与阶段 A / B</h2>
+  <ul>
+    <li><b>UTXO 选择：</b>最大面额优先，避免碎片；输入签名启用 <b>RBF</b>（<code>nSequence = 0xfffffffd</code>）。</li>
+    <li><b>费率：</b>取 mempool.space <code>/v1/fees/recommended</code> 的 <code>halfHourFee</code>，夹在 <b>2–20 sat/vB</b>；取费率失败用上次缓存值并告警；<b>单批手续费硬上限 5000 sats</b>，超过则拒绝广播并告警。</li>
+    <li><b>阶段 A（先跑通）：</b>Worker 只生成未签名交易（PSBT / 待签原文）与摘要，运营在离线机用钱包脚本签名后，把 <code>signed_tx_hex</code> 交回管理接口广播；Worker 不接触私钥。</li>
+    <li><b>阶段 B（自动化）：</b>小额热钱包（≤ 0.01 BTC）私钥仅存 Worker Secret，Cron 自动签名广播；余额 &lt; 0.002 BTC 或单日手续费超 5000 sats 告警。</li>
+    <li><b>私钥纪律：</b>助记词 / 私钥永不进仓库、不进日志、不回显；阶段 A 离线机纸质备份。</li>
+  </ul>
+
+  <h2>06　确认语义与重组处理</h2>
+  <table>
+    <thead><tr><th>确认数</th><th>批次 / 证书状态</th><th>对外文案</th></tr></thead>
+    <tbody>
+      <tr><td>0 / mempool</td><td>批次 <code>broadcasting</code>；作品 <code>broadcasting</code>；不签发正式证书</td><td>已广播，等待区块确认</td></tr>
+      <tr><td>≥ 1</td><td>批次 <code>confirmed</code>；作品 <code>anchored</code>；签发正式证书，记录 <code>confirmations</code>、<code>block_height</code>、<code>block_hash</code>、<code>block_time</code></td><td><b>已上链（1 确认）</b>，<code>finalized=false</code></td></tr>
+      <tr><td>≥ 6</td><td><code>finalized=true</code>（只加字段不改状态）</td><td><b>最终确认（≥6 确认）</b></td></tr>
+      <tr><td>广播失败 3 次（1 / 5 / 15 分钟）</td><td>批次 <code>failed</code>；作品 <code>failed</code>；自动返还 1 件额度</td><td>上链失败，额度已返还；运营可重试</td></tr>
+      <tr><td>重组：已确认区块在链上消失</td><td>批次回到 <code>broadcasting</code>；作品退回 <code>broadcasting</code>；撤回重发证书并告警</td><td>等待重新确认</td></tr>
+    </tbody>
+  </table>
+  <p>轮询间隔 2 分钟；确认数一律以 Esplora 返回的当前链为准。时间源（v0.2）：TSA 令牌与区块时间并列展示，差 &gt; 2 小时标 <code>conflict</code> 并人工复核；本附录 v0.1 只定义区块时间字段。</p>
+
+  <h2>07　证书字段（v1.1，只增不改）</h2>
+  <pre><code>{
+  "cert_no": "IPR-20261220-8F3A9C21",
+  "version": "1.1",
+  "work": { "title": "...", "author": "...", "type": "text" },
+  "hash": { "algo": "sha256", "value": "&lt;64 hex&gt;" },
+  "visibility": "public",
+  "page_url": "https://{slug}.ipr.red",
+  "merkle_root": "&lt;64 hex&gt;",
+  "anchor": {
+    "chain": "bitcoin",
+    "txid": "&lt;64 hex&gt;",
+    "block_height": 0,
+    "block_hash": "&lt;64 hex&gt;",
+    "block_time": "2026-12-21T00:45:00+08:00",
+    "confirmations": 1,
+    "finalized": false,
+    "confirmed_at": "2026-12-21T00:45:00+08:00",
+    "merkle_proof": [ { "h": "&lt;64 hex&gt;", "pos": "L" } ],
+    "explorer_url": "https://mempool.space/tx/&lt;txid&gt;"
+  },
+  "issued_at": "2026-12-20T21:00:00+08:00",
+  "verify_url": "https://ipr.red/verify?cert_no=IPR-20261220-8F3A9C21"
+}</code></pre>
+  <ul>
+    <li><b>回执版</b>（未锚定）：<code>version:"1.1"</code>、<code>anchor</code> 为 <code>null</code>、<code>stage:"receipt"</code>，明确写「已受理，未上链」。</li>
+    <li><b>正式版</b>（1 确认后）：<code>stage:"anchored"</code>，含真实 <code>txid</code>、<code>block_height</code>、<code>block_hash</code>、<code>confirmations</code>、<code>merkle_root</code>、<code>merkle_proof</code>。</li>
+    <li>离线 HTML 证书：CSS / 图片 base64 内联、无外部请求、带 CSP meta；页脚固定「存证服务 · 非法律意见 · 不替代版权登记」。真实证书不含「演示样本」水印。</li>
+  </ul>
+
+  <h2>08　测试向量（可用来校验你的实现）</h2>
+  <p>输入 3 件作品，指纹取 <code>SHA-256("ipr-red-protocol-v0.1/" + id)</code>，按 id 升序：</p>
+  <table>
+    <thead><tr><th>leaf_index</th><th>id</th><th>hash（64 hex）</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>w_0001</td><td><code>a2fdbd154a374bfd231810c66dafe7d2bda50ee4c4bcb0ff4dd29a06563cba9e</code></td></tr>
+      <tr><td>1</td><td>w_0002</td><td><code>283a863d8766a83544a2da874821f7793cfe7a7bdb8efed776286a28a715aada</code></td></tr>
+      <tr><td>2</td><td>w_0003</td><td><code>557fcd3e985f04dd85fbedeed9dbfe6bb486cb212720d95c08424f45119f1640</code></td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><code>merkle_root = 357c6528b013c0cac9c09f9f2fa0b5da5b0191baf5a0debb383206b9e9ef7cf0</code></li>
+    <li>w_0001 的证明：<code>[{"h":"fd6abb58d5f633f99dc5171381bcc40067c07b25d29e44551085d0520d587ade","pos":"R"},{"h":"40075bcf842709762f0e0d3ce2c8ddc8d1eca2acd4ee1111fbbba7fb5576576a","pos":"R"}]</code></li>
+    <li>w_0002 的证明：<code>[{"h":"9f8c2d77a02bbac37a368f8098b3304ed04d841715170d26ff57a5e4d9ade45c","pos":"L"},{"h":"40075bcf842709762f0e0d3ce2c8ddc8d1eca2acd4ee1111fbbba7fb5576576a","pos":"R"}]</code></li>
+    <li>w_0003 的证明：<code>[{"h":"28be82ac8f6bb388cbe6317dce37282e09ce888bd0876262a04ef065a20e1b0a","pos":"R"},{"h":"2e5116d6ed6a10df64578814fbc42d9f4b19b455127dd73a210ba311e13c0529","pos":"L"}]</code></li>
+    <li>OP_RETURN 载荷（36 字节）hex：<code>49505201357c6528b013c0cac9c09f9f2fa0b5da5b0191baf5a0debb383206b9e9ef7cf0</code></li>
+    <li>单件作品：<code>merkle_root = SHA-256(0x00 ‖ hash)</code>，证明为空数组。</li>
+  </ul>
+  <p class="ok">仓库 <code>tools/verify-proof.mjs</code> 与 <code>test/merkle.test.mjs</code> 使用同一测试向量；两边结果必须一致。</p>
+
+  <h2>09　口径红线</h2>
+  <div class="note"><b>不写：</b>「发布即确权」「已确权」「版权证书」「确保司法采信」「不可抵赖」（v0.2 签名上线前）。<b>统一：</b>「存证证书（存在性证明）」「受理回执」「已上链（1 确认）」「最终确认（≥6 确认）」「存证服务 · 非法律意见 · 不替代版权登记」。</div>
+
+  <footer>
+    IPR.RED · 发布即存证 · 协议附录 v0.1（P0-1a 定稿）· 2026-12-20 · 配套 docs/prd-publish-to-prove.html、openapi.yaml 1.1.0、tools/verify-proof.mjs
+  </footer>
+</div>
+</body>
+</html>

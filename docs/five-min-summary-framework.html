@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPR.RED · 5 分钟版摘要与事实出处 · 定稿（v1.0 已拍板）</title>
+<style>
+:root{--red:#C0392B;--ink:#1C1C1C;--muted:#6B6B6B;--line:#E8E4DE;--bg:#FBFAF8;--card:#fff;--amber:#8A4B00;--amber-bg:#FFF4E5;--amber-bd:#F0D9B5;--green:#1E7A3C;--green-bg:#F2FAF4;--green-bd:#BFE3CB}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:15px;line-height:1.82;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 26px 90px}
+header.doc{border-bottom:3px solid var(--ink);padding-bottom:22px;margin-bottom:8px}
+.kick{display:inline-block;font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--red);border:1px solid #F1C4BC;border-radius:20px;padding:3px 13px;margin-bottom:14px;background:#fff}
+h1{font-size:34px;line-height:1.25;letter-spacing:-.01em;margin:0 0 10px;font-weight:800}
+h1 em{font-style:normal;color:var(--red)}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 16px;max-width:880px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:var(--muted);margin-top:12px}
+.meta b{color:var(--ink);font-weight:600}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:22px 0 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px 18px;font-size:13.5px}
+nav.toc a{color:#333;text-decoration:none;padding:3px 0;border-bottom:1px dashed transparent}
+nav.toc a:hover{color:var(--red);border-bottom-color:#F1C4BC}
+nav.toc a b{display:inline-block;width:24px;color:var(--red);font-weight:700}
+h2{font-size:22px;margin:46px 0 14px;padding-top:16px;border-top:2px solid var(--ink);letter-spacing:-.005em;scroll-margin-top:16px;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-size:13px;color:var(--red);font-weight:800;letter-spacing:.05em;flex:none}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--ink)}
+h3::before{content:"▍";color:var(--red);margin-right:2px}
+h4{font-size:14.5px;margin:16px 0 6px;color:#333}
+p{margin:8px 0}
+.lead{font-size:16.5px;line-height:1.9}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);margin:12px 0 18px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th{background:#262626;color:#fff;text-align:left;padding:9px 11px;font-weight:600;font-size:13px;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:8px 11px;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:#FCFBF9}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;background:#F1EDE7;padding:1px 5px;border-radius:4px;font-size:12.5px;color:#2A2A2A}
+pre{background:#1F1F1F;color:#E6E6E6;padding:15px 17px;border-radius:10px;overflow-x:auto;font-size:12.5px;line-height:1.78;margin:12px 0 18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre code{background:none;padding:0;color:inherit;font-size:inherit;white-space:pre}
+.b{display:inline-block;font-size:11.5px;font-weight:800;line-height:1.6;border-radius:4px;padding:0 6px;letter-spacing:.02em;white-space:nowrap}
+.p0{background:#FBE7E4;color:#A93226}
+.p1{background:#FFF3D6;color:#8A5B00}
+.p2{background:#EEF2F7;color:#3B536E}
+.g{background:#E6F4EA;color:#1E7A3C}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 19px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.note{background:var(--amber-bg);border:1px solid var(--amber-bd);color:var(--amber);border-radius:10px;padding:11px 16px;font-size:13.5px;line-height:1.8;margin:12px 0}
+.ok{background:var(--green-bg);border:1px solid var(--green-bd);color:var(--green);border-radius:10px;padding:11px 16px;font-size:13.5px;line-height:1.8;margin:12px 0}
+.warn{background:#FDF2F0;border:1px solid #F5C6C0;color:#922B21;border-radius:10px;padding:11px 16px;font-size:13.5px;line-height:1.8;margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .t{font-size:12px;color:var(--muted);letter-spacing:.06em;font-weight:700;margin-bottom:4px}
+.kpi .v{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.kpi .d{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:3px}
+.block{background:#fff;border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+.block .bh{display:flex;align-items:baseline;gap:10px;padding:10px 16px;background:#FAF8F5;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.block .bh .no{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--red);font-weight:800}
+.block .bh .nm{font-weight:800;font-size:15px}
+.block .bh .bd{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.block .bb{padding:10px 16px 12px}
+.block .bb p{margin:4px 0;font-size:13.5px}
+.block .lbl{font-size:12px;font-weight:800;color:var(--red);letter-spacing:.04em;margin-right:4px}
+.block .ph{color:#8A8178;font-style:normal}
+.tpl{background:#FFFDF9;border:1px dashed #D8CFC3;border-radius:7px;padding:8px 12px;margin:8px 0 2px;font-size:13px;line-height:1.85;color:#4A4A4A}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:2px;white-space:nowrap}
+.t-o{background:#EEF2F7;color:#3B536E}
+.t-m{background:#F3EFEA;color:#6B5B1E}
+.t-f{background:#FBE7E4;color:#A93226}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+ul.tight{margin:6px 0 12px;padding-left:21px}
+ul.tight li{margin:3px 0}
+.st{display:inline-block;font-size:11.5px;font-weight:800;border-radius:4px;padding:0 6px;white-space:nowrap}
+.st-y{background:#E6F4EA;color:#1E7A3C}
+.st-n{background:#FFF3D6;color:#8A5B00}
+.st-x{background:#F1EDE7;color:#6B6B6B}
+footer.doc{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.8}
+@media(max-width:860px){nav.toc{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.wrap{padding:26px 16px 70px}h1{font-size:27px}}
+@media print{body{background:#fff}nav.toc{display:none}.wrap{padding:0}h2{page-break-after:avoid}table,.card,.block{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <span class="kick">IPR.RED · CONTENT · 5-MIN BRIEF · v1.0</span>
+  <h1>「5 分钟读懂 IPR.RED」摘要与<em>事实出处</em> · 框架</h1>
+  <p class="sub">写给第一次听说 IPR.RED 的人：一页读完，能准确复述「它是什么、怎么做、不是什么、现在到哪一步、怎么参与」。每一条事实性说法都带出处；没核实的不写。</p>
+  <div class="meta">
+    <span>版本 <b>v1.0 已拍板（正文已上线 /5min）</b></span>
+    <span>日期 <b>2026-12-20</b></span>
+    <span>拟发布位置 <b>ipr.red/5min</b>（首页入口 + 折叠版 /sources）</span>
+    <span>关联 <b>/disclaimer#d8 · CEP 对照表 · PRD · openapi.yaml</b></span>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s0"><b>00</b>一页速览</a>
+  <a href="#s1"><b>01</b>定位与读者</a>
+  <a href="#s2"><b>02</b>页面骨架</a>
+  <a href="#s3"><b>03</b>逐块写法与占位稿</a>
+  <a href="#s4"><b>04</b>标签与写作规则</a>
+  <a href="#s5"><b>05</b>事实出处清单</a>
+  <a href="#s6"><b>06</b>与现有页面关系</a>
+  <a href="#s7"><b>07</b>工作流与分工</a>
+  <a href="#s8"><b>08</b>验收清单</a>
+  <a href="#s9"><b>09</b>拍板记录</a>
+</nav>
+
+<!-- ============================================================ 00 -->
+<h2 id="s0"><span class="n">00</span>一页速览</h2>
+<div class="grid3">
+  <div class="kpi"><div class="t">阅读目标</div><div class="v">5 分钟 · 1050 字</div><div class="d">正文 ≤ 1100 汉字（不含事实清单折叠区）；一屏半到两屏手机屏；一张流程图、一张边界表。</div></div>
+  <div class="kpi"><div class="t">核心原则</div><div class="v">每句话可核</div><div class="d">三类标签：<span class="tag t-o">观点</span><span class="tag t-m">机制</span><span class="tag t-f">外部事实</span>；外部事实必须带出处 + 检索日期，否则不写。</div></div>
+  <div class="kpi"><div class="t">交付形态</div><div class="v">一页 + 一表</div><div class="d">页面上：/5min；表：事实出处清单（第 05 节），既是写作依据，也是全站其他页面的引用底账。</div></div>
+</div>
+
+<div class="ok" style="margin-top:12px"><b>先定三条硬规矩：</b>① 状态描述只认 <code>/disclaimer#d8</code> 的「当前上线状态」表，改了状态两处一起改；② 没有出处的数字、判例、国标条款、竞品对比，一律不出现在正文（可留到清单里标「待核」）；③ 口号与产品口径永远分层——「发布即确权 / 数学信用高于国家信用」属于运动愿景，不写进「它是什么」的功能描述里。</div>
+
+<!-- ============================================================ 01 -->
+<h2 id="s1"><span class="n">01</span>定位与读者</h2>
+<table>
+  <thead><tr><th style="width:150px">项</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>它是什么</td><td>一张「入口页 / 解释页」，不是首页替代品，也不是宣言。首页保留感染力，/5min 负责把话说准、说短。</td></tr>
+    <tr><td>目标读者</td><td>① 第一次听说的创作者；② 媒体 / 研究者；③ 潜在合作方与投资人；④ 来核查「你们到底做到哪一步」的质疑者。四类人共同的诉求：<b>别给我形容词，给我定义、边界、现状、出处。</b></td></tr>
+    <tr><td>读完能做到</td><td>用三句话向别人复述：它用 SHA-256 + 批量 Merkle + 比特币 OP_RETURN 证明「某内容在某时刻已存在」；它不确权、不替代版权登记、不构成法律意见；它现在处于什么阶段（按状态表如实说）。</td></tr>
+    <tr><td>不做什么</td><td>不做竞品对比（容易变贬低对手）；不做效果承诺；不引用未核实的判例与数据；不重复首页长文。</td></tr>
+    <tr><td>入口与路径</td><td>首页首屏「5 分钟读懂 →」按钮；页脚「5 分钟读懂」；<code>/5min</code>（可同时输出 PDF / 打印版）；末尾链到 <code>/publish</code>、<code>/verify</code>、GitHub、<code>/disclaimer</code>。</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 02 -->
+<h2 id="s2"><span class="n">02</span>页面骨架（七块 + 折叠清单）</h2>
+<table>
+  <thead><tr><th style="width:54px">块</th><th style="width:170px">标题（拟）</th><th style="width:96px">字数</th><th>作用</th><th style="width:150px">视觉元素</th></tr></thead>
+  <tbody>
+    <tr><td><b>0</b></td><td>首屏：一句话定义 + 状态徽标</td><td>50–70</td><td>3 秒内让人知道这是什么、现在什么阶段、读完要多久</td><td>状态徽标（<span class="tag" style="border:1px solid #BFE3CB;color:#1E7A3C">已上线 / 内测中</span> 等，取状态表）、「约 5 分钟」</td></tr>
+    <tr><td><b>1</b></td><td>要解决什么问题</td><td>120–150</td><td>三句话说清痛点：谁先创作难证明 / 登记慢且只覆盖部分作品 / 平台记录可改</td><td>无（纯文字，3 个短段或 3 条）</td></tr>
+    <tr><td><b>2</b></td><td>它怎么做</td><td>200–230</td><td>四步：算指纹 → 批量打包上链 → 签证书 → 任何人可验；点明「存的是指纹，不是全文」</td><td><b>一张四步流程图</b>（SVG，竖排或横排）</td></tr>
+    <tr><td><b>3</b></td><td>它不是什么</td><td>140–160</td><td>四条边界：不确权 / 非法律意见 / 不替代版权登记 / 链上不可删但可下架</td><td><b>边界表</b>（2 列 × 4 行：做什么 / 不做什么）</td></tr>
+    <tr><td><b>4</b></td><td>现在到哪一步</td><td>100–130</td><td>如实：真实上链闭环状态、哪些是原型、哪些未上线；不给日期承诺</td><td>三行状态条（已上线 / 内测 / 未上线），链到 <code>/disclaimer#d8</code></td></tr>
+    <tr><td><b>5</b></td><td>你可以怎么用</td><td>80–100</td><td>免费首件、/publish 入口、/verify 入口、GitHub 仓库</td><td>3 个按钮</td></tr>
+    <tr><td><b>6</b></td><td>六个常见问题</td><td>6 × ≤ 50</td><td>把最常被问的六个问题一次答掉（见 03）</td><td>手风琴或两列 Q&amp;A</td></tr>
+    <tr><td><b>7</b></td><td>事实与出处（折叠）</td><td>表</td><td>本页所有外部事实的一览表；也可独立成 <code>/sources</code> 页面</td><td>折叠表格：编号 / 说法 / 类型 / 出处 / 检索日期 / 状态</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 03 -->
+<h2 id="s3"><span class="n">03</span>逐块写法与占位稿</h2>
+<p class="small muted">下面 <span class="ph">〔待填…〕</span> 是占位，不是最终文案；「写法」列是给撰稿人的约束。每个数据引用都写 <code>R-x</code>，对应第 05 节的事实清单行号。</p>
+
+<!-- 0 -->
+<div class="block">
+  <div class="bh"><span class="no">0</span><span class="nm">首屏</span><span class="bd">50–70 字 · 3 秒</span></div>
+  <div class="bb">
+    <p><span class="lbl">写法</span>一句话 = 是什么 + 交付什么 + 不是什么。不要形容词堆叠，不要「革命 / 颠覆 / 全球首个」。状态徽标必须与 <code>/disclaimer#d8</code> 一致（<code>R-5</code>）。</p>
+    <div class="tpl">IPR.RED · 发布即存证：把作品的 SHA-256 指纹写入比特币，给出一张<b>可离线保存、任何人可独立验证</b>的存在性证书。<span class="ph">〔它不是确权，不是法律意见，不替代版权登记。〕</span>〔状态徽标：按状态表〕· 约 5 分钟</div>
+  </div>
+</div>
+
+<!-- 1 -->
+<div class="block">
+  <div class="bh"><span class="no">1</span><span class="nm">要解决什么问题</span><span class="bd">120–150 字 · 3 条</span></div>
+  <div class="bb">
+    <p><span class="lbl">写法</span>只写「证明存在与时间」范畴内的痛点；不要贬低版权登记制度（避免「登记无用论」这类不可证伪的断言，也避免树敌）。每条 ≤ 45 字。</p>
+    <div class="tpl">① <b>时间难证</b>：作品一旦发出，谁先谁后往往说不清，平台记录也由平台保管。<br>
+    ② <b>登记慢而窄</b>：〈待填：版权登记周期与覆盖范围的<b>已核实</b>说法，或改为不含数字的中性描述〉<br>
+    ③ <b>举证负担在创作者</b>：〈待填：一句中性描述，不引具体判例，除非 <code>R-10</code> 已核〉</div>
+    <p class="small muted">可选引用：<code>R-1</code>（产品定义，机制自述）。</p>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="block">
+  <div class="bh"><span class="no">2</span><span class="nm">它怎么做</span><span class="bd">200–230 字 + 流程图</span></div>
+  <div class="bb">
+    <p><span class="lbl">写法</span>四步各一句（≤ 45 字）；必须点明三件事：<b>算的是指纹不是全文</b>、<b>批量上链意味着上链有批次等待</b>、<b>证书断网也能验</b>。流程图与文字不要重复解释同一件事。</p>
+    <div class="tpl">
+      <b>① 算指纹</b>　你的内容在你的浏览器里算出 SHA-256；平台复算，两边一致才受理。<br>
+      <b>② 打包上链</b>　同一批作品的指纹组成一棵 Merkle 树，树根写进一笔比特币交易的 <code>OP_RETURN</code>。<br>
+      <b>③ 签证书</b>　区块确认后签发证书，含指纹、交易号、区块高度与 Merkle 证明。<br>
+      <b>④ 任何人可验</b>　用区块浏览器看交易，或拿证书里的证明独立复算；不依赖本站存活。
+    </div>
+    <p class="small muted">引用：<code>R-2</code>（指纹与归一化规则）、<code>R-3</code>（Merkle 规则与 OP_RETURN 载荷，P0-1 协议文档定稿后更新）、<code>R-1</code>。</p>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="block">
+  <div class="bh"><span class="no">3</span><span class="nm">它不是什么</span><span class="bd">140–160 字 + 边界表</span></div>
+  <div class="bb">
+    <p><span class="lbl">写法</span>四条，一条一句，和首页「边界四」、<code>/disclaimer</code> 用词一致；不出现「确权」作为我方能做的事；「不可抵赖」在 v0.2 上线前不出现（见 <code>R-11</code>）。</p>
+    <div class="tpl">
+      ✗ 不认定「谁是著作权人」——存证只证明内容在某个时刻已存在、未被改动。<br>
+      ✗ 不是法律意见，不替代律师；不替代版权登记、商标注册、专利申请。<br>
+      ✗ 不能删除链上指纹——可以下架公开页，但「存在过」撤不回。<br>
+      ✗ 不承诺「付费确权」「维权必胜」；收费买的是技术服务与展示权益。<br>
+      ※ 页面口号属运动愿景，不构成服务承诺（见 <code>R-4</code>）。
+    </div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="block">
+  <div class="bh"><span class="no">4</span><span class="nm">现在到哪一步</span><span class="bd">100–130 字 + 状态条</span></div>
+  <div class="bb">
+    <p><span class="lbl">写法</span>只写三档：<b>已上线</b> / <b>内测中</b> / <b>未上线</b>；每档 ≤ 2 条。每次上线有变化时与 <code>/disclaimer#d8</code> 同步改（<code>R-5</code>）。不写「即将上线」的软日期，除非有对外承诺。</p>
+    <div class="tpl">
+      ✅ <b>已上线</b>：<span class="ph">〔例：ipr.red 站点、/verify 本地离线验算、开源仓库与接口契约〕</span><br>
+      🟡 <b>内测中</b>：<span class="ph">〔例：真实上链闭环（邀请制）、公开页、在线验证〕</span><br>
+      ⚪ <b>未上线</b>：<span class="ph">〔例：开放注册、支付、独立时间戳、创作者签名〕</span><br>
+      <span class="small muted">完整状态表见 <code>/disclaimer#d8</code>（<code>R-5</code>）。</span>
+    </div>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="block">
+  <div class="bh"><span class="no">5</span><span class="nm">你可以怎么用</span><span class="bd">80–100 字 · 3 按钮</span></div>
+  <div class="bb">
+    <p><span class="lbl">写法</span>三个动作，各一句 + 按钮：存一件（/publish）、验一份（/verify）、看代码（GitHub）。只说已经能做的事；未上线的能力不放在这里。</p>
+    <div class="tpl">存一件作品 → <code>/publish</code>　｜　验证一份证书或一段文字 → <code>/verify</code>　｜　读契约、跑本地 mock → GitHub 仓库（<code>R-12</code>）</div>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="block">
+  <div class="bh"><span class="no">6</span><span class="nm">六个常见问题</span><span class="bd">6 × ≤ 50 字</span></div>
+  <div class="bb">
+    <p><span class="lbl">写法</span>每个答案 ≤ 50 字，不给引申；第一句就是结论。问题顺序按「被问频率 × 误解代价」排。</p>
+    <div class="tpl">
+      <b>Q1 这能证明我是作者吗？</b>　不能直接证明。它证明内容在某时刻已存在；作者身份要靠署名、底稿、合同等证据链。<br>
+      <b>Q2 上链后别人能看到我的内容吗？</b>　公开档展示正文；私密档正文不保存也不上链，链上只有批次根。<br>
+      <b>Q3 内容改了还能验过吗？</b>　不能。改任何一个字符指纹都变；这正是它证明「未改动」的方式。<br>
+      <b>Q4 平台倒闭了证书还有用吗？</b>　证书是自包含文件，交易在比特币上，用公开工具即可验（<code>R-3</code>、<code>R-13</code>）。<br>
+      <b>Q5 能当版权登记用吗？</b>　不能替代。它是证据材料之一，是否采信由法院 / 行政机关依法判断。<br>
+      <b>Q6 为什么上链不是立刻？</b>　指纹按批次打包成一笔交易，要等区块确认；等待时间与确认数在证书和页面上如实显示（<code>R-3</code>）。
+    </div>
+  </div>
+</div>
+
+<!-- 7 -->
+<div class="block">
+  <div class="bh"><span class="no">7</span><span class="nm">事实与出处（折叠区 / 可选独立 /sources）</span><span class="bd">表 · 见第 05 节</span></div>
+  <div class="bb"><p><span class="lbl">写法</span>表格每行对应正文里的一个 <code>R-x</code>；状态只允许三档：<span class="st st-y">已核</span> / <span class="st st-n">待核</span> / <span class="st st-x">不采用</span>。<b>未核的行不能在正文里出现。</b>每季度复核一遍链接有效性，更新「最后核验日期」。</p></div>
+</div>
+
+<!-- ============================================================ 04 -->
+<h2 id="s4"><span class="n">04</span>三类标签与写作规则</h2>
+
+<h3>4.1 三类标签</h3>
+<table>
+  <thead><tr><th style="width:150px">标签</th><th style="width:260px">定义</th><th>出处要求</th></tr></thead>
+  <tbody>
+    <tr><td><span class="tag t-o">观点</span> 观点 / 愿景</td><td>价值判断、运动主张、对未来的判断（如「确权的权力应还给创造者」）</td><td>不需要外部出处，但必须让读者看出这是主张；不得与功能描述混写</td></tr>
+    <tr><td><span class="tag t-m">机制</span> 自述 / 机制</td><td>我们自己的产品如何运作、有哪些边界与状态</td><td>指向本站页面、仓库文件或接口契约（可点开的链接 / 文件路径）</td></tr>
+    <tr><td><span class="tag t-f">外部事实</span> 可核事实</td><td>法律法规、国家标准、判例、第三方技术标准、市场数据</td><td>具体名称 + 条款 / 案号 / 章节 + 可访问链接（优先官方源）+ 检索日期</td></tr>
+  </tbody>
+</table>
+
+<h3>4.2 十条写作规则</h3>
+<ol class="tight" style="padding-left:22px">
+  <li><b>一句一事</b>：单句 ≤ 45 字，段落 ≤ 3 句；技术名词第一次出现时给一句白话解释。</li>
+  <li><b>先说结论</b>：每块第一句就是该块结论（「不能直接证明」「不能替代」），解释放后面。</li>
+  <li><b>数字必须有出处</b>：无出处不写数字；确需示例时写「示例」并标注非真实数据。</li>
+  <li><b>外部事实留痕</b>：法规写条款号、标准写标准号与条款号、判例写案号与法院、技术标准写 RFC / BIP 编号；全部进清单。</li>
+  <li><b>绝对化词清零</b>：不写「最」「唯一」「第一」「确保」「必然」「绝对」「100%」「国家级」「官方认证」「司法采信」（无具体案号时）。</li>
+  <li><b>「确权」不用作我方动词</b>：不用「发布即确权」「已确权」描述产品；口号仅可在标注为「愿景」的语境出现。</li>
+  <li><b>「不可抵赖」设门槛</b>：v0.2 签名真实上线并验证通过前，正文与问答均不出现；上线后须同时写身份等级与「技术性签名」限定（见 v0.2 方案 3.11）。</li>
+  <li><b>状态只认一张表</b>：所有「已上线 / 内测 / 未上线」与 <code>/disclaimer#d8</code> 逐字对齐；改一处必改另一处。</li>
+  <li><b>不比较、不贬低</b>：不提竞品名字、不做「行业通用话术」式评价；只陈述自己能做什么、不能做什么。</li>
+  <li><b>不制造焦虑、不承诺结果</b>：不写「再不存证就晚了」「维权必胜」「法院一定采信」。</li>
+</ol>
+
+<h3>4.3 词汇替换表</h3>
+<table>
+  <thead><tr><th style="width:280px">不写</th><th>改写</th></tr></thead>
+  <tbody>
+    <tr><td>发布即确权 / 已确权 / 确权证书</td><td>发布即存证 / 已存证 / 存证证书（存在性证明）</td></tr>
+    <tr><td>铁证如山 / 不可抵赖 / 无法伪造</td><td>可验证、可独立复算；链上记录不可篡改（限指已写入区块的指纹）</td></tr>
+    <tr><td>确保司法采信 / 法院认可</td><td>可作为证据材料之一，是否采信由司法机关依法判断</td></tr>
+    <tr><td>版权保护 / 保护你的版权</td><td>为你的作品留下存在性证据</td></tr>
+    <tr><td>官方认证 / 国家认证 / 国家级时间戳</td><td>第三方可信时间戳服务（如已接入，写服务方名称）</td></tr>
+    <tr><td>永久保存（指正文）</td><td>指纹永久在链上；正文是否长期保存取决于档位与下架规则</td></tr>
+    <tr><td>全网最强 / 唯一</td><td>删除；改用具体机制描述</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 05 -->
+<h2 id="s5"><span class="n">05</span>事实出处清单（模板 + 预填骨架）</h2>
+<p class="small muted">这张表是<b>单一事实底账</b>：/5min 正文、首页数字、/publish 文案、对外 PPT 都从这里引用。<code>R-x</code> 为行号；「状态」三档：<span class="st st-y">已核</span> 可直接写进正文；<span class="st st-n">待核</span> 只能留在清单；<span class="st st-x">不采用</span> 留档防再提。表头为发布版列结构。</p>
+<table>
+  <thead><tr><th style="width:48px">编号</th><th style="width:230px">正文里的说法（摘要）</th><th style="width:76px">类型</th><th style="width:230px">出处（文件 / 条款 / 链接）</th><th style="width:84px">检索日期</th><th style="width:84px">状态</th></tr></thead>
+  <tbody>
+    <tr><td><code>R-1</code></td><td>「发布即存证」的定义与四步流程；平台只提供存在性存证，不确权</td><td><span class="tag t-m">机制</span></td><td>发布即存证 PRD 第 09 章；<code>docs/prd-publish-to-prove.html</code>；<code>/disclaimer</code></td><td>2026-12-20</td><td><span class="st st-y">已核</span></td></tr>
+    <tr><td><code>R-2</code></td><td>指纹算法 SHA-256；文本归一化仅 <code>\r\n→\n</code>，不 trim；文件按原始字节</td><td><span class="tag t-m">机制</span></td><td><code>openapi.yaml</code> · <code>/verify</code> 描述；线上 <code>https://ipr.red/verify</code></td><td>2026-12-20</td><td><span class="st st-y">已核</span></td></tr>
+    <tr><td><code>R-3</code></td><td>批量 Merkle 树规则；<code>OP_RETURN</code> 载荷格式（<code>IPR\x01</code> + 32 字节根）；1 确认签发 / 6 确认 final；证书离线自包含</td><td><span class="tag t-m">机制</span></td><td>P0-1 协议文档附录（<b>待定稿</b>，P0-1 E-02/E-03）；<code>fixtures/certificate.json</code></td><td>—</td><td><span class="st st-n">待定</span></td></tr>
+    <tr><td><code>R-4</code></td><td>口号属运动愿景，不构成服务承诺；产品口径以《免责声明》为准</td><td><span class="tag t-m">机制</span></td><td><code>/disclaimer</code> 第 08 节；首页「边界四」</td><td>2026-12-20</td><td><span class="st st-y">已核</span></td></tr>
+    <tr><td><code>R-5</code></td><td>当前上线状态（已上线 / 内测 / 未上线；收费状态；时间源说明）</td><td><span class="tag t-m">机制</span></td><td><code>/disclaimer#d8</code>「当前上线状态」表（唯一事实来源，随发布更新）</td><td>2026-12-20</td><td><span class="st st-y">已核（随发布同步）</span></td></tr>
+    <tr><td><code>R-6</code></td><td>GB/T 43580-2023 的存在与相关条款（数字签名、多签、可信授时、公链语境差异等）；本平台对齐自评</td><td><span class="tag t-f">外部事实</span></td><td>标准原文；<code>docs/cep-charter-and-standard-v0.1.html</code> 逐条对照自评表（已勘误 5.11→3.11）</td><td>—</td><td><span class="st st-n">建议对官方原文再复核</span></td></tr>
+    <tr><td><code>R-7</code></td><td>《电子签名法》关于可靠电子签名的条件与效力（第 13、14 条）——仅用于 v0.2 签名方案的边界说明</td><td><span class="tag t-f">外部事实</span></td><td>国家法律法规数据库（官方链接待补）</td><td>—</td><td><span class="st st-n">待核（法务）</span></td></tr>
+    <tr><td><code>R-8</code></td><td>区块链信息服务备案的适用范围（如适用，平台须履行备案义务）</td><td><span class="tag t-f">外部事实</span></td><td>《区块链信息服务管理规定》与网信办备案系统（官方链接待补）</td><td>—</td><td><span class="st st-n">待核（法务）</span></td></tr>
+    <tr><td><code>R-9</code></td><td>ICP 备案 / 经营许可在境外托管场景下的适用性</td><td><span class="tag t-f">外部事实</span></td><td>工信部相关规定（官方链接待补）</td><td>—</td><td><span class="st st-n">待核（法务）</span></td></tr>
+    <tr><td><code>R-10</code></td><td>区块链存证在司法实践中的认可情况（若引用，必须写法院 + 案号 + 裁判要点）</td><td><span class="tag t-f">外部事实</span></td><td>裁判文书网 / 法院官方发布（具体案号待核）</td><td>—</td><td><span class="st st-n">待核；未核前正文不写</span></td></tr>
+    <tr><td><code>R-11</code></td><td>「不可抵赖」「双向签名」表述的使用条件（v0.2 之后）</td><td><span class="tag t-m">机制</span></td><td>v0.2 方案（授时源与数字签名）第 3.11 节</td><td>2026-12-20</td><td><span class="st st-y">已核（条件未满足前不启用）</span></td></tr>
+    <tr><td><code>R-12</code></td><td>开源仓库地址、许可证（Apache-2.0 代码 + CC BY-SA 4.0 文档）、本地 mock 可跑</td><td><span class="tag t-m">机制</span></td><td><code>github.com/imfrogtx/ipr-red</code>；<code>LICENSE</code> / <code>LICENSE-DOCS</code></td><td>2026-12-20</td><td><span class="st st-y">已核</span></td></tr>
+    <tr><td><code>R-13</code></td><td>比特币区块时间规则（大于前 11 块中位时间、小于节点时间 + 2 小时）；<code>OP_RETURN</code> 数据公开可查、标准大小上限</td><td><span class="tag t-f">外部事实</span></td><td>Bitcoin Core 文档 / BIP 与开发者参考（链接待补）</td><td>—</td><td><span class="st st-n">待核（链接）</span></td></tr>
+    <tr><td><code>R-14</code></td><td>RFC 3161 可信时间戳；RFC 8915 NTS；RFC 5905 NTP；RFC 8032 Ed25519；RFC 8785 JCS</td><td><span class="tag t-f">外部事实</span></td><td>IETF RFC 官方页面（逐条链接待补）</td><td>—</td><td><span class="st st-n">待核（链接）</span></td></tr>
+    <tr><td><code>R-15</code></td><td>任何竞品或行业规模数据、市场份额、「行业通用做法」类说法</td><td><span class="tag t-f">外部事实</span></td><td>—</td><td>—</td><td><span class="st st-x">不采用（本轮不写）</span></td></tr>
+  </tbody>
+</table>
+<div class="note"><b>发布版列的格式（给页面用）：</b>编号 ｜ 说法 ｜ 类型（观点/机制/外部事实）｜ 出处（可点击链接或仓库路径）｜ 检索日期 ｜ 状态（已核/待核/不采用）。正文里在句末用上标 <code>[R-x]</code> 指向清单；清单折叠区按编号排列。<b>「待定」</b>仅用于 R-3 这类随 P0-1 定稿的机制条目，定稿后改「已核」。</div>
+
+<!-- ============================================================ 06 -->
+<h2 id="s6"><span class="n">06</span>与现有页面的关系</h2>
+<table>
+  <thead><tr><th style="width:190px">页面 / 资产</th><th>关系</th></tr></thead>
+  <tbody>
+    <tr><td>首页 <code>/</code></td><td>不动其结构与宣言语气；首屏/导航加「5 分钟读懂」入口；首页上的数字与状态以清单为准。</td></tr>
+    <tr><td><code>/disclaimer#d8</code></td><td><b>状态唯一事实来源。</b>/5min 的「现在到哪一步」是它的简要版，必须逐项对齐；上线发布时两处同步改。</td></tr>
+    <tr><td><code>/publish</code>、<code>/verify</code>、<code>/api</code></td><td>只链接，不复述其细节；/5min 的 Q&amp;A 第 2、3、6 题与这些页面的口径保持一致（尤其「演示 / 原型」标注消失的条件）。</td></tr>
+    <tr><td>PRD / CEP / README</td><td>机制类说法（<code>R-1</code>–<code>R-5</code>、<code>R-11</code>、<code>R-12</code>）从这些文件取材；不引用「v0.2 拟引入」为已实现。</td></tr>
+    <tr><td>事实清单</td><td>可折叠在 /5min 底部；若内容变长，拆成独立页 <code>/sources</code>，/5min 只留前 8 行 + 「查看全部出处」。</td></tr>
+    <tr><td>归档包 / 对外 PPT</td><td>对外材料引用同一份清单；每次发布把清单版本号写进材料页脚，避免旧版数据外流。</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 07 -->
+<h2 id="s7"><span class="n">07</span>工作流与分工</h2>
+<table>
+  <thead><tr><th style="width:64px">步骤</th><th style="width:140px">角色</th><th>做什么</th><th style="width:120px">产出 / 门槛</th></tr></thead>
+  <tbody>
+    <tr><td>S1</td><td>撰稿（内容）</td><td>按第 03 节占位稿填正文；每句标注 <code>R-x</code>；自查第 04 节规则</td><td>初稿 + 标号</td></tr>
+    <tr><td>S2</td><td>事实核对（可兼）</td><td>逐条打开链接核对：条款号 / 案号 / 标准号 / 金额 / 日期；补检索日期；把没核实的改成 <code>待核</code> 并从正文删掉</td><td><b>门槛：正文零「待核」</b></td></tr>
+    <tr><td>S3</td><td>法务 / 顾问（可选付费）</td><td>过 <code>R-6</code>–<code>R-10</code> 的合规口径；确认「非法律意见 / 不确权 / 不替代登记」表述</td><td>书面意见或邮件确认</td></tr>
+    <tr><td>S4</td><td>设计 / 前端</td><td>流程图与边界表；移动端检查；加「5 分钟读懂」入口；打印样式；<code>/sources</code> 折叠表</td><td>上线 + 截图</td></tr>
+    <tr><td>S5</td><td>发布</td><td>写 changelog（日期 / 改动 / 谁核的）；同步 <code>/disclaimer#d8</code></td><td>版本号 + 更新日期</td></tr>
+    <tr><td>S6</td><td>复核（每季度）</td><td>点一遍清单里所有链接；标准 / 法规修订即更新；状态表有变化即改</td><td>复核记录</td></tr>
+  </tbody>
+</table>
+<p class="small muted">预计工时：S1 0.5 天 + S2 0.5 天 + S4 0.5 天；法务审阅周期另计。事实核实是主要工作量，不要压缩这一步。</p>
+
+<!-- ============================================================ 08 -->
+<h2 id="s8"><span class="n">08</span>验收清单</h2>
+<table>
+  <thead><tr><th style="width:56px">编号</th><th>验收条件</th></tr></thead>
+  <tbody>
+    <tr><td><code>V-1</code></td><td>正文汉字数 ≤ 1100（不含折叠清单）；手机 375px 宽度下首屏可见「定义句 + 状态徽标 + 约 5 分钟」。</td></tr>
+    <tr><td><code>V-2</code></td><td>正文每一个数字、判例、法规、标准、技术规范都能在清单找到 <code>R-x</code>，且该行状态为「已核」；0 个「待核」出现在正文。</td></tr>
+    <tr><td><code>V-3</code></td><td>绝对化词扫描 0 命中（词表：最、唯一、第一、确保、必然、绝对、100%、国家级、官方认证、司法采信、确权证书、铁证、永久保存）。</td></tr>
+    <tr><td><code>V-4</code></td><td>「现在到哪一步」的每一条与 <code>/disclaimer#d8</code> 状态表逐项一致（人工 diff 一遍）；状态徽标文案一致。</td></tr>
+    <tr><td><code>V-5</code></td><td>四条边界与首页「边界四」、<code>/disclaimer</code> 用语一致；无「确权」「不可抵赖」作为产品能力出现（v0.2 前）。</td></tr>
+    <tr><td><code>V-6</code></td><td>流程图与边界表在浅色 / 深色系统下可读（文字为显式色值）、打印为 PDF 不截断；窄屏不横向滚动。</td></tr>
+    <tr><td><code>V-7</code></td><td>折叠清单里每条外部事实有可点击链接与检索日期；随机抽 5 条点开能到达对应官方 / 标准 / 原文页面。</td></tr>
+    <tr><td><code>V-8</code></td><td>页面无第三方字体 / 统计依赖（或与主站现有 Cloudflare Web Analytics 保持一致）；离线保存 HTML 后仍可读。</td></tr>
+    <tr><td><code>V-9</code></td><td>末尾有「最后更新：YYYY-MM-DD · 事实清单版本 vX」；每次改动有 changelog。</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 09 -->
+<h2 id="s9"><span class="n">09</span>拍板记录（2026-12-20）</h2>
+<table>
+  <thead><tr><th style="width:56px">#</th><th style="width:200px">决策点</th><th>拍板结论</th><th style="width:200px">落地情况</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>路径与入口</td><td><b>独立页 <code>/5min</code> + 首页入口。</b></td><td>已按此实现并上线</td></tr>
+    <tr><td>2</td><td>清单呈现</td><td><b>先在 /5min 底部折叠；条目超 12 条再拆 <code>/sources</code>。</b></td><td>已按折叠区实现</td></tr>
+    <tr><td>3</td><td>外部事实核实范围</td><td><b>首版只放已核的内部机制（R-1 / R-2 / R-3 / R-4 / R-5 / R-11 / R-12），不写任何外部事实</b>；R-6 / R-7 / R-8 / R-9 / R-10 / R-13 / R-14 全部留清单标「待核」，核完再增补正文。</td><td>已按此定稿；外部事实增补走 S2 核对流程</td></tr>
+    <tr><td>4</td><td>是否做竞品 / 行业数据</td><td><b>不做（R-15 不采用）。</b></td><td>不写</td></tr>
+    <tr><td>5</td><td>P0-1a 上线后更新第 4 块</td><td><b>是</b>：P0-1a 真实上链后，把「现在到哪一步」状态条与 Q6 的确认数说明同步刷新，与 <code>/disclaimer#d8</code> 一起发。</td><td>列入 M3 出口清单</td></tr>
+    <tr><td>6</td><td>首版状态文案</td><td>按当前实际写：<code>api.ipr.red</code> 与真实上链仍为「未上线 / 开发中」，内测尚未开始，不提前写「内测中」。</td><td>与 <code>/disclaimer#d8</code> 逐字一致</td></tr>
+  </tbody>
+</table>
+
+<footer class="doc">
+  <span>IPR.RED ·「5 分钟读懂」摘要与事实出处 · 定稿 v1.0（已拍板）· 2026-12-20</span><br>
+  正文已按第 03 节占位稿填入并上线 <code>https://ipr.red/5min</code>；本文件保留为写作规则、事实清单与验收依据。外部事实待核完后再增补，不改变本框架。
+</footer>
+
+</div>
+</body>
+</html>
