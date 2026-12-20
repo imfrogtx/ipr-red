@@ -812,11 +812,11 @@ X-IPR-Signature: sha256=hmac(secret, raw_body)
     <h2>评审补充：口径、确认策略与后续演进（v1.0 注记）</h2>
     <div class="caveat">
       <div class="ch">◆ 当前状态：原型与演示</div>
-      <p>截至 2026-12-19，<code>api.ipr.red</code>、<code>*.ipr.red</code> 二级域名的真实解析、真实支付与真实比特币广播尚未上线；网站演示页与由其下载的证书均为<strong>演示样本</strong>（指纹为真实 SHA-256，交易号/区块高度为随机生成），证书内已加显著「演示样本 · 非真实链上交易」标识。正式版证书仅在真实锚定后签发。</p>
+      <p>截至 2026-12-20，<code>api.ipr.red</code>、<code>*.ipr.red</code> 二级域名的真实解析、真实支付与真实比特币广播尚未上线；网站演示页与由其下载的证书均为<strong>演示样本</strong>（指纹为真实 SHA-256，交易号/区块高度为随机生成，存证时间取浏览器本机时钟），证书内已加显著「演示样本 · 非真实链上交易」标识。正式版证书仅在真实锚定后签发。站点已补 HSTS / CSP / X-Frame-Options 等安全响应头与原型阶段《用户协议》《隐私政策》。</p>
     </div>
     <div class="caveat">
       <div class="ch">◆ 验证页与 verify_url</div>
-      <p><code>https://ipr.red/verify</code> 已提供<strong>本地离线验算</strong>（浏览器内计算 SHA-256 与指纹比对，不上传内容）；按证书号/交易号的在线查询需真实后端与索引上线后启用。在此之前，证书中的 <code>verify_url</code> 指向该页，并明确区分「本地验算」与「在线查询」。</p>
+      <p><code>https://ipr.red/verify</code> 已提供<strong>本地离线验算</strong>（浏览器内计算 SHA-256 与指纹比对，不上传内容），并支持读入离线证书 HTML 自动提取指纹 / 证书号 / 交易号、为真实交易号生成公开区块浏览器链接（演示样本会明确标注不可查）；按证书号/交易号的在线查询需真实后端与索引上线后启用。在此之前，证书中的 <code>verify_url</code> 指向该页，并明确区分「本地验算」与「在线查询」。</p>
     </div>
     <div class="caveat">
       <div class="ch">◆ 确认策略</div>

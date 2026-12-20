@@ -10,7 +10,7 @@
 
 本仓库是 IPR.RED「发布即存证」的开源底座：一份可执行的 OpenAPI 3.0.3 契约、一个零依赖本地 mock、一套 29 份样例数据的 fixtures、Postman 集合与三语调用示例。上链网关、自动建页、支付等商业实现不在此仓库，但契约、样例与验算方式全部公开——**先有公共协议，后有商业实现**。
 
-> **当前状态（2026-12-19）**：`api.ipr.red` 与 `*.ipr.red` 二级域名尚未公开上线；网站 `/publish` 与演示证书为**前端原型**（指纹为真实 SHA-256，上链数据为模拟），已加「演示样本」标识。本仓库的 mock + fixtures 是当前可运行的参考实现。`https://ipr.red/verify` 提供本地离线 SHA-256 验算（在线查询待后端上线）。
+> **当前状态（2026-12-20）**：`api.ipr.red` 与 `*.ipr.red` 二级域名尚未公开上线；网站 `/publish` 与演示证书为**前端原型**（指纹为真实 SHA-256，上链数据为模拟，存证时间取浏览器本机时钟），已加「演示样本」标识。本仓库的 mock + fixtures 是当前可运行的参考实现。`https://ipr.red/verify` 提供本地离线 SHA-256 验算、离线证书 HTML 读取（自动提取指纹）与真实交易号的区块浏览器链接（在线查询待后端上线）。`/terms`、`/privacy` 为原型阶段的用户协议与隐私政策。
 
 ---
 
@@ -284,6 +284,7 @@ CI（`.github/workflows/ci.yml`）在每次 push / PR 时自动执行以上全�
 ## 参与贡献
 
 - **规范 / 接口变更**：先开 Issue 说清楚问题，再提 PR；接口字段改动必须同步 `openapi.yaml`、`fixtures/` 与 `docs/api-examples.md`。
+- **认证边界**：`openapi.yaml` 的 `bearerAuth` 只说明「持 token 调用」，注册 / 登录 / token 签发接口属于 v0.2 范围（本地 mock 使用固定开发 token `dev-mgxux`）。
 - **行为准则**：参与即表示同意 [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)；安全问题请按 [`SECURITY.md`](SECURITY.md) 私密报告。
 - **不要提交**：真实用户数据、token / 密钥、真实个人信息（fixtures 一律用虚构示例）。
 - **安全披露**：请走 GitHub 仓库 Security → Report a vulnerability 私密报告，不要公开贴细节。

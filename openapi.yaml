@@ -7,6 +7,9 @@ info:
 
     - Base URL：`https://api.ipr.red/v1`
     - 认证：除 `GET /public/works/{slug}`、`POST /verify`、`GET /anchor/batches/{id}` 外，均需 `Authorization: Bearer <token>`。
+      **token 如何获取**：本契约 v1.0 只定义「持 token 调用」，未定义注册 / 登录 / token 签发接口
+      （正式环境计划由控制台或 OAuth2/OIDC 签发；本地 mock 使用固定开发 token `dev-mgxux`）。
+      这是有意的范围切分，注册登录与 token 生命周期属 v0.2 范围；在此之前请勿把 `bearerAuth` 理解为已上线能力。
     - 时间：全部为 ISO 8601（带时区），例如 `2026-12-19T18:20:31+08:00`。
     - 内容类型：请求与响应均为 `application/json`（证书 HTML 除外）。
     - 错误响应统一为 `{"error":{"code":"...","message":"...","request_id":"..."}}`。
@@ -25,9 +28,11 @@ info:
     `postman/ipr-red-publish-to-prove.postman_collection.json` 为 Postman 调用集合，
     `docs/api-examples.md` / `docs/api-examples.html` 为 13 个接口的 cURL / JavaScript / Python 调用示例。
 
-    **运行状态（2026-12-19）**：`api.ipr.red` 尚未公开上线；本契约与 `mock-server.js` 是公开的参考实现。
-    网站 `/publish` 与演示证书为前端原型（指纹为真实 SHA-256，上链数据为模拟）；
-    `https://ipr.red/verify` 为本地离线验算页，在线证书号查询待 API 上线后启用。
+    **运行状态（2026-12-20）**：`api.ipr.red` 尚未公开上线；本契约与 `mock-server.js` 是公开的参考实现。
+    网站 `/publish` 与演示证书为前端原型（指纹为真实 SHA-256，上链数据为模拟，存证时间取浏览器本机时钟）；
+    `https://ipr.red/verify` 为本地离线验算页：可重算文本/文件 SHA-256、读取离线证书 HTML 提取指纹、
+    为真实交易号生成区块浏览器链接（均不上传内容）；在线证书号 / 交易号查询待 API 上线后启用。
+    与 GB/T 43580-2023 的逐条对齐自评（含未实现项）见 `docs/cep-charter-and-standard-v0.1.html`。
 servers:
   - url: https://api.ipr.red/v1
     description: 生产环境
@@ -470,6 +475,10 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+      description: |
+        平台签发的访问令牌，调用受保护接口时放在 `Authorization: Bearer <token>`。
+        获取方式：v1.0 契约未定义注册 / 登录 / token 签发接口（计划由控制台或 OAuth2/OIDC 签发，
+        本地 mock 用固定开发 token `dev-mgxux`）；注册登录与 token 生命周期属 v0.2 范围。
   parameters:
     WorkId:
       name: id
